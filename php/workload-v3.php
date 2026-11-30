@@ -25,7 +25,7 @@ function jt_v3_guard(string $fn,array $a): void {
       default:return;
     }
     jt_user((string)($a[0]??''),true);
-    if(in_array($fn,['jtAdminAddPoint','jtAdminUpdatePoint','jtAdminDeletePoint'],true)&&strcasecmp(trim((string)($a[1]??'')),'__V3_ROLE__')===0)throw new RuntimeException('Kategori dalaman tidak boleh diubah.');
+    if(in_array($fn,['jtAdminAddPoint','jtAdminUpdatePoint','jtAdminDeletePoint'],true)&&(strcasecmp(trim((string)($a[1]??'')),'__V3_ROLE__')===0||($fn==='jtAdminUpdatePoint'&&strcasecmp(trim((string)($a[3]??'')),'__V3_ROLE__')===0)))throw new RuntimeException('Kategori dalaman tidak boleh diubah.');
     if($year<=0)$year=jt_admin_session_year();
     if(jt_v3_enabled($year))throw new RuntimeException('Sesi ini menggunakan V3. Buka Pengurusan Beban V3 untuk mengubah data.');
 }
@@ -35,8 +35,9 @@ function jt_v3_score($b,$f): array {
 }
 function jt_v3_suggest(string $name): array {
     $n=jt_norm($name);
-    if(preg_match('/EX.OFFICIO|KEAHLIAN AUTOMATIK|PENGERUSI|PENGETUA/',$n))return [0,0];
+    if(preg_match('/EX.OFFICIO|KEAHLIAN AUTOMATIK/',$n))return [0,0];
     if(preg_match('/PENOLONG|PEN[.]|NAIB/',$n))return [2,2];
+    if(preg_match('/PENGERUSI|PENGETUA/',$n))return [4,2];
     if(preg_match('/GURU DATA|SU KURIKULUM|SU HEM|SU KOKURIKULUM|KETUA GURU DISIPLIN/',$n))return [5,4];
     if(preg_match('/GURU KELAS|GURU PSS|KETUA GURU PENGAWAS/',$n))return [4,4];
     if(preg_match('/KETUA PANITIA/',$n))return [4,2];
@@ -107,8 +108,8 @@ function jt_v3_rpc(string $fn,array $a): array {
                 $count=(int)jt_one('SELECT COUNT(*) c FROM pelantikan WHERE session_year=? AND role_template_id=? AND aktif=1',[$year,$id])['c'];
                 if($max!==null&&$count>$max)throw new RuntimeException('Had ahli kurang daripada ahli semasa.');
                 if($count&&!($p['confirm']??false))throw new RuntimeException('Sahkan perubahan mata ahli dahulu.');
-                jt_exec('UPDATE committee_role_templates SET role_name=?,base_points=?,frequency_points=?,points_override=?,min_count=?,max_count=?,required_role=? WHERE template_id=?',[$name,$b,$f,$total,$min,$max,$min>0?1:0,$id]);
-                jt_exec('UPDATE pelantikan SET peranan=?,mata=?,base_points=?,frequency_points=?,updated_at=?,updated_by=? WHERE session_year=? AND role_template_id=? AND aktif=1',[$name,$total,$b,$f,jt_now(),$u['email'],$year,$id]);
+                jt_exec("UPDATE committee_role_templates SET role_name=?,base_points=?,frequency_points=?,points_override=?,min_count=?,max_count=?,required_role=?,role_code='__V3_ROLE__' WHERE template_id=?",[$name,$b,$f,$total,$min,$max,$min>0?1:0,$id]);
+                jt_exec("UPDATE pelantikan SET peranan=?,mata=?,base_points=?,frequency_points=?,updated_at=?,updated_by=?,kod_skor='__V3_ROLE__' WHERE session_year=? AND role_template_id=? AND aktif=1",[$name,$total,$b,$f,jt_now(),$u['email'],$year,$id]);
             }else{
                 jt_exec("INSERT INTO committee_role_templates(session_year,committee_id,role_name,role_code,base_points,frequency_points,points_override,min_count,max_count,required_role,source_type,aktif) VALUES (?,?,?,'__V3_ROLE__',?,?,?,?,?,?,'LOCAL',1)",[$year,$cid,$name,$b,$f,$total,$min,$max,$min>0?1:0]);
                 $id=(int)$db->lastInsertId();
@@ -137,7 +138,8 @@ function jt_v3_rpc(string $fn,array $a): array {
             if(!jt_one('SELECT assignment_id FROM pelantikan WHERE session_year=? AND role_template_id=? AND assignment_id=? AND aktif=1',[$year,$id,$aid]))throw new RuntimeException('Pelantikan tidak dijumpai.');
             jt_exec('UPDATE pelantikan SET aktif=0,updated_at=?,updated_by=? WHERE assignment_id=?',[jt_now(),$u['email'],$aid]);break;
           case 'jtV3DeleteCommittee':
-            if(jt_one('SELECT assignment_id FROM pelantikan WHERE session_year=? AND committee_id=? AND aktif=1 LIMIT 1',[$year,$cid])||jt_one('SELECT committee_id FROM jawatankuasa WHERE session_year=? AND parent_committee_id=? AND aktif=1 LIMIT 1',[$year,$cid]))throw new RuntimeException('Alih ahli dan sub-jawatankuasa dahulu.');
+            if(jt_one('SELECT assignment_id FROM pelantikan WHERE session_year=? AND committee_id=? AND aktif=1 LIMIT 1',[$year,$cid]))throw new RuntimeException('Alih atau padam ahli dahulu.');
+            jt_exec('UPDATE jawatankuasa SET parent_committee_id=NULL,hierarchy_level=1 WHERE session_year=? AND parent_committee_id=?',[$year,$cid]);
             jt_exec('UPDATE committee_role_templates SET aktif=0 WHERE session_year=? AND committee_id=?',[$year,$cid]);jt_exec('UPDATE jawatankuasa SET aktif=0 WHERE committee_id=?',[$cid]);break;
           case 'jtV3AddCommittee':
           case 'jtV3RenameCommittee':
