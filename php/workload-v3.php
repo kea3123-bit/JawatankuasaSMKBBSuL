@@ -61,7 +61,7 @@ function jt_v3_data(int $year): array {
     return ['enabled'=>jt_v3_enabled($year),'session'=>jt_session_row($year),'committees'=>$comm,'roles'=>$roles,'members'=>$members,'people'=>$people,'teachers'=>jt_teacher_stats($year)];
 }
 function jt_v3_prepare(array $u,int $year): array {
-    if($year<2027)throw new RuntimeException('V3 hanya untuk sesi 2027 dan seterusnya.');
+    if($year<2026)throw new RuntimeException('V3 tersedia untuk sesi 2026 dan seterusnya.');
     if(jt_v3_enabled($year))throw new RuntimeException('V3 sudah diaktifkan.');
     // Link exact role names, creating missing roles without changing any points.
     $rows=jt_rows('SELECT p.* FROM pelantikan p JOIN jawatankuasa j ON j.committee_id=p.committee_id AND j.aktif=1 AND j.session_year=p.session_year WHERE p.session_year=? AND p.aktif=1 ORDER BY p.assignment_id',[$year]);
