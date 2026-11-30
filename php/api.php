@@ -26,6 +26,7 @@ if (stripos((string)($_SERVER['CONTENT_TYPE']??''),'application/json')===false){
 
 try{
     require_once __DIR__.'/_lib.php';
+    require_once __DIR__.'/workload-v3.php';
     $in=json_decode((string)file_get_contents('php://input'),true,128,JSON_THROW_ON_ERROR);
     if(!is_array($in)||!is_string($in['fn']??null)||!is_array($in['args']??null)) throw new InvalidArgumentException('Request tidak sah.');
     $result=jt_rpc($in['fn'],$in['args']);
@@ -39,6 +40,8 @@ try{
 }
 
 function jt_rpc(string $fn,array $a){
+    if(str_starts_with($fn,'jtV3'))return jt_v3_rpc($fn,$a);
+    jt_v3_guard($fn,$a);
     switch($fn){
       case 'getApiStatus': return ['healthy'=>true,'backend'=>'PHP/MySQL','auth'=>'eKeberadaan MySQL API'];
       case 'jtGetBootstrap': return jt_get_bootstrap((string)($a[0]??''),!empty($a[1]),(int)($a[2]??0));
@@ -134,7 +137,7 @@ function jt_get_teacher_detail(string $token,string $personId,int $requestedYear
 function jt_get_admin_rules(string $token): array {
     $u=jt_user($token,true);$usage=[];$activeUsage=[];
     foreach(jt_rows('SELECT kod_skor,COUNT(*) c,SUM(CASE WHEN aktif=1 THEN 1 ELSE 0 END) active_c FROM pelantikan GROUP BY kod_skor') as $r){$usage[(string)$r['kod_skor']]=(int)$r['c'];$activeUsage[(string)$r['kod_skor']]=(int)$r['active_c'];}
-    $rules=[];foreach(jt_rows('SELECT * FROM point_rules WHERE aktif=1 ORDER BY mata DESC,kod_skor') as $r)$rules[]=[
+    $rules=[];foreach(jt_rows('SELECT * FROM point_rules WHERE aktif=1 AND kod_skor<>\'__V3_ROLE__\' ORDER BY mata DESC,kod_skor') as $r)$rules[]=[
       'code'=>(string)$r['kod_skor'],'points'=>(float)$r['mata'],
       'recommendedPoints'=>$r['recommended_points']!==null?(float)$r['recommended_points']:null,
       'roleLevel'=>(int)($r['role_level']??6),'roleGroup'=>(string)($r['role_group']??''),
