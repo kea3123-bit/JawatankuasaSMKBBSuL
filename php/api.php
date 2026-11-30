@@ -56,6 +56,7 @@ function jt_rpc(string $fn,array $a){
       case 'jtGetCommitteeRoles': return jt_get_committee_roles((string)($a[0]??''),(string)($a[1]??''),(int)($a[2]??0));
       case 'jtAdminSaveCommitteeRole': return jt_admin_save_committee_role((string)($a[0]??''),is_array($a[1]??null)?$a[1]:[]);
       case 'jtAdminDeleteCommitteeRole': return jt_admin_delete_committee_role((string)($a[0]??''),(int)($a[1]??0),(int)($a[2]??0));
+      case 'jtAdminAddPoint': return jt_admin_add_point((string)($a[0]??''),(string)($a[1]??''),$a[2]??null,(int)($a[3]??0));
       case 'jtAdminUpdatePoint': return jt_admin_update_point((string)($a[0]??''),(string)($a[1]??''),$a[2]??0,(string)($a[3]??$a[1]??''),(int)($a[4]??0));
       case 'jtAdminDeletePoint': return jt_admin_delete_point((string)($a[0]??''),(string)($a[1]??''),(int)($a[2]??0));
       case 'jtAdminUpdateTeacher': return jt_admin_update_teacher((string)($a[0]??''),(string)($a[1]??''),(string)($a[2]??''));
@@ -324,6 +325,19 @@ function jt_admin_bulk_deactivate(string $token,array $assignmentIds,int $reques
     try{foreach($ids as $id){$r=jt_one('SELECT assignment_id FROM pelantikan WHERE assignment_id=? AND session_year=? AND aktif=1',[$id,$year]);if(!$r)continue;jt_exec('UPDATE pelantikan SET aktif=0,updated_at=?,updated_by=? WHERE assignment_id=?',[jt_now(),$u['email'],$id]);$count++;}
       jt_audit($u,'BULK_DEACTIVATE','PELANTIKAN',(string)$year,['count'=>$count,'ids'=>$ids]);$pdo->commit();return ['ok'=>true,'count'=>$count,'teachers'=>jt_rebuild_stats($year)];
     }catch(Throwable $e){if($pdo->inTransaction())$pdo->rollBack();throw $e;}
+}
+function jt_admin_add_point(string $token,string $name,$points,int $requestedYear=0): array {
+    $u=jt_user($token,true);$year=jt_resolve_session_year($u,$requestedYear);jt_assert_session_editable($year);
+    $name=trim($name);
+    if($name==='' || preg_match('/^.{1,191}$/us',$name)!==1 || !is_numeric($points) || !is_finite((float)$points) || (float)$points<0 || (float)$points>100 || floor((float)$points)!==(float)$points) throw new InvalidArgumentException('Nama jawatan (maksimum 191 aksara) dan mata bulat 0 hingga 100 diperlukan.');
+    $pdo=jt_db();$pdo->beginTransaction();
+    try {
+        if(jt_one('SELECT kod_skor FROM point_rules WHERE UPPER(TRIM(kod_skor))=UPPER(TRIM(?)) LIMIT 1',[$name])) throw new RuntimeException('Nama jawatan sudah wujud dalam katalog, termasuk rekod tidak aktif.');
+        jt_exec('INSERT INTO point_rules(kod_skor,mata,aktif,role_level,role_group,official_structure) VALUES (?,?,1,6,?,0)',[$name,(float)$points,'LOCAL']);
+        jt_audit($u,'ADD_POINT_RULE','POINT_RULE',$name,['year'=>$year,'points'=>(float)$points]);
+        $pdo->commit();
+        return ['ok'=>true,'rule'=>['code'=>$name,'points'=>(float)$points,'recommendedPoints'=>null,'roleLevel'=>6,'roleGroup'=>'LOCAL','sourceRef'=>'','officialStructure'=>false,'usageCount'=>0,'activeUsageCount'=>0]];
+    }catch(Throwable $e){if($pdo->inTransaction())$pdo->rollBack();if($e instanceof PDOException && (string)$e->getCode()==='23000')throw new RuntimeException('Nama jawatan sudah wujud.');throw $e;}
 }
 function jt_admin_update_point(string $token,string $code,$points,string $newName,int $requestedYear=0): array {
     $u=jt_user($token,true);$year=jt_resolve_session_year($u,$requestedYear);jt_assert_session_editable($year);$code=trim($code);$newName=trim($newName);$points=(float)$points;
