@@ -6,6 +6,11 @@ function jt_v3_enabled(int $year): bool {
 }
 function jt_v3_guard(string $fn,array $a): void {
     $year=0;$p=is_array($a[1]??null)?$a[1]:[];
+    if($fn==='jtAdminSetSessionStatus'&&strtoupper((string)($a[2]??''))==='PUBLISHED'&&jt_v3_enabled((int)($a[1]??0))){
+        jt_user((string)($a[0]??''),true);$y=(int)$a[1];
+        if(jt_one('SELECT p.assignment_id FROM pelantikan p LEFT JOIN committee_role_templates t ON t.template_id=p.role_template_id AND t.session_year=p.session_year AND t.committee_id=p.committee_id AND t.aktif=1 WHERE p.session_year=? AND p.aktif=1 AND (t.template_id IS NULL OR t.base_points IS NULL OR t.frequency_points IS NULL OR p.base_points IS NULL OR p.frequency_points IS NULL OR p.mata<>t.base_points+t.frequency_points) LIMIT 1',[$y]))throw new RuntimeException('Selesaikan rubrik dan pautan semua pelantikan sebelum terbit.');
+        return;
+    }
     switch($fn){
       case 'jtAdminAddPoint': $year=(int)($a[3]??0);break;
       case 'jtAdminUpdatePoint': $year=(int)($a[4]??0);break;
@@ -89,7 +94,7 @@ function jt_v3_rpc(string $fn,array $a): array {
         if($id&&!$role)throw new RuntimeException('Jawatan tidak dijumpai.');
         if($role)$cid=$role['committee_id'];
         $comm=$cid!==''?jt_one('SELECT * FROM jawatankuasa WHERE committee_id=? AND session_year=? AND aktif=1',[$cid,$year]):null;
-        if(!$comm)throw new RuntimeException('Jawatankuasa tidak dijumpai.');
+        if(!$comm&&$fn!=='jtV3AddCommittee')throw new RuntimeException('Jawatankuasa tidak dijumpai.');
         $out=[];
         switch($fn){
           case 'jtV3SaveRole':
@@ -131,11 +136,16 @@ function jt_v3_rpc(string $fn,array $a): array {
             $aid=(string)($p['assignmentId']??'');
             if(!jt_one('SELECT assignment_id FROM pelantikan WHERE session_year=? AND role_template_id=? AND assignment_id=? AND aktif=1',[$year,$id,$aid]))throw new RuntimeException('Pelantikan tidak dijumpai.');
             jt_exec('UPDATE pelantikan SET aktif=0,updated_at=?,updated_by=? WHERE assignment_id=?',[jt_now(),$u['email'],$aid]);break;
+          case 'jtV3DeleteCommittee':
+            if(jt_one('SELECT assignment_id FROM pelantikan WHERE session_year=? AND committee_id=? AND aktif=1 LIMIT 1',[$year,$cid])||jt_one('SELECT committee_id FROM jawatankuasa WHERE session_year=? AND parent_committee_id=? AND aktif=1 LIMIT 1',[$year,$cid]))throw new RuntimeException('Alih ahli dan sub-jawatankuasa dahulu.');
+            jt_exec('UPDATE committee_role_templates SET aktif=0 WHERE session_year=? AND committee_id=?',[$year,$cid]);jt_exec('UPDATE jawatankuasa SET aktif=0 WHERE committee_id=?',[$cid]);break;
+          case 'jtV3AddCommittee':
           case 'jtV3RenameCommittee':
             $name=trim((string)($p['name']??''));$field=trim((string)($p['field']??''));
             $components=['Pengurusan & Pentadbiran'=>'PENGURUSAN','Kurikulum'=>'KURIKULUM','Hal Ehwal Murid'=>'HEM','Kokurikulum'=>'KOKURIKULUM','Tugas Khas'=>'TUGAS_KHAS'];
-            if($name===''||!isset($components[$field]))throw new InvalidArgumentException('Nama dan bidang diperlukan.');
+            if($name===''||preg_match('/^.{1,500}$/us',$name)!==1||!isset($components[$field]))throw new InvalidArgumentException('Nama dan bidang diperlukan.');
             if(jt_one('SELECT committee_id FROM jawatankuasa WHERE session_year=? AND aktif=1 AND nama_jawatankuasa=? AND committee_id<>?',[$year,$name,$cid]))throw new RuntimeException('Nama jawatankuasa sudah wujud.');
+            if($fn==='jtV3AddCommittee'){$cid=jt_next_id('jawatankuasa','committee_id','J',3);jt_exec('INSERT INTO jawatankuasa(committee_id,nama_jawatankuasa,bidang,component_code,session_year,aktif) VALUES (?,?,?,?,?,1)',[$cid,$name,$field,$components[$field],$year]);break;}
             jt_exec('UPDATE jawatankuasa SET nama_jawatankuasa=?,bidang=?,component_code=? WHERE committee_id=?',[$name,$field,$components[$field],$cid]);
             jt_exec('UPDATE pelantikan SET jawatankuasa=?,bidang=? WHERE session_year=? AND committee_id=?',[$name,$field,$year,$cid]);break;
           default:throw new RuntimeException('Fungsi V3 tidak disokong.');
