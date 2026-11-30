@@ -69,7 +69,7 @@
 
   <section id="adminRulesPage" class="admin-subpage hidden">
     <div class="section-head"><div class="admin-back"><button class="btn small admin-back-btn">← Kembali</button><div><h2>Nilai Mata Jawatan</h2><p>Hanya data POINT_RULES dimuatkan pada halaman ini.</p></div></div><button class="btn small" id="refreshRules">Muat semula</button></div>
-    <div class="panel"><div class="panel-body"><input id="ruleSearch" type="search" placeholder="Cari nama jawatan..." style="width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;margin-bottom:9px"><div class="rule-header"><span>Nama Jawatan</span><span>Mata</span><span>Digunakan</span><span>Tindakan</span></div><div id="rulesList"><div class="loading">Pilih modul untuk memuatkan data.</div></div></div></div>
+    <div class="panel"><div class="panel-body"><form id="addPointForm" style="margin-bottom:16px"><div class="form-grid"><div class="field"><label for="newPointName">Nama jawatan baharu</label><input id="newPointName" maxlength="191" required placeholder="Contoh: Penyelaras Program"></div><div class="field"><label for="newPointValue">Nilai mata</label><input id="newPointValue" type="number" min="0" max="100" step="1" required value="0"></div></div><button type="submit" class="btn primary" id="addPointBtn">+ Tambah Jawatan</button><div class="sub" id="addPointHint" style="margin-top:6px"></div></form><hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><input id="ruleSearch" type="search" placeholder="Cari nama jawatan..." style="width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;margin-bottom:9px"><div class="rule-header"><span>Nama Jawatan</span><span>Mata</span><span>Digunakan</span><span>Tindakan</span></div><div id="rulesList"><div class="loading">Pilih modul untuk memuatkan data.</div></div></div></div>
   </section>
 
   <section id="adminTeachersPage" class="admin-subpage hidden">
@@ -185,6 +185,7 @@ function loadingText(method){
     jtGetAdminRules:'Memuatkan nilai mata jawatan…',
     jtGetAdminTeachers:'Memuatkan senarai guru…',
     jtGetAdminCommittees:'Memuatkan jawatankuasa…',
+    jtAdminAddPoint:'Menambah jawatan baharu…',
     jtAdminUpdatePoint:'Mengemas kini jawatan dan mata…',
     jtAdminDeletePoint:'Memadam nilai mata jawatan…',
     jtAdminUpdateTeacher:'Menyimpan jawatan hakiki…',
@@ -498,7 +499,15 @@ async function loadAdminRules(force=false){
   if(!a.rules){$('rulesList').innerHTML='<div class="loading">Memuatkan nilai mata…</div>';try{const d=await bridge('jtGetAdminRules',state.token);a.rules=d.rules||[]}catch(e){$('rulesList').innerHTML='<div class="setup-warning">'+esc(errMsg(e))+'</div>';return}}
   renderRules();
 }
+$('addPointForm').onsubmit=async e=>{
+  e.preventDefault();const name=$('newPointName').value.trim(),raw=$('newPointValue').value,points=Number(raw),year=state.sessionYear,a=ensureAdminState(),b=$('addPointBtn');
+  if(!name||raw===''||!Number.isInteger(points)||points<0||points>100)return showError('Masukkan nama jawatan dan mata bulat 0 hingga 100.');
+  if((a.rules||[]).some(r=>normSearch(r.code)===normSearch(name)))return showError('Nama jawatan sudah wujud.');
+  b.disabled=true;try{const res=await bridge('jtAdminAddPoint',state.token,name,points,year);if(state.sessionYear===year&&state.admin===a){a.rules=[...(a.rules||[]),res.rule].sort((x,y)=>y.points-x.points||x.code.localeCompare(y.code,'ms'));$('newPointName').value='';$('newPointValue').value='0';$('ruleSearch').value=name;renderRules()}toast('Jawatan baharu ditambah.')}catch(e){showError(e)}finally{b.disabled=!state.boot?.session?.editable}
+};
 function renderRules(){
+  const editable=!!state.boot?.session?.editable;
+  $('addPointBtn').disabled=!editable;$('newPointName').disabled=!editable;$('newPointValue').disabled=!editable;$('addPointHint').textContent=editable?'Jawatan baharu boleh digunakan dalam pelantikan dan Struktur Jawatan.':'Sesi dikunci. Pilih sesi DRAFT atau REVIEW untuk menambah jawatan.';
   const a=ensureAdminState(),q=$('ruleSearch').value.trim().toLowerCase(),rules=(a.rules||[]).filter(r=>!q||r.code.toLowerCase().includes(q));
   $('rulesList').innerHTML=rules.map(r=>`<div class="rule-row" data-rule-row="${esc(r.code)}"><div><input type="text" value="${esc(r.code)}" data-rule-name="${esc(r.code)}" data-initial="${esc(r.code)}" aria-label="Nama jawatan"><div class="source-note">${r.officialStructure?'Struktur rasmi · ':''}${r.roleGroup?esc(r.roleGroup)+' · ':''}Cadangan ${r.recommendedPoints??r.points} mata${r.sourceRef?' · '+esc(r.sourceRef):''}</div></div><input type="number" min="0" max="100" step="1" value="${r.points}" data-rule-points="${esc(r.code)}" data-initial="${r.points}" aria-label="Mata"><span class="usage-count">${r.usageCount||0}</span><div style="display:flex;gap:6px;justify-content:flex-end"><button class="btn small save-rule" data-rule="${esc(r.code)}">Simpan</button><button class="btn small danger delete-rule" data-rule="${esc(r.code)}">Padam</button></div></div>`).join('')||'<div class="empty">Tiada jawatan.</div>';
   document.querySelectorAll('.rule-row').forEach(row=>{const inputs=row.querySelectorAll('input'),btn=row.querySelector('.save-rule');const updateDirty=()=>{const dirty=[...inputs].some(i=>String(i.value)!==String(i.dataset.initial));row.classList.toggle('dirty',dirty);btn.textContent=dirty?'Simpan Perubahan':'Simpan'};inputs.forEach(i=>i.oninput=updateDirty)});
