@@ -1,0 +1,6 @@
+# Master role catalogue
+Back up database and php/rebuild.php; stop editing while migrating. Import php/migrations/rebuild_role_catalog.sql (includes previous prerequisites); replace php/rebuild.php only. Do not reseed. The master table rb_role_catalog is the sole authority for names and points. Committee roles use catalog_id; local title is mirrored only for the legacy unique index. Existing role and assignment IDs are unchanged.
+- Matching names are consolidated using existing DB collation. Conflicting legacy points become unset and flagged needs_review; original direct_points retained for audit. Totals may be provisional until resolved; review before publishing.
+- Add or rename a master role in Nilai Mata Jawatan. Rename updates every reference; same-name collisions rejected rather than merged. In committee editor choose an existing master role, read-only points; changing role changes only that committee and clears links on affected assignments to avoid counting unrelated tasks together. Rename of master does not clear links.
+- Multiple distinct point edits use one atomic transaction. Manual duplicate linking stays separate.
+- Backend requires migration for writes. No production migration or authenticated acceptance test has been performed.
