@@ -35,7 +35,7 @@ body{background:var(--bg);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-se
 <div class="search-toolbar"><select class="form-select" id="adminSearchType" aria-label="Jenis carian"><option value="all">Semua jenis</option><option value="teacher">Nama guru</option><option value="committee">Jawatankuasa</option><option value="role">Jawatan</option></select><select class="form-select" id="adminSearchField" aria-label="Bidang"><option value="">Semua bidang</option></select><select class="form-select" id="adminSearchSort" aria-label="Susunan hasil"><option value="name">Nama A–Z</option><option value="desc">Mata tertinggi ↓</option><option value="asc">Mata terendah ↑</option></select></div></div>
 <div class="search-grid"><div class="search-results"><div class="meta mb-2" id="adminSearchCount" aria-live="polite"></div><div id="adminSearchResults"></div></div><div class="panel detail-panel" id="adminSearchDetail"><div class="empty-state">Pilih hasil carian untuk melihat pelantikan.</div></div></div></section>
 <section id="committeesPage" hidden><div id="adminTools" class="panel"><div class="flexline"><strong id="sessionStatus"></strong><div class="spacer"></div><button id="seed" class="primary">Import katalog jawatankuasa</button><button id="publish">Terbitkan</button></div><p class="meta mb-0 mt-2">Urus katalog dan pelantikan. Sesi diterbitkan perlu dibuka kunci untuk perubahan.</p></div><div class="panel flexline"><input id="search" class="form-control" placeholder="Cari jawatankuasa, jawatan atau nama guru"><select id="fieldFilter" class="form-select w-auto"><option value="">Semua bidang</option></select><button class="primary" id="addCommittee">+ Jawatankuasa</button></div><div class="layout"><div id="folders"></div><div class="panel" id="detail">Pilih jawatankuasa.</div></div></section>
-<section id="weightsPage" hidden class="panel"><h2>Nilai Mata Jawatan</h2><p class="meta">Sebelas kategori pemberatan dengan nilai masing-masing. SU PBD, SU Sukan dan Setiausaha PLC menggunakan kategori Setiausaha. Semua pelantikan menggunakan mata kategori jawatan masing-masing.</p><div id="weightList"></div></section>
+<section id="weightsPage" hidden class="panel"><h2>Nilai Mata Jawatan</h2><p class="meta">Sebelas kategori pemberatan dengan nilai masing-masing. SU PBD, SU Sukan dan Setiausaha PLC menggunakan kategori Setiausaha. Semua pelantikan menggunakan mata kategori jawatan masing-masing.</p><div class="audit-controls"><label for="weightSort" class="fw-semibold">Susun mengikut mata:</label><select id="weightSort" class="form-select" aria-label="Susun nilai mata jawatan"><option value="desc" selected>Mata tertinggi → terendah</option><option value="asc">Mata terendah → tertinggi</option></select></div><div id="weightList"></div></section>
 <section id="summaryPage" hidden class="panel"><h2>Rumusan &amp; Audit</h2><div class="audit-controls"><label for="reportSort">Susun rumusan:</label><select class="form-select" id="reportSort"><option value="total">Jumlah mata</option><option value="name">Nama guru</option><option value="count">Bilangan pelantikan</option></select><select class="form-select" id="reportDirection" aria-label="Arah susunan rumusan"><option value="desc">Menurun ↓</option><option value="asc">Menaik ↑</option></select></div><div class="audit-controls"><label for="auditSort">Susun jawatan audit:</label><select class="form-select" id="auditSort"><option value="title">Nama jawatan</option><option value="committee">Jawatankuasa</option><option value="count">Bilangan ahli</option></select><select class="form-select" id="auditDirection" aria-label="Arah susunan audit"><option value="asc">Menaik ↑</option><option value="desc">Menurun ↓</option></select></div><div id="report"></div></section></main></div></div>
 <dialog id="editor"><form id="editForm"><h2 id="editTitle"></h2><div id="editFields"></div><p id="editPreview" class="meta"></p><div class="flexline"><button type="submit" class="primary">Simpan</button><button type="button" id="cancel">Batal</button></div></form></dialog><div id="busy" hidden><b>Memproses…</b></div>
 <script>
@@ -162,9 +162,18 @@ function renderSearchDetail(key){
  }
  el.innerHTML=html;
 }
+function sortWeightRows(){
+ const direction=$('weightSort').value==='asc'?1:-1;
+ const list=$('weightList');
+ const rows=Array.from(list.querySelectorAll('[data-weight-row]'));
+ // Sort saved points; retain current inputs when changing sort direction.
+ rows.sort((a,b)=>direction*(Number(a.dataset.savedPoints)-Number(b.dataset.savedPoints))||Number(a.dataset.originalOrder)-Number(b.dataset.originalOrder));
+ for(const row of rows)list.appendChild(row);
+}
 function drawWeights(){
- $('weightList').innerHTML=(d.weights||[]).map(w=>'<div class="weight-row"><strong>'+esc(w.label)+'</strong><input class="form-control" type="number" min="0" max="100" step="1" id="w'+w.rank_no+'" value="'+esc(w.points)+'" aria-label="Mata '+esc(w.label)+'" '+(!editable()?'disabled':'')+'><button class="btn btn-primary" data-weight="'+w.rank_no+'" '+(!editable()?'disabled':'')+'>Simpan</button></div>').join('');
+ $('weightList').innerHTML=(d.weights||[]).map((w,i)=>'<div class="weight-row" data-weight-row="'+w.rank_no+'" data-saved-points="'+esc(w.points)+'" data-original-order="'+i+'"><strong>'+esc(w.label)+'</strong><input class="form-control" type="number" min="0" max="100" step="1" id="w'+w.rank_no+'" value="'+esc(w.points)+'" aria-label="Mata '+esc(w.label)+'" '+(!editable()?'disabled':'')+'><button class="btn btn-primary" data-weight="'+w.rank_no+'" '+(!editable()?'disabled':'')+'>Simpan</button></div>').join('');
  $('weightList').querySelectorAll('[data-weight]').forEach(b=>b.onclick=()=>{const x=$('w'+b.dataset.weight);if(x.value===''||!x.checkValidity()){x.reportValidity();return}if(confirm('Kemas kini mata bagi kategori ini?'))mutate('jtRbWeight',{rank:n(b.dataset.weight),points:n(x.value)})});
+ sortWeightRows();
 }
 function toggleSidebar(open){$('sidebar').classList.toggle('open',open);$('sidebarBackdrop').hidden=!open;$('menuToggle').setAttribute('aria-expanded',String(open))}
 function route(){
@@ -200,6 +209,7 @@ for(const key of ['home','adminSearch']){
  $(key+'Clear').onclick=()=>{$(key+'Query').value='';$(key+'Type').value='all';$(key+'Field').value='';searchChanged();$(key+'Query').focus()};
 }
 $('adminSearchSort').onchange=()=>renderSearch('adminSearch');
+$('weightSort').onchange=sortWeightRows;
 $('reportSort').innerHTML+=fields.map(f=>'<option>'+esc(f)+'</option>').join('');
 for(const id of ['reportSort','reportDirection','auditSort','auditDirection'])$(id).onchange=drawReport;
 $('fieldFilter').innerHTML+=fields.map(f=>'<option>'+esc(f)+'</option>').join('');
