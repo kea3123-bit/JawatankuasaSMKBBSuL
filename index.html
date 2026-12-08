@@ -120,20 +120,35 @@ function buildSearchIndex(){
 }
 const roleMembers=id=>idx.byRole.get(kId(id))||[],committeeRoles=id=>idx.byCommittee.get(kId(id))||[],personMembers=id=>idx.byPerson.get(kId(id))||[],committeeMembers=id=>committeeRoles(id).flatMap(r=>roleMembers(r.id)),scoreMembers=ms=>ms.reduce((s,m)=>s+n(m.points),0),rankLabel=r=>labels[n(r?.rank_no)-1]||'Perlu semakan';
 const compareText=(a,b)=>String(a??'').localeCompare(String(b??''),'ms',{sensitivity:'base',numeric:true});
-function getResults(key){
- const weighted=key==='adminSearch'&&admin(),q=norm($(key+'Query').value),f=$(key+'Field').value,t=$(key+'Type').value;
+function getResults(key,typeOverride=null){
+ const weighted=key==='adminSearch'&&admin(),q=norm($(key+'Query').value),f=$(key+'Field').value,t=typeOverride??$(key+'Type').value;
  const teacherList=weighted?idx.allPeople:idx.publicPeople;
- let results={teacher:[],committee:[],role:[]};
- if(t==='all'||t==='teacher')results.teacher=teacherList.filter(p=>match(p.name,q)&&(!f||personMembers(p.id).some(m=>idx.comms.get(kId(idx.roles.get(kId(m.role_id))?.committee_id))?.field===f))).map(p=>({type:'teacher',id:kId(p.id),title:p.name,sub:personMembers(p.id).length+' pelantikan',points:weighted?scoreMembers(personMembers(p.id)):null,pointLabel:'jumlah mata'}));
- if(t==='all'||t==='committee')results.committee=d.committees.filter(c=>(!f||c.field===f)&&match(c.name+' '+(c.group_name||''),q)).map(c=>({type:'committee',id:kId(c.id),title:c.name,sub:c.field+' · '+committeeRoles(c.id).length+' jawatan',points:weighted?scoreMembers(committeeMembers(c.id)):null,pointLabel:'jumlah agihan'}));
- if(t==='all'||t==='role')results.role=d.roles.filter(r=>(!f||idx.comms.get(kId(r.committee_id))?.field===f)&&match(r.title+' '+roleDisplay(r),q)).map(r=>({type:'role',id:kId(r.id),title:roleDisplay(r),sub:(idx.comms.get(kId(r.committee_id))?.name||'')+' · '+roleMembers(r.id).length+' ahli',points:weighted?weight(r):null,pointLabel:'mata jawatan'}));
+ const commOf=r=>idx.comms.get(kId(r?.committee_id));
+ const roleOf=m=>idx.roles.get(kId(m.role_id));
+ const fieldOK=c=>!f||c?.field===f;
+ const commText=c=>[c?.name,c?.group_name,c?.field].filter(Boolean).join(' ');
+ const roleText=r=>[r?.title,roleDisplay(r),commText(commOf(r))].filter(Boolean).join(' ');
+ const appointmentMatch=m=>match(m.name+' '+roleText(roleOf(m)),q);
+ const matchedNames=ms=>q?[...new Set(ms.filter(m=>match(m.name,q)).map(m=>m.name))]:[];
+ const nameHint=ms=>{const names=matchedNames(ms);return names.length?' · '+names.slice(0,2).join(', ')+(names.length>2?' +'+(names.length-2)+' lagi':''):''};
+ const results={teacher:[],committee:[],role:[]};
+ if(t==='all'||t==='teacher')results.teacher=teacherList.filter(p=>{
+  const ms=personMembers(p.id).filter(m=>fieldOK(commOf(roleOf(m))));
+  return (!f||ms.length>0)&&(match(p.name,q)||ms.some(m=>match(p.name+' '+roleText(roleOf(m)),q)));
+ }).map(p=>({type:'teacher',id:kId(p.id),title:p.name,sub:personMembers(p.id).length+' pelantikan',points:weighted?scoreMembers(personMembers(p.id)):null,pointLabel:'jumlah mata'}));
+ if(t==='all'||t==='committee')results.committee=d.committees.filter(c=>fieldOK(c)&&(match(commText(c),q)||committeeRoles(c.id).some(r=>match(roleText(r),q)||roleMembers(r.id).some(appointmentMatch)))).map(c=>({type:'committee',id:kId(c.id),title:c.name,sub:c.field+' · '+committeeRoles(c.id).length+' jawatan'+nameHint(committeeMembers(c.id)),points:weighted?scoreMembers(committeeMembers(c.id)):null,pointLabel:'jumlah agihan'}));
+ if(t==='all'||t==='role')results.role=d.roles.filter(r=>fieldOK(commOf(r))&&(match(roleText(r),q)||roleMembers(r.id).some(appointmentMatch))).map(r=>({type:'role',id:kId(r.id),title:roleDisplay(r),sub:(commOf(r)?.name||'')+' · '+roleMembers(r.id).length+' ahli'+nameHint(roleMembers(r.id)),points:weighted?weight(r):null,pointLabel:'mata jawatan'}));
  const sort=weighted?$('adminSearchSort').value:'name';
  for(const a of Object.values(results))a.sort((x,y)=>{if(sort!=='name'){if(x.points==null&&y.points!=null)return 1;if(y.points==null&&x.points!=null)return -1;const diff=(n(x.points)-n(y.points))*(sort==='desc'?-1:1);if(diff)return diff}return compareText(x.title,y.title)||compareText(x.sub,y.sub)});
  return results;
 }
 function renderSearch(key){
- if(!d||key==='adminSearch'&&!admin())return;const weighted=key==='adminSearch',s=searchState[key],res=getResults(key),total=Object.values(res).reduce((v,a)=>v+a.length,0),q=norm($(key+'Query').value);
- $(key+'Count').textContent=total+' hasil'+(q?' carian':' tersedia')+(weighted?' · Susunan dalam setiap jenis hasil.':'');
+ if(!d||key==='adminSearch'&&!admin())return;
+ const weighted=key==='adminSearch',s=searchState[key],q=norm($(key+'Query').value),type=$(key+'Type');
+ let res=getResults(key),total=Object.values(res).reduce((v,a)=>v+a.length,0),adjusted=false;
+ // Only correct the type if the query has matches in another type within the selected field.
+ if(q&&type.value!=='all'&&!total){const alternative=getResults(key,'all'),count=Object.values(alternative).reduce((v,a)=>v+a.length,0);if(count){type.value='all';res=alternative;total=count;adjusted=true}}
+ $(key+'Count').textContent=total+' hasil'+(q?' carian':' tersedia')+(adjusted?' · Jenis carian dilaraskan kepada Semua jenis.':'')+(weighted?' · Susunan dalam setiap jenis hasil.':'');
  const titles={teacher:'Nama Guru',committee:'Jawatankuasa',role:'Jawatan'};
  $(key+'Results').innerHTML=Object.entries(res).filter(([t,a])=>a.length).map(([t,a])=>'<div class="search-section"><h3>'+titles[t]+' ('+a.length+')</h3>'+a.slice(0,s.limit).map(x=>'<button class="result-btn '+(s.selected?.type===t&&s.selected?.id===x.id?'selected':'')+'" data-search-type="'+t+'" data-search-id="'+esc(x.id)+'"><span class="result-text"><b>'+esc(x.title)+'</b><small>'+esc(x.sub)+'</small></span>'+(weighted?'<span class="result-points">'+(x.points==null?'Semak':esc(x.points))+'<small>'+esc(x.pointLabel)+'</small></span>':'')+'</button>').join('')+(a.length>s.limit?'<button class="btn btn-outline-primary btn-sm w-100" data-more="1">Papar lebih banyak</button>':'')+'</div>').join('')||'<div class="panel empty-state">Tiada hasil yang sepadan.</div>';
  $(key+'Results').querySelectorAll('[data-search-id]').forEach(b=>b.onclick=()=>{s.selected={type:b.dataset.searchType,id:b.dataset.searchId};renderSearch(key);if(matchMedia('(max-width:991.98px)').matches)$(key+'Detail').scrollIntoView({behavior:'smooth',block:'start'})});
