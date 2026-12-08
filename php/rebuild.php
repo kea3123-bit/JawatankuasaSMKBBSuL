@@ -17,9 +17,9 @@ function rb_load(array $u): array {
     if(!$admin&&!$st['published'])return $result;
     $result['committees']=jt_rows('SELECT id,field,group_name,name FROM rb_committees WHERE active=1 ORDER BY field,group_name,name');
     $result['roles']=jt_rows('SELECT r.id,r.committee_id,r.title,r.rank_no FROM rb_roles r JOIN rb_committees c ON c.id=r.committee_id AND c.active=1 WHERE r.active=1 ORDER BY CASE WHEN r.rank_no=8 THEN 5 ELSE COALESCE(r.rank_no,99) END,r.title');
-    $result['members']=jt_rows('SELECT a.id,a.role_id,a.person_id,g.nama name'.($admin?',g.aktif person_active,a.automatic,CASE WHEN a.automatic=1 THEN 0 ELSE w.points END points':'').' FROM rb_assignments a JOIN rb_roles r ON r.id=a.role_id AND r.active=1 JOIN rb_committees c ON c.id=r.committee_id AND c.active=1 JOIN guru g ON g.person_id=a.person_id LEFT JOIN rb_weights w ON w.rank_no=CASE WHEN r.rank_no=8 THEN 5 ELSE r.rank_no END WHERE a.active=1 ORDER BY g.nama');
+    $result['members']=jt_rows('SELECT a.id,a.role_id,a.person_id,g.nama name'.($admin?',g.aktif person_active,a.automatic,CASE WHEN a.automatic=1 THEN 0 ELSE w.points END points':'').' FROM rb_assignments a JOIN rb_roles r ON r.id=a.role_id AND r.active=1 JOIN rb_committees c ON c.id=r.committee_id AND c.active=1 JOIN guru g ON g.person_id=a.person_id LEFT JOIN rb_weights w ON w.rank_no=r.rank_no WHERE a.active=1 ORDER BY g.nama');
     if($admin){
-        $result['weights']=jt_rows('SELECT w.rank_no,w.label,CASE WHEN w.rank_no=8 THEN su.points ELSE w.points END points FROM rb_weights w JOIN rb_weights su ON su.rank_no=5 ORDER BY CASE WHEN w.rank_no=8 THEN 5.5 ELSE w.rank_no END');
+        $result['weights']=jt_rows('SELECT rank_no,label,points FROM rb_weights ORDER BY CASE WHEN rank_no=8 THEN 5.5 ELSE rank_no END');
         $result['people']=jt_rows("SELECT person_id id,nama name,kumpulan team FROM guru WHERE aktif=1 AND kumpulan IN ('Guru','AKP') ORDER BY nama");
     }
     return $result;
@@ -53,8 +53,8 @@ function rb_rpc(string $fn,array $args): array {
               case 'jtRbWeight':
                 $rank=rb_rank($p['rank']??null);if($rank===null)throw new InvalidArgumentException('Pilih kategori.');
                 $points=rb_int($p['points']??null,0,100);
-                if($rank===8)throw new RuntimeException('Mata Ketua Panitia mengikut Setiausaha. Ubah nilai Setiausaha.');
-                jt_exec('UPDATE rb_weights SET points=? WHERE rank_no=? OR (rank_no=8 AND ?=5)',[$points,$rank,$rank]);break;
+                if(!jt_one('SELECT rank_no FROM rb_weights WHERE rank_no=?',[$rank]))throw new RuntimeException('Kategori belum dipasang.');
+                jt_exec('UPDATE rb_weights SET points=? WHERE rank_no=?',[$points,$rank]);break;
               case 'jtRbCommittee':
                 $id=(int)($p['id']??0);$name=rb_text($p['name']??'',255);$field=(string)($p['field']??'');$group=trim((string)($p['group']??''));
                 if(!in_array($field,rb_fields(),true)||strlen($group)>100)throw new InvalidArgumentException('Bidang/kumpulan tidak sah.');
