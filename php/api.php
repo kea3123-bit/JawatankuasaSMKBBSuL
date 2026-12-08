@@ -40,6 +40,7 @@ try{
 }
 
 function jt_rpc(string $fn,array $a){
+    if(str_starts_with($fn,'jtRb')){require_once __DIR__.'/rebuild.php';return rb_rpc($fn,$a);}
     if(str_starts_with($fn,'jtV3'))return jt_v3_rpc($fn,$a);
     jt_v3_guard($fn,$a);
     switch($fn){
