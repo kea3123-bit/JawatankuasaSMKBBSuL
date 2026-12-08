@@ -63,6 +63,10 @@ function rb_rpc(string $fn,array $args): array {
                 $id=(int)($p['id']??0);rb_committee($id);
                 if(jt_one('SELECT a.id FROM rb_assignments a JOIN rb_roles r ON r.id=a.role_id WHERE r.committee_id=? AND a.active=1 LIMIT 1',[$id]))throw new RuntimeException('Alih atau padam pelantikan dahulu.');
                 jt_exec('UPDATE rb_roles SET active=0 WHERE committee_id=?',[$id]);jt_exec('UPDATE rb_committees SET active=0 WHERE id=?',[$id]);break;
+              case 'jtRbBulkRank':
+                $title=rb_text($p['title']??'',191);$rank=rb_rank($p['rank']??null);
+                if($rank===null)throw new InvalidArgumentException('Pilih kategori.');
+                jt_exec('UPDATE rb_roles SET rank_no=? WHERE active=1 AND rank_no IS NULL AND title=?',[$rank,$title]);break;
               case 'jtRbRole':
                 $id=(int)($p['id']??0);$title=rb_text($p['title']??'',191);$rank=rb_rank($p['rank']??null);
                 if($id){rb_role($id);jt_exec('UPDATE rb_roles SET title=?,rank_no=? WHERE id=?',[$title,$rank,$id]);}
