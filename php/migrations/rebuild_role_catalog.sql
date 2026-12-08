@@ -38,7 +38,18 @@ UPDATE rb_roles r JOIN rb_role_catalog rc ON rc.title=r.title
 SET r.catalog_id=rc.id WHERE r.catalog_id IS NULL;
 ALTER TABLE rb_roles MODIFY catalog_id INT UNSIGNED NOT NULL;
 CREATE INDEX IF NOT EXISTS idx_rb_roles_catalog ON rb_roles(catalog_id);
--- MariaDB supports IF NOT EXISTS on named foreign keys.
-ALTER TABLE rb_roles ADD CONSTRAINT IF NOT EXISTS fk_rb_roles_catalog FOREIGN KEY(catalog_id) REFERENCES rb_role_catalog(id);
+-- Add the foreign key only if this column is not already linked to the master table.
+SET @rb_fk_exists = (
+ SELECT COUNT(*) FROM information_schema.KEY_COLUMN_USAGE
+ WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='rb_roles'
+ AND COLUMN_NAME='catalog_id' AND REFERENCED_TABLE_SCHEMA=DATABASE()
+ AND REFERENCED_TABLE_NAME='rb_role_catalog' AND REFERENCED_COLUMN_NAME='id'
+);
+SET @rb_fk_sql = IF(@rb_fk_exists=0,
+ 'ALTER TABLE rb_roles ADD CONSTRAINT fk_rb_roles_catalog FOREIGN KEY (catalog_id) REFERENCES rb_role_catalog(id)',
+ 'SELECT ''Foreign key already exists'' AS status');
+PREPARE rb_fk_stmt FROM @rb_fk_sql;
+EXECUTE rb_fk_stmt;
+DEALLOCATE PREPARE rb_fk_stmt;
 -- No assignments are deleted. Old points remain in direct_points for review.
 SELECT id,title FROM rb_role_catalog WHERE needs_review=1 ORDER BY title;
