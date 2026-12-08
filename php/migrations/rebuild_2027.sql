@@ -12,6 +12,7 @@ CREATE TABLE IF NOT EXISTS rb_weights (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 INSERT IGNORE INTO rb_weights VALUES
 (1,'Pengerusi',7),(2,'Naib Pengerusi',6),(3,'Penyelaras',5),(4,'Penolong Penyelaras',4),(5,'Setiausaha',3),(6,'Penolong Setiausaha',2),(7,'AJK',1);
+INSERT IGNORE INTO rb_weights(rank_no,label,points) SELECT 8,'Ketua Panitia',points FROM rb_weights WHERE rank_no=5;
 CREATE TABLE IF NOT EXISTS rb_committees (
  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
  field VARCHAR(80) NOT NULL,
