@@ -796,7 +796,7 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Ketua Panitia Bahasa Melayu",
-        "rank": null
+        "rank": 8
       }
     ]
   },
@@ -807,7 +807,7 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Ketua Panitia Bahasa Inggeris",
-        "rank": null
+        "rank": 8
       }
     ]
   },
@@ -829,7 +829,7 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Ketua Panitia Sains",
-        "rank": null
+        "rank": 8
       }
     ]
   },
@@ -840,7 +840,7 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Ketua Panitia Matematik",
-        "rank": null
+        "rank": 8
       }
     ]
   },
@@ -851,7 +851,7 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Ketua Panitia Fizik",
-        "rank": null
+        "rank": 8
       }
     ]
   },
@@ -862,7 +862,7 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Ketua Panitia Kimia",
-        "rank": null
+        "rank": 8
       }
     ]
   },
@@ -873,7 +873,7 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Ketua Panitia Biologi",
-        "rank": null
+        "rank": 8
       }
     ]
   },
@@ -884,7 +884,7 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Ketua Panitia Matematik Tambahan",
-        "rank": null
+        "rank": 8
       }
     ]
   },
@@ -895,7 +895,7 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Ketua Panitia Sains Sukan",
-        "rank": null
+        "rank": 8
       }
     ]
   },
@@ -917,7 +917,7 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Ketua Panitia RBT",
-        "rank": null
+        "rank": 8
       }
     ]
   },
@@ -928,7 +928,7 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Ketua Panitia ASK/ Produksi Multimedia",
-        "rank": null
+        "rank": 8
       }
     ]
   },
@@ -939,7 +939,7 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Ketua Panitia Perniagaan",
-        "rank": null
+        "rank": 8
       }
     ]
   },
@@ -950,7 +950,7 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Ketua Panitia Prinsip Perakaunan",
-        "rank": null
+        "rank": 8
       }
     ]
   },
@@ -961,7 +961,7 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Ketua Panitia SRT",
-        "rank": null
+        "rank": 8
       }
     ]
   },
@@ -972,7 +972,7 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Ketua Panitia Reka Cipta",
-        "rank": null
+        "rank": 8
       }
     ]
   },
@@ -983,7 +983,7 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Ketua Panitia Grafik Komunikasi Teknikal",
-        "rank": null
+        "rank": 8
       }
     ]
   },
@@ -1005,7 +1005,7 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Ketua Panitia Sejarah",
-        "rank": null
+        "rank": 8
       }
     ]
   },
@@ -1016,7 +1016,7 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Ketua Panitia Geografi",
-        "rank": null
+        "rank": 8
       }
     ]
   },
@@ -1027,7 +1027,7 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Ketua Panitia Pendidikan Islam",
-        "rank": null
+        "rank": 8
       }
     ]
   },
@@ -1038,7 +1038,7 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Ketua Panitia Pendidikan Seni Visual",
-        "rank": null
+        "rank": 8
       }
     ]
   },
@@ -1049,7 +1049,7 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Ketua Panitia Pendidikan Moral",
-        "rank": null
+        "rank": 8
       }
     ]
   },
@@ -3274,7 +3274,7 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Ketua Panitia Pendidikan Jasmani dan Pendidikan Kesihatan",
-        "rank": null
+        "rank": 8
       }
     ]
   }
