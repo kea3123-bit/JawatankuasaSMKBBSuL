@@ -7,7 +7,32 @@ body{background:var(--bg);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-se
 @media(max-width:480px){.topbar .page-title b{font-size:14px}.who-block{max-width:30%;font-size:11px}.topbar .logout{font-size:12px;padding:7px}.weight-row{gap:6px}.weight-row input{width:72px}.weight-row button{padding:8px}.search-toolbar .form-select{min-width:115px}.kpis{grid-template-columns:1fr 1fr}.result-points{font-size:13px}.hero-search h1{font-size:23px}}
 
 .picker{position:relative;min-width:0}.picker-control{display:flex;align-items:stretch;gap:0}.picker-control input{min-width:0;flex:1;border-radius:9px 0 0 9px!important;margin:0!important}.picker-control button{flex:none;padding:8px 12px;border-radius:0;border-left:0;background:#fff;color:var(--blue2)}.picker-control button:last-child{border-radius:0 9px 9px 0}.picker-options{margin-top:5px;border:1px solid var(--line);border-radius:10px;max-height:230px;overflow-y:auto;background:white;overscroll-behavior:contain}.picker-option{width:100%;display:flex;align-items:center;gap:8px;text-align:left;padding:10px 12px;border:0;border-bottom:1px solid #e7edf4;border-radius:0;font-weight:400;white-space:normal}.picker-option:last-child{border-bottom:0}.picker-option:hover,.picker-option.is-active,.picker-option[aria-selected="true"]{background:var(--blue-soft);color:var(--blue2)}.picker-option .picker-title{flex:1;min-width:0;overflow-wrap:anywhere}.picker-option small{flex:none;color:var(--blue2);font-weight:700}.picker-empty{padding:12px;color:var(--muted);font-size:13px}.picker-help{font-size:12px;color:var(--muted);margin-top:5px}.picker input[type=hidden]{display:none!important}@media(max-width:480px){.picker-options{max-height:180px}.picker-option{padding:10px 8px}.picker-option small{font-size:12px}}
-.duplicate-card{border-left:4px solid var(--blue);overflow-wrap:anywhere}.duplicate-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}.duplicate-heading h3{font-size:18px;margin:0 0 5px;font-weight:800}.duplicate-role{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.duplicate-role .duplicate-role-name{flex:1;min-width:0}.duplicate-role .points{white-space:nowrap}.duplicate-role button{flex:none}.duplicate-card .meta{overflow-wrap:anywhere}@media(max-width:480px){.duplicate-role{gap:6px}.duplicate-role button{padding:7px 9px;font-size:13px}.duplicate-role .points{font-size:13px}}</style></head><body>
+.duplicate-card{border-left:4px solid var(--blue);overflow-wrap:anywhere}.duplicate-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}.duplicate-heading h3{font-size:18px;margin:0 0 5px;font-weight:800}.duplicate-role{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.duplicate-role .duplicate-role-name{flex:1;min-width:0}.duplicate-role .points{white-space:nowrap}.duplicate-role button{flex:none}.duplicate-card .meta{overflow-wrap:anywhere}@media(max-width:480px){.duplicate-role{gap:6px}.duplicate-role button{padding:7px 9px;font-size:13px}.duplicate-role .points{font-size:13px}}/* Compact points editor: no full-width checkbox or per-role cards. */
+#weightsPage .points-panel{padding:16px 20px;max-width:1100px;margin:0 auto 12px}
+#weightsPage .points-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+#weightsPage .points-toolbar input[type=search]{flex:1 1 210px;min-width:0;width:auto}
+#weightsPage .points-toolbar select{width:auto;min-width:0;flex:0 1 auto}
+#weightsPage .points-toolbar .form-control,#weightsPage .points-toolbar .form-select{font-size:14px;min-height:36px;padding:6px 10px}
+#weightsPage .points-toolbar .form-select{padding-right:30px}
+#weightsPage .points-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid var(--line)}
+#weightsPage .points-actions button{padding:6px 11px;font-size:13px}
+#weightsPage .points-actions .meta{flex:1;min-width:110px}
+#weightsPage .points-table{width:100%;table-layout:fixed;font-size:14px;margin:0}
+#weightsPage .points-table th,#weightsPage .points-table td{padding:7px 9px;vertical-align:middle}
+#weightsPage .points-table th{font-size:12px;color:var(--muted);background:#f5f7fa;font-weight:700}
+#weightsPage .points-table th:first-child,#weightsPage .points-table td:first-child{padding-left:4px;overflow-wrap:anywhere}
+#weightsPage .points-table .count-col{width:105px;text-align:right}
+#weightsPage .points-table .value-col{width:100px;text-align:right}
+#weightsPage .points-table .point-input{display:inline-block;width:76px;min-width:0;max-width:100%;padding:4px 6px;font-size:14px;line-height:1.45;text-align:center;border-radius:6px;border:1px solid var(--line);background:white;color:var(--blue2);font-weight:600}
+#weightsPage .points-table .point-input:focus{outline:2px solid #8cb4e7;outline-offset:1px}
+#weightsPage .points-table tr.changed .point-input{border-color:var(--blue);background:var(--blue-soft)}
+#weightsPage .points-table tr.changed td:first-child{color:var(--blue2)}
+#weightsPage .points-table .point-conflict{display:block;color:#956000;font-size:11px;line-height:1.25;margin-top:2px}
+#weightsPage .points-table .point-input:disabled{background:#f5f7fa;color:var(--muted)}
+#weightsPage .points-table .point-input:invalid{border-color:#b42318}
+#weightsPage .points-title{font-size:20px;font-weight:800;margin:0 0 12px}
+@media(max-width:480px){#weightsPage .points-panel{padding:12px}#weightsPage .points-toolbar select{flex:1 1 105px}#weightsPage .points-table{font-size:13px}#weightsPage .points-table th,#weightsPage .points-table td{padding:7px 4px}#weightsPage .points-table .count-col{width:66px}#weightsPage .points-table .value-col{width:67px}#weightsPage .points-table .point-input{width:60px}#weightsPage .points-actions button{padding:6px 8px}}
+</style></head><body>
 <section id="loginPage" class="login">
   <div class="login-card">
     <div class="login-logo">JT</div><h1>Pemberatan Tugas Guru</h1><p>SMK Bandar Baru Sungai Lalang · Login menggunakan akaun eKeberadaan.</p>
@@ -37,7 +62,7 @@ body{background:var(--bg);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-se
 <div class="search-toolbar"><select class="form-select" id="adminSearchType" aria-label="Jenis carian"><option value="all">Semua jenis</option><option value="teacher">Nama guru</option><option value="committee">Jawatankuasa</option><option value="role">Jawatan</option></select><select class="form-select" id="adminSearchField" aria-label="Bidang"><option value="">Semua bidang</option></select><select class="form-select" id="adminSearchSort" aria-label="Susunan hasil"><option value="desc" selected>Mata tertinggi ↓</option><option value="asc">Mata terendah ↑</option><option value="name">Nama A–Z</option></select></div></div>
 <div class="search-grid"><div class="search-results"><div class="meta mb-2" id="adminSearchCount" aria-live="polite"></div><div id="adminSearchResults"></div></div><div class="panel detail-panel" id="adminSearchDetail"><div class="empty-state">Pilih hasil carian untuk melihat pelantikan.</div></div></div></section>
 <section id="committeesPage" hidden><div id="adminTools" class="panel"><div class="flexline"><strong id="sessionStatus"></strong><div class="spacer"></div><button id="seed" class="primary">Import katalog jawatankuasa</button><button id="publish">Terbitkan</button></div><p class="meta mb-0 mt-2">Urus katalog dan pelantikan. Sesi diterbitkan perlu dibuka kunci untuk perubahan.</p></div><div class="panel flexline"><input id="search" class="form-control" placeholder="Cari jawatankuasa, jawatan atau nama guru"><select id="fieldFilter" class="form-select w-auto"><option value="">Semua bidang</option></select><button class="primary" id="addCommittee">+ Jawatankuasa</button></div><div class="layout"><div id="folders"></div><div class="panel" id="detail">Pilih jawatankuasa.</div></div></section>
-<section id="weightsPage" hidden><div class="panel hero-search"><div class="eyebrow">Pentadbiran · Mata mengikut nama jawatan</div><h1>Nilai Mata Jawatan</h1><p>Setiap nama jawatan mempunyai nilai sendiri. Perubahan digunakan pada semua jawatankuasa yang mempunyai nama jawatan sama.</p><div class="search-toolbar"><input type="search" id="weightQuery" class="form-control" placeholder="Cari Setiausaha PBD, Bendahari, Editor..."><select class="form-select" id="weightFilter"><option value="">Semua jawatan</option><option value="pending">Belum ada mata / konflik</option><option value="assigned">Mata ditetapkan</option></select><select class="form-select" id="weightSort"><option value="name">Nama A–Z</option><option value="desc">Mata tertinggi</option><option value="asc">Mata terendah</option></select></div></div><div class="panel"><div class="flexline"><button id="weightAll" type="button">Pilih semua hasil</button><button id="weightClear" type="button">Kosongkan pilihan</button><button id="weightBulk" class="primary" type="button">Tetapkan mata terpilih</button><span id="weightCount" class="meta"></span></div><div id="weightList"></div></div></section>
+<section id="weightsPage" hidden><div class="panel points-panel"><h2 class="points-title">Nilai Mata Jawatan</h2><div class="points-toolbar"><input type="search" id="weightQuery" class="form-control" placeholder="Cari jawatan..." aria-label="Cari jawatan"><select class="form-select" id="weightFilter" aria-label="Status mata"><option value="">Semua jawatan</option><option value="pending">Belum ditetapkan / konflik</option><option value="assigned">Sudah ditetapkan</option></select><select class="form-select" id="weightSort" aria-label="Susunan jawatan"><option value="name">Nama A–Z</option><option value="desc">Mata tertinggi</option><option value="asc">Mata terendah</option></select></div><div class="points-actions"><span id="weightCount" class="meta" aria-live="polite"></span><button id="weightReset" type="button">Batal perubahan</button><button id="weightSave" type="button" class="primary">Simpan perubahan</button></div><p class="meta mt-2 mb-2" id="weightHint" aria-live="polite"></p><div id="weightList"></div></div></section>
 <section id="duplicatesPage" hidden>
 <div class="panel hero-search"><div class="eyebrow">Pentadbiran · Semakan pelantikan</div><h1>Semakan Duplicate</h1><p>Semak individu yang memegang dua atau lebih jawatan berlainan dalam jawatankuasa yang sama. Padam hanya pelantikan yang tidak diperlukan; jawatan lain dan pelantikan di jawatankuasa lain dikekalkan.</p><div class="kpis"><div><b id="duplicateGroups">0</b>Kes bertindih</div><div><b id="duplicatePeople">0</b>Individu terlibat</div><div><b id="duplicateExtra">0</b>Pelantikan tambahan</div></div><div class="search-toolbar"><input type="search" class="form-control" id="duplicateQuery" placeholder="Cari guru, jawatankuasa atau jawatan..." aria-label="Cari duplicate" style="flex:2;min-width:180px"><select class="form-select" id="duplicateField" aria-label="Bidang"><option value="">Semua bidang</option></select><select class="form-select" id="duplicateSort" aria-label="Susun duplicate"><option value="count">Bilangan jawatan tertinggi</option><option value="points">Jumlah mata tertinggi</option><option value="name">Nama guru A–Z</option><option value="committee">Jawatankuasa A–Z</option></select></div></div>
 <div id="duplicateLock" class="panel" hidden><div class="flexline"><span>Sesi dikunci. Buka kunci di Pengurusan Jawatankuasa untuk memadam pelantikan.</span><button type="button" class="btn btn-outline-primary" id="duplicateGoManage">Pengurusan Jawatankuasa</button></div></div><div id="duplicateCount" class="meta mb-2" aria-live="polite"></div><div id="duplicateResults"></div><div class="panel hero-search mt-3"><div class="eyebrow">Semakan · Merentas jawatankuasa</div><h2>Pertindihan Jawatan</h2><p>Jawatan yang sama dalam jawatankuasa berlainan boleh dipautkan bagi individu yang sama. Semua pelantikan kekal; mata hanya dikira pada pelantikan utama.</p><input type="search" class="form-control" id="linkQuery" placeholder="Cari guru, jawatan atau jawatankuasa"><p id="linkStatus" class="meta mt-2 mb-0"></p></div><div id="linkedResults"></div><div id="linkResults"></div></section>
@@ -71,7 +96,7 @@ $('logoutBtn').onclick=async()=>{try{if(state.token)await bridge('logoutApp',sta
 
 
 async function reload(){
- d=await bridge('jtRbLoad',state.token);buildSearchIndex();pointSelected.clear();updateDuplicateBadge();
+ d=await bridge('jtRbLoad',state.token);buildSearchIndex();updateDuplicateBadge();
  $('who').textContent=d.user.name;$('access').textContent=admin()?'Pentadbir':'Pengguna';
  document.querySelectorAll('.admin').forEach(x=>x.classList.toggle('hidden',!admin()));
  $('sessionStatus').textContent=d.published?'DITERBITKAN':'DRAF';$('seed').hidden=d.seeded||d.published;$('publish').textContent=d.published?'Buka kunci':'Terbitkan';$('publish').disabled=!d.seeded;$('addCommittee').disabled=!editable();
@@ -216,7 +241,7 @@ function renderSearchDetail(key){
  el.innerHTML=toolbar+html;
  if(weighted)$('detailPointSort').onchange=()=>{searchState[key].detailSort=$('detailPointSort').value;renderSearchDetail(key)};
 }
-const pointSelected=new Set();
+const pointDrafts=new Map();let pointsSaving=false;
 const titleKey=t=>String(t??'').trim().toLocaleLowerCase('ms');
 function pointGroups(){
  const groups=new Map();
@@ -228,16 +253,56 @@ function visiblePoints(){
  return pointGroups().filter(g=>match([g.title,...g.roles.map(r=>committee(r.committee_id)?.name)].join(' '),q)&&(!f||(f==='pending'?g.points==null:g.points!=null))).sort((a,b)=>(s==='name'?0:a.points==null&&b.points!=null?1:b.points==null&&a.points!=null?-1:(n(a.points)-n(b.points))*(s==='desc'?-1:1))||compareText(a.title,b.title));
 }
 function updatePointButtons(){
- $('weightCount').textContent=visiblePoints().length+' nama jawatan · '+pointSelected.size+' dipilih';
- $('weightBulk').disabled=!editable()||!d.directPointsReady||!pointSelected.size;
- $('weightAll').disabled=!editable()||!d.directPointsReady;$('weightClear').disabled=!pointSelected.size;
+ const canEdit=editable()&&d.directPointsReady&&!pointsSaving;
+ const invalid=[...pointDrafts.values()].some(v=>v!==''&&(!/^\d+$/.test(v)||Number(v)>100));
+ $('weightCount').textContent=visiblePoints().length+' jawatan'+(pointDrafts.size?' · '+pointDrafts.size+' diubah':'');
+ $('weightSave').disabled=!canEdit||!pointDrafts.size||invalid;
+ $('weightSave').textContent=pointsSaving?'Menyimpan…':'Simpan perubahan'+(pointDrafts.size?' ('+pointDrafts.size+')':'');
+ $('weightReset').disabled=!canEdit||!pointDrafts.size;
+ $('weightHint').textContent=!d.directPointsReady?'Pasang migrasi dan backend nilai mata dahulu.':!editable()?'Sesi dikunci. Buka kunci untuk mengubah mata.':invalid?'Masukkan nombor bulat 0–100.':'Ubah mata terus dalam jadual, kemudian simpan. Kosong = belum ditetapkan.';
 }
 function drawWeights(){
  if(!admin())return;
- const rows=visiblePoints(),disabled=!editable()||!d.directPointsReady;
- $('weightList').innerHTML=(!d.directPointsReady?'<p class="meta">Paparan mata lama (baca sahaja). Pasang migrasi dan backend baharu untuk mengubah nilai.</p>':!editable()?'<p class="meta">Buka kunci sesi untuk mengubah mata.</p>':'')+rows.map((g,i)=>'<div class="role"><div class="flexline"><input type="checkbox" class="form-check-input" data-point-check="'+i+'" aria-label="Pilih '+esc(g.title)+'" '+(pointSelected.has(g.key)?'checked ':'')+(disabled?'disabled':'')+'><div style="flex:1;min-width:150px"><b>'+esc(g.title)+'</b><div class="meta">'+g.roles.length+' jawatankuasa · '+g.roles.reduce((sum,r)=>sum+members(r.id).length,0)+' pelantikan'+(g.conflict?' · Nilai berbeza: '+esc(g.vals.map(v=>v==null?'Belum ditetapkan':v).join(', ')):'')+'</div></div><span class="points">'+(g.conflict?'Konflik mata':g.points==null?'Belum ditetapkan':esc(g.points)+' mata')+'</span><button data-point-edit="'+i+'" '+(disabled?'disabled':'')+'>Ubah mata</button></div><details><summary class="meta">Lihat jawatankuasa</summary>'+g.roles.map(r=>'<div class="meta">'+esc(committee(r.committee_id)?.name)+' · '+(weight(r)==null?'Belum ditetapkan':esc(weight(r))+' mata')+'</div>').join('')+'</details></div>').join('')+(rows.length?'':'<p class="empty-state">Tiada jawatan sepadan.</p>');
- $('weightList').querySelectorAll('[data-point-check]').forEach(b=>b.onchange=()=>{const key=rows[n(b.dataset.pointCheck)].key;if(b.checked)pointSelected.add(key);else pointSelected.delete(key);updatePointButtons()});
- $('weightList').querySelectorAll('[data-point-edit]').forEach(b=>b.onclick=()=>pointEditor([rows[n(b.dataset.pointEdit)]]));updatePointButtons();
+ const rows=visiblePoints(),disabled=!editable()||!d.directPointsReady||pointsSaving;
+ $('weightList').innerHTML=rows.length?'<table class="points-table"><thead><tr><th scope="col">Jawatan</th><th scope="col" class="count-col">Pelantikan</th><th scope="col" class="value-col">Mata</th></tr></thead><tbody>'+rows.map((g,i)=>{
+  const changed=pointDrafts.has(g.key),v=changed?pointDrafts.get(g.key):(g.points??'');
+  const count=g.roles.reduce((sum,r)=>sum+members(r.id).length,0);
+  const note=g.conflict?'<small class="point-conflict">Konflik: '+esc(g.vals.map(x=>x==null?'—':x).join(', '))+'</small>':'';
+  return '<tr class="'+(changed?'changed':'')+'"><td><strong>'+esc(g.title)+'</strong>'+note+'</td><td class="count-col text-secondary">'+count+'</td><td class="value-col"><input class="point-input" type="number" inputmode="numeric" min="0" max="100" step="1" placeholder="—" aria-label="Mata '+esc(g.title)+'" data-point-index="'+i+'" value="'+esc(v)+'" '+(disabled?'disabled':'')+'></td></tr>';
+ }).join('')+'</tbody></table>':'<p class="empty-state">Tiada jawatan sepadan.</p>';
+ $('weightList').querySelectorAll('[data-point-index]').forEach(el=>{
+  const g=rows[n(el.dataset.pointIndex)];
+  el.oninput=()=>{
+   const v=el.value,base=String(g.points??'');
+   if(v===base&&!g.conflict)pointDrafts.delete(g.key);else pointDrafts.set(g.key,v);
+   el.closest('tr').classList.toggle('changed',pointDrafts.has(g.key));updatePointButtons();
+  };
+ });
+ updatePointButtons();
+}
+async function savePointDrafts(){
+ if(!editable()||!d.directPointsReady||pointsSaving||!pointDrafts.size)return;
+ const groups=pointGroups(),batch=new Map();
+ for(const [key,v] of pointDrafts){
+  const g=groups.find(x=>x.key===key);
+  if(!g||v!==''&&(!/^\d+$/.test(v)||Number(v)>100)){alert('Semak nilai mata sebelum menyimpan.');return}
+  if(!batch.has(v))batch.set(v,[]);batch.get(v).push(g);
+ }
+ if(!confirm('Simpan perubahan bagi '+pointDrafts.size+' nama jawatan?'))return;
+ pointsSaving=true;drawWeights();let error='';
+ try{
+  for(const [v,gs] of batch){
+   const points=v===''?null:Number(v);
+   await bridge('jtRbSetRolePoints',state.token,{ids:gs.map(g=>n(g.roles[0].id)),points});
+   for(const g of gs){pointDrafts.delete(g.key);for(const r of g.roles)r.points=points}
+  }
+ }catch(e){error=errMsg(e)}
+ finally{
+  pointsSaving=false;
+  try{await reload()}catch(e){error=error||errMsg(e);drawWeights()}
+  if(error){msg('Semakan simpanan: '+error);alert(error+'\nPerubahan yang belum disahkan dikekalkan.')}
+  else msg('Nilai mata berjaya disimpan.');
+ }
 }
 function pointEditor(gs){
  if(!editable()||!d.directPointsReady||!gs.length)return;
@@ -361,7 +426,7 @@ for(const key of ['home','adminSearch']){
 }
 $('adminSearchSort').onchange=()=>renderSearch('adminSearch');
 $('weightSort').onchange=$('weightFilter').onchange=$('weightQuery').oninput=drawWeights;
-$('weightAll').onclick=()=>{visiblePoints().forEach(g=>pointSelected.add(g.key));drawWeights()};$('weightClear').onclick=()=>{pointSelected.clear();drawWeights()};$('weightBulk').onclick=()=>pointEditor(pointGroups().filter(g=>pointSelected.has(g.key)));
+$('weightReset').onclick=()=>{pointDrafts.clear();drawWeights()};$('weightSave').onclick=savePointDrafts;
 $('duplicateField').innerHTML+=fields.map(f=>'<option>'+esc(f)+'</option>').join('');
 $('duplicateQuery').oninput=$('duplicateField').onchange=$('duplicateSort').onchange=drawDuplicates;
 $('linkQuery').oninput=drawLinks;
