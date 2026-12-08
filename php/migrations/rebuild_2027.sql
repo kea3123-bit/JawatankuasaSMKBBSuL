@@ -13,6 +13,10 @@ CREATE TABLE IF NOT EXISTS rb_weights (
 INSERT IGNORE INTO rb_weights VALUES
 (1,'Pengerusi',7),(2,'Naib Pengerusi',6),(3,'Penyelaras',5),(4,'Penolong Penyelaras',4),(5,'Setiausaha',3),(6,'Penolong Setiausaha',2),(7,'AJK',1);
 INSERT IGNORE INTO rb_weights(rank_no,label,points) SELECT 8,'Ketua Panitia',points FROM rb_weights WHERE rank_no=5;
+INSERT IGNORE INTO rb_weights(rank_no,label,points)
+SELECT 9,'Ketua Penasihat',points FROM rb_weights WHERE rank_no=5
+UNION ALL SELECT 10,'Penolong Ketua Penasihat',points FROM rb_weights WHERE rank_no=6
+UNION ALL SELECT 11,'Guru Penasihat',points FROM rb_weights WHERE rank_no=7;
 CREATE TABLE IF NOT EXISTS rb_committees (
  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
  field VARCHAR(80) NOT NULL,
