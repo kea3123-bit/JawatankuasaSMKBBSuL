@@ -1,9 +1,10 @@
 name: PHP lint
 on:
   push:
-    branches: [main]
+    branches: [main, 'rebuild/**']
     paths:
       - 'api.php'
+      - 'index.html'
       - 'php/**/*.php'
       - '.github/workflows/php-lint.yml'
   pull_request:
@@ -23,3 +24,8 @@ jobs:
         run: |
           set -e
           find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l
+      - name: Validate rebuild catalogue and JavaScript
+        if: startsWith(github.ref, 'refs/heads/rebuild/')
+        run: |
+          php -r '$c=require "php/rebuild-seed.php"; $seen=[]; foreach($c as $g){$k=strtolower($g["field"]."|".$g["name"]); if(isset($seen[$k]))exit(1); $seen[$k]=1; $rs=[]; foreach($g["roles"] as $r){$n=strtolower($r["name"]); if(isset($rs[$n])||($r["rank"]!==null&&($r["rank"]<1||$r["rank"]>7)))exit(2); $rs[$n]=1;}} echo count($c)." committees validated\n";'
+          node -e "const fs=require('fs');const s=fs.readFileSync('index.html','utf8');new Function(s.slice(s.indexOf('<script>')+8,s.lastIndexOf('</script>')));console.log('JavaScript syntax OK')"
