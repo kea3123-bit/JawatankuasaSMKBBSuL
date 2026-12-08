@@ -7,7 +7,7 @@ function rb_text($v,int $max): string {
 }
 function rb_rank($v): ?int {
     if($v===null||$v==='')return null;
-    $n=filter_var($v,FILTER_VALIDATE_INT);if($n===false||$n<1||$n>8)throw new InvalidArgumentException('Kategori jawatan tidak sah.');return $n;
+    $n=filter_var($v,FILTER_VALIDATE_INT);if($n===false||$n<1||$n>11)throw new InvalidArgumentException('Kategori jawatan tidak sah.');return $n;
 }
 function rb_int($v,int $min,int $max): int {$n=filter_var($v,FILTER_VALIDATE_INT);if($n===false||$n<$min||$n>$max)throw new InvalidArgumentException('Nilai tidak sah.');return $n;}
 function rb_state(): array {return jt_one('SELECT * FROM rb_state WHERE id=1')??throw new RuntimeException('Import migration rebuild dahulu.');}
@@ -16,10 +16,10 @@ function rb_load(array $u): array {
     $result=['user'=>jt_user_public($u),'published'=>(bool)$st['published'],'seeded'=>(bool)$st['seeded'],'committees'=>[],'roles'=>[],'members'=>[]];
     if(!$admin&&!$st['published'])return $result;
     $result['committees']=jt_rows('SELECT id,field,group_name,name FROM rb_committees WHERE active=1 ORDER BY field,group_name,name');
-    $result['roles']=jt_rows('SELECT r.id,r.committee_id,r.title,r.rank_no FROM rb_roles r JOIN rb_committees c ON c.id=r.committee_id AND c.active=1 WHERE r.active=1 ORDER BY CASE WHEN r.rank_no=8 THEN 5 ELSE COALESCE(r.rank_no,99) END,r.title');
+    $result['roles']=jt_rows('SELECT r.id,r.committee_id,r.title,r.rank_no FROM rb_roles r JOIN rb_committees c ON c.id=r.committee_id AND c.active=1 WHERE r.active=1 ORDER BY CASE r.rank_no WHEN 8 THEN 5.1 WHEN 9 THEN 5.2 WHEN 10 THEN 6.1 WHEN 11 THEN 7.1 ELSE COALESCE(r.rank_no,99) END,r.title');
     $result['members']=jt_rows('SELECT a.id,a.role_id,a.person_id,g.nama name'.($admin?',g.aktif person_active,w.points points':'').' FROM rb_assignments a JOIN rb_roles r ON r.id=a.role_id AND r.active=1 JOIN rb_committees c ON c.id=r.committee_id AND c.active=1 JOIN guru g ON g.person_id=a.person_id LEFT JOIN rb_weights w ON w.rank_no=r.rank_no WHERE a.active=1 ORDER BY g.nama');
     if($admin){
-        $result['weights']=jt_rows('SELECT rank_no,label,points FROM rb_weights ORDER BY CASE WHEN rank_no=8 THEN 5.5 ELSE rank_no END');
+        $result['weights']=jt_rows('SELECT rank_no,label,points FROM rb_weights ORDER BY CASE rank_no WHEN 8 THEN 5.1 WHEN 9 THEN 5.2 WHEN 10 THEN 6.1 WHEN 11 THEN 7.1 ELSE rank_no END');
         $result['people']=jt_rows("SELECT person_id id,nama name,kumpulan team FROM guru WHERE aktif=1 AND kumpulan IN ('Guru','AKP') ORDER BY nama");
     }
     return $result;
