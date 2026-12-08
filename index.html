@@ -24,7 +24,7 @@
 <script>
 'use strict';
 const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),errMsg=e=>e?.message||String(e);
-const AUTH_API='https://ppdkmy.edu.my/ekeberadaansmkbbsul/api.php',DATA_API='https://ppdkmy.edu.my/jawatankuasasmkbbsul/api.php';
+const AUTH_API='https://ppdkmy.edu.my/ekeberadaansmkbbsul/api.php',DATA_API=location.hostname.endsWith('.github.io')?'https://ppdkmy.edu.my/jawatankuasasmkbbsul/api.php':new URL('api.php',location.href).href;
 const state={token:'',device:'',selectedAccount:null,changeTicket:''};let d=null,cid='',pid='',page='committees',submit=null;
 const fields=['Pentadbiran','Kurikulum','Hal Ehwal Murid','Kokurikulum','Tugas Khas'],labels=['Pengerusi','Naib Pengerusi','Penyelaras','Penolong Penyelaras','Setiausaha','Penolong Setiausaha','AJK'],n=x=>Number(x||0),admin=()=>!!d?.user?.isAdmin,editable=()=>admin()&&d.seeded&&!d.published,role=id=>d.roles.find(r=>String(r.id)===String(id)),committee=id=>d.committees.find(c=>String(c.id)===String(id)),members=id=>d.members.filter(m=>String(m.role_id)===String(id)),weight=r=>r?.rank_no==null?null:n(d.weights?.find(w=>n(w.rank_no)===n(r.rank_no))?.points),total=id=>d.members.filter(m=>m.person_id===id).reduce((s,m)=>s+n(m.points),0);
 function clientInfo(){return {userAgent:navigator.userAgent||'',platform:navigator.platform||'',timezone:Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Kuala_Lumpur',language:navigator.language||''}}
