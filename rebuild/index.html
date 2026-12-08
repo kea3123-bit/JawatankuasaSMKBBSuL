@@ -32,6 +32,18 @@ body{background:var(--bg);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-se
 #weightsPage .points-table .point-input:invalid{border-color:#b42318}
 #weightsPage .points-title{font-size:20px;font-weight:800;margin:0 0 12px}
 @media(max-width:480px){#weightsPage .points-panel{padding:12px}#weightsPage .points-toolbar select{flex:1 1 105px}#weightsPage .points-table{font-size:13px}#weightsPage .points-table th,#weightsPage .points-table td{padding:7px 4px}#weightsPage .points-table .count-col{width:66px}#weightsPage .points-table .value-col{width:67px}#weightsPage .points-table .point-input{width:60px}#weightsPage .points-actions button{padding:6px 8px}}
+#weightsPage .point-toggle{display:inline-flex;align-items:center;gap:6px;text-align:left;max-width:100%;border:0;background:transparent;padding:3px 0;font:inherit;font-weight:700;color:inherit}
+#weightsPage .point-toggle:hover,#weightsPage .point-toggle:focus-visible{color:var(--blue2)}
+#weightsPage .point-toggle:focus-visible{outline:2px solid #8cb4e7;outline-offset:2px;border-radius:3px}
+#weightsPage .point-chevron{flex:none;display:inline-block;width:14px;text-align:center;color:#73859b;font-size:11px}
+#weightsPage .point-toggle[aria-expanded="true"] .point-chevron{transform:rotate(90deg);color:var(--blue2)}
+#weightsPage .point-detail-row td{padding:7px 12px 12px 24px;background:#f7f9fc}
+#weightsPage .point-committee-list{display:grid;gap:0;max-height:300px;overflow:auto}
+#weightsPage .point-committee-item{display:flex;align-items:baseline;gap:8px;justify-content:space-between;padding:5px 0;border-bottom:1px solid #e6ebf2;font-size:13px}
+#weightsPage .point-committee-item:last-child{border-bottom:0}
+#weightsPage .point-committee-item span:first-child{min-width:0;overflow-wrap:anywhere}
+#weightsPage .point-committee-item .meta{flex:none;font-size:12px}
+@media(max-width:480px){#weightsPage .point-detail-row td{padding-left:12px}#weightsPage .point-committee-item{font-size:12px}}
 </style></head><body>
 <section id="loginPage" class="login">
   <div class="login-card">
@@ -241,7 +253,7 @@ function renderSearchDetail(key){
  el.innerHTML=toolbar+html;
  if(weighted)$('detailPointSort').onchange=()=>{searchState[key].detailSort=$('detailPointSort').value;renderSearchDetail(key)};
 }
-const pointDrafts=new Map();let pointsSaving=false;
+const pointDrafts=new Map(),pointExpanded=new Set();let pointsSaving=false;
 const titleKey=t=>String(t??'').trim().toLocaleLowerCase('ms');
 function pointGroups(){
  const groups=new Map();
@@ -268,8 +280,21 @@ function drawWeights(){
   const changed=pointDrafts.has(g.key),v=changed?pointDrafts.get(g.key):(g.points??'');
   const count=g.roles.reduce((sum,r)=>sum+members(r.id).length,0);
   const note=g.conflict?'<small class="point-conflict">Konflik: '+esc(g.vals.map(x=>x==null?'—':x).join(', '))+'</small>':'';
-  return '<tr class="'+(changed?'changed':'')+'"><td><strong>'+esc(g.title)+'</strong>'+note+'</td><td class="count-col text-secondary">'+count+'</td><td class="value-col"><input class="point-input" type="number" inputmode="numeric" min="0" max="100" step="1" placeholder="—" aria-label="Mata '+esc(g.title)+'" data-point-index="'+i+'" value="'+esc(v)+'" '+(disabled?'disabled':'')+'></td></tr>';
+  const expanded=pointExpanded.has(g.key);
+  const detailId='pointDetail'+i;
+  const committeeRows=g.roles.map(r=>({name:committee(r.committee_id)?.name||'Jawatankuasa',field:committee(r.committee_id)?.field||'',count:members(r.id).length})).sort((a,b)=>compareText(a.name,b.name));
+  const detail='<tr id="'+detailId+'" class="point-detail-row" '+(expanded?'':'hidden')+'><td colspan="3"><div class="meta mb-1">'+committeeRows.length+' jawatankuasa</div><div class="point-committee-list">'+committeeRows.map(c=>'<div class="point-committee-item"><span>'+esc(c.name)+(c.field?' <small class="meta">· '+esc(c.field)+'</small>':'')+'</span><span class="meta">'+c.count+' pelantikan</span></div>').join('')+'</div></td></tr>';
+  return '<tr class="'+(changed?'changed':'')+'"><td><button type="button" class="point-toggle" data-point-toggle="'+i+'" aria-expanded="'+expanded+'" aria-controls="'+detailId+'" title="Lihat jawatankuasa"><span class="point-chevron" aria-hidden="true">▸</span><span>'+esc(g.title)+'</span></button>'+note+'</td><td class="count-col text-secondary">'+count+'</td><td class="value-col"><input class="point-input" type="number" inputmode="numeric" min="0" max="100" step="1" placeholder="—" aria-label="Mata '+esc(g.title)+'" data-point-index="'+i+'" value="'+esc(v)+'" '+(disabled?'disabled':'')+'></td></tr>'+detail;
  }).join('')+'</tbody></table>':'<p class="empty-state">Tiada jawatan sepadan.</p>';
+ $('weightList').querySelectorAll('[data-point-toggle]').forEach(btn=>{
+  const g=rows[n(btn.dataset.pointToggle)];
+  btn.onclick=()=>{
+   const open=!pointExpanded.has(g.key);
+   if(open)pointExpanded.add(g.key);else pointExpanded.delete(g.key);
+   btn.setAttribute('aria-expanded',String(open));
+   $(btn.getAttribute('aria-controls')).hidden=!open;
+  };
+ });
  $('weightList').querySelectorAll('[data-point-index]').forEach(el=>{
   const g=rows[n(el.dataset.pointIndex)];
   el.oninput=()=>{
