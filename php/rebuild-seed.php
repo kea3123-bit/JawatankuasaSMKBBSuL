@@ -1,5 +1,5 @@
 <?php
-// Committee titles and role labels only. No staff identity data.
+// Source-derived committee/role catalogue; no names or emails. Review ambiguous roles before scoring.
 return json_decode(<<<'JSON'
 [
   {
@@ -371,6 +371,10 @@ return json_decode(<<<'JSON'
         "rank": 5
       },
       {
+        "name": "Setiausaha LDP/PLC",
+        "rank": 5
+      },
+      {
         "name": "Setiausaha MOEIS",
         "rank": 5
       },
@@ -470,6 +474,22 @@ return json_decode(<<<'JSON'
       {
         "name": "AJK Aset Sekolah",
         "rank": 7
+      },
+      {
+        "name": "Lembaga Pemeriksa Pelupusan Aset Alih",
+        "rank": null
+      },
+      {
+        "name": "Lembaga Pemeriksa Pelupusan Stok",
+        "rank": null
+      },
+      {
+        "name": "Pegawai Aset",
+        "rank": null
+      },
+      {
+        "name": "Pegawai Pemeriksa Aset Alih",
+        "rank": null
       }
     ]
   },
@@ -580,7 +600,23 @@ return json_decode(<<<'JSON'
         "rank": null
       },
       {
+        "name": "Naib Yang Dipertua",
+        "rank": null
+      },
+      {
+        "name": "Pemeriksa Kira-Kira",
+        "rank": null
+      },
+      {
         "name": "Penasihat",
+        "rank": null
+      },
+      {
+        "name": "Penolong Bendahari",
+        "rank": null
+      },
+      {
+        "name": "Yang Dipertua",
         "rank": null
       }
     ]
@@ -617,6 +653,14 @@ return json_decode(<<<'JSON'
       {
         "name": "Bendahari",
         "rank": null
+      },
+      {
+        "name": "Juru Audit",
+        "rank": null
+      },
+      {
+        "name": "Naib Bendahari",
+        "rank": null
       }
     ]
   },
@@ -634,15 +678,15 @@ return json_decode(<<<'JSON'
         "rank": 2
       },
       {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
         "name": "Setiausaha Headcount",
         "rank": 5
       },
       {
         "name": "Setiausaha HIP/MBMMBI",
+        "rank": 5
+      },
+      {
+        "name": "Setiausaha Kurikulum",
         "rank": 5
       },
       {
@@ -694,10 +738,6 @@ return json_decode(<<<'JSON'
         "rank": 5
       },
       {
-        "name": "SU Kurikulum",
-        "rank": 5
-      },
-      {
         "name": "AJK",
         "rank": 7
       },
@@ -707,10 +747,6 @@ return json_decode(<<<'JSON'
       },
       {
         "name": "Guru Kanan Mata Pelajaran",
-        "rank": null
-      },
-      {
-        "name": "Pengetua",
         "rank": null
       }
     ]
@@ -741,12 +777,6 @@ return json_decode(<<<'JSON'
         "rank": 7
       }
     ]
-  },
-  {
-    "field": "Kurikulum",
-    "group": "",
-    "name": "JAWATANKUASA PANITIA MATA PELAJARAN",
-    "roles": []
   },
   {
     "field": "Kurikulum",
@@ -1210,6 +1240,18 @@ return json_decode(<<<'JSON'
       },
       {
         "name": "Ketua Guru Disiplin",
+        "rank": null
+      },
+      {
+        "name": "Ketua Guru Pengawas",
+        "rank": null
+      },
+      {
+        "name": "Penolong Ketua Guru Disiplin",
+        "rank": null
+      },
+      {
+        "name": "Penolong Ketua Guru Pengawas",
         "rank": null
       }
     ]
@@ -1704,6 +1746,10 @@ return json_decode(<<<'JSON'
         "rank": 2
       },
       {
+        "name": "Penyelaras SPBT Tingkatan 1",
+        "rank": 3
+      },
+      {
         "name": "Penyelaras SPBT Tingkatan 2",
         "rank": 3
       },
@@ -1968,6 +2014,10 @@ return json_decode(<<<'JSON'
       {
         "name": "Naib Pengerusi",
         "rank": 2
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
       },
       {
         "name": "Pen. Setiausaha",
@@ -2529,12 +2579,6 @@ return json_decode(<<<'JSON'
   },
   {
     "field": "Kokurikulum",
-    "group": "",
-    "name": "SENARAI GURU PEMBIMBING DAN PENGIRING PERTANDINGAN KOAKADEMIK",
-    "roles": []
-  },
-  {
-    "field": "Kokurikulum",
     "group": "Sukan dan Permainan",
     "name": "Olahraga",
     "roles": [
@@ -3044,7 +3088,11 @@ return json_decode(<<<'JSON'
     "name": "Forum Remaja",
     "roles": [
       {
-        "name": "Pembimbing / Pengiring",
+        "name": "Pembimbing",
+        "rank": null
+      },
+      {
+        "name": "Pengiring",
         "rank": null
       }
     ]
@@ -3066,7 +3114,11 @@ return json_decode(<<<'JSON'
     "name": "Bahas Ala Parlimen",
     "roles": [
       {
-        "name": "Pembimbing / Pengiring",
+        "name": "Pembimbing",
+        "rank": null
+      },
+      {
+        "name": "Pengiring",
         "rank": null
       }
     ]
@@ -3077,7 +3129,7 @@ return json_decode(<<<'JSON'
     "name": "Mengarang Esei",
     "roles": [
       {
-        "name": "Pembimbing / Pengiring",
+        "name": "Pembimbing",
         "rank": null
       }
     ]
@@ -3099,7 +3151,11 @@ return json_decode(<<<'JSON'
     "name": "Bicara Berirama",
     "roles": [
       {
-        "name": "Pembimbing / Pengiring",
+        "name": "Pembimbing",
+        "rank": null
+      },
+      {
+        "name": "Pengiring",
         "rank": null
       }
     ]
@@ -3122,6 +3178,10 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Pembimbing / Pengiring",
+        "rank": null
+      },
+      {
+        "name": "Pengurus",
         "rank": null
       }
     ]
@@ -3154,7 +3214,11 @@ return json_decode(<<<'JSON'
     "name": "Choral Speaking",
     "roles": [
       {
-        "name": "Pembimbing / Pengiring",
+        "name": "Pembimbing",
+        "rank": null
+      },
+      {
+        "name": "Pengiring",
         "rank": null
       }
     ]
@@ -3199,6 +3263,17 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Pembimbing / Pengiring",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Kurikulum",
+    "group": "Panitia Mata Pelajaran",
+    "name": "Panitia Pendidikan Jasmani dan Pendidikan Kesihatan",
+    "roles": [
+      {
+        "name": "Ketua Panitia Pendidikan Jasmani dan Pendidikan Kesihatan",
         "rank": null
       }
     ]
