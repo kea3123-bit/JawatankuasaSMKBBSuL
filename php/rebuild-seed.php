@@ -2400,19 +2400,19 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Guru Penasihat",
-        "rank": null
+        "rank": 11
       },
       {
         "name": "Ketua",
-        "rank": null
+        "rank": 9
       },
       {
         "name": "Penasihat",
-        "rank": null
+        "rank": 11
       },
       {
         "name": "Penolong Ketua",
-        "rank": null
+        "rank": 10
       }
     ]
   },
@@ -2423,19 +2423,19 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Guru Penasihat",
-        "rank": null
+        "rank": 11
       },
       {
         "name": "Ketua",
-        "rank": null
+        "rank": 9
       },
       {
         "name": "Penasihat",
-        "rank": null
+        "rank": 11
       },
       {
         "name": "Penolong Ketua",
-        "rank": null
+        "rank": 10
       }
     ]
   },
@@ -2446,19 +2446,19 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Guru Penasihat",
-        "rank": null
+        "rank": 11
       },
       {
         "name": "Ketua",
-        "rank": null
+        "rank": 9
       },
       {
         "name": "Penasihat",
-        "rank": null
+        "rank": 11
       },
       {
         "name": "Penolong Ketua",
-        "rank": null
+        "rank": 10
       }
     ]
   },
@@ -2469,19 +2469,19 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Guru Penasihat",
-        "rank": null
+        "rank": 11
       },
       {
         "name": "Ketua",
-        "rank": null
+        "rank": 9
       },
       {
         "name": "Penasihat",
-        "rank": null
+        "rank": 11
       },
       {
         "name": "Penolong Ketua",
-        "rank": null
+        "rank": 10
       }
     ]
   },
@@ -2584,15 +2584,15 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Guru Penasihat",
-        "rank": null
+        "rank": 11
       },
       {
         "name": "Ketua",
-        "rank": null
+        "rank": 9
       },
       {
         "name": "Penolong",
-        "rank": null
+        "rank": 10
       }
     ]
   },
@@ -2603,15 +2603,15 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Guru Penasihat",
-        "rank": null
+        "rank": 11
       },
       {
         "name": "Ketua",
-        "rank": null
+        "rank": 9
       },
       {
         "name": "Penolong",
-        "rank": null
+        "rank": 10
       }
     ]
   },
@@ -2622,15 +2622,15 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Guru Penasihat",
-        "rank": null
+        "rank": 11
       },
       {
         "name": "Ketua",
-        "rank": null
+        "rank": 9
       },
       {
         "name": "Penolong",
-        "rank": null
+        "rank": 10
       }
     ]
   },
@@ -2641,15 +2641,15 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Guru Penasihat",
-        "rank": null
+        "rank": 11
       },
       {
         "name": "Ketua",
-        "rank": null
+        "rank": 9
       },
       {
         "name": "Penolong",
-        "rank": null
+        "rank": 10
       }
     ]
   },
@@ -2660,15 +2660,15 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Guru Penasihat",
-        "rank": null
+        "rank": 11
       },
       {
         "name": "Ketua",
-        "rank": null
+        "rank": 9
       },
       {
         "name": "Penolong",
-        "rank": null
+        "rank": 10
       }
     ]
   },
@@ -2679,15 +2679,15 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Guru Penasihat",
-        "rank": null
+        "rank": 11
       },
       {
         "name": "Ketua",
-        "rank": null
+        "rank": 9
       },
       {
         "name": "Penolong",
-        "rank": null
+        "rank": 10
       }
     ]
   },
@@ -2698,15 +2698,15 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Guru Penasihat",
-        "rank": null
+        "rank": 11
       },
       {
         "name": "Ketua",
-        "rank": null
+        "rank": 9
       },
       {
         "name": "Penolong",
-        "rank": null
+        "rank": 10
       }
     ]
   },
@@ -2717,15 +2717,15 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Guru Penasihat",
-        "rank": null
+        "rank": 11
       },
       {
         "name": "Ketua",
-        "rank": null
+        "rank": 9
       },
       {
         "name": "Penolong",
-        "rank": null
+        "rank": 10
       }
     ]
   },
@@ -2736,15 +2736,15 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Guru Penasihat",
-        "rank": null
+        "rank": 11
       },
       {
         "name": "Ketua",
-        "rank": null
+        "rank": 9
       },
       {
         "name": "Penolong",
-        "rank": null
+        "rank": 10
       }
     ]
   },
@@ -2755,15 +2755,15 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Guru Penasihat",
-        "rank": null
+        "rank": 11
       },
       {
         "name": "Ketua",
-        "rank": null
+        "rank": 9
       },
       {
         "name": "Penolong",
-        "rank": null
+        "rank": 10
       }
     ]
   },
@@ -2774,15 +2774,15 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Guru Penasihat",
-        "rank": null
+        "rank": 11
       },
       {
         "name": "Ketua",
-        "rank": null
+        "rank": 9
       },
       {
         "name": "Penolong",
-        "rank": null
+        "rank": 10
       }
     ]
   },
@@ -2793,15 +2793,15 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Guru Penasihat",
-        "rank": null
+        "rank": 11
       },
       {
         "name": "Ketua",
-        "rank": null
+        "rank": 9
       },
       {
         "name": "Penolong",
-        "rank": null
+        "rank": 10
       }
     ]
   },
@@ -2812,15 +2812,15 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Guru Penasihat",
-        "rank": null
+        "rank": 11
       },
       {
         "name": "Ketua",
-        "rank": null
+        "rank": 9
       },
       {
         "name": "Penolong",
-        "rank": null
+        "rank": 10
       }
     ]
   },
@@ -2831,15 +2831,15 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Guru Penasihat",
-        "rank": null
+        "rank": 11
       },
       {
         "name": "Ketua",
-        "rank": null
+        "rank": 9
       },
       {
         "name": "Penolong",
-        "rank": null
+        "rank": 10
       }
     ]
   },
@@ -2850,15 +2850,15 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Guru Penasihat",
-        "rank": null
+        "rank": 11
       },
       {
         "name": "Ketua",
-        "rank": null
+        "rank": 9
       },
       {
         "name": "Penolong",
-        "rank": null
+        "rank": 10
       }
     ]
   },
@@ -2869,15 +2869,15 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Guru Penasihat",
-        "rank": null
+        "rank": 11
       },
       {
         "name": "Ketua",
-        "rank": null
+        "rank": 9
       },
       {
         "name": "Penolong",
-        "rank": null
+        "rank": 10
       }
     ]
   },
@@ -2888,15 +2888,15 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Guru Penasihat",
-        "rank": null
+        "rank": 11
       },
       {
         "name": "Ketua",
-        "rank": null
+        "rank": 9
       },
       {
         "name": "Penolong",
-        "rank": null
+        "rank": 10
       }
     ]
   },
@@ -2907,15 +2907,15 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Guru Penasihat",
-        "rank": null
+        "rank": 11
       },
       {
         "name": "Ketua",
-        "rank": null
+        "rank": 9
       },
       {
         "name": "Penolong",
-        "rank": null
+        "rank": 10
       }
     ]
   },
@@ -2926,15 +2926,15 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Guru Penasihat",
-        "rank": null
+        "rank": 11
       },
       {
         "name": "Ketua",
-        "rank": null
+        "rank": 9
       },
       {
         "name": "Penolong",
-        "rank": null
+        "rank": 10
       }
     ]
   },
@@ -2945,15 +2945,15 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Guru Penasihat",
-        "rank": null
+        "rank": 11
       },
       {
         "name": "Ketua",
-        "rank": null
+        "rank": 9
       },
       {
         "name": "Penolong",
-        "rank": null
+        "rank": 10
       }
     ]
   },
@@ -2964,15 +2964,15 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Guru Penasihat",
-        "rank": null
+        "rank": 11
       },
       {
         "name": "Ketua",
-        "rank": null
+        "rank": 9
       },
       {
         "name": "Penolong",
-        "rank": null
+        "rank": 10
       }
     ]
   },
@@ -2983,15 +2983,15 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Guru Penasihat",
-        "rank": null
+        "rank": 11
       },
       {
         "name": "Ketua",
-        "rank": null
+        "rank": 9
       },
       {
         "name": "Penolong",
-        "rank": null
+        "rank": 10
       }
     ]
   },
@@ -3002,15 +3002,15 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Guru Penasihat",
-        "rank": null
+        "rank": 11
       },
       {
         "name": "Ketua",
-        "rank": null
+        "rank": 9
       },
       {
         "name": "Penolong",
-        "rank": null
+        "rank": 10
       }
     ]
   },
@@ -3021,15 +3021,15 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Guru Penasihat",
-        "rank": null
+        "rank": 11
       },
       {
         "name": "Ketua",
-        "rank": null
+        "rank": 9
       },
       {
         "name": "Penolong",
-        "rank": null
+        "rank": 10
       }
     ]
   },
@@ -3040,15 +3040,15 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Guru Penasihat",
-        "rank": null
+        "rank": 11
       },
       {
         "name": "Ketua",
-        "rank": null
+        "rank": 9
       },
       {
         "name": "Penolong",
-        "rank": null
+        "rank": 10
       }
     ]
   },
@@ -3059,15 +3059,15 @@ return json_decode(<<<'JSON'
     "roles": [
       {
         "name": "Guru Penasihat",
-        "rank": null
+        "rank": 11
       },
       {
         "name": "Ketua",
-        "rank": null
+        "rank": 9
       },
       {
         "name": "Penolong",
-        "rank": null
+        "rank": 10
       }
     ]
   },
