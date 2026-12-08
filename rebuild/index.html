@@ -74,7 +74,7 @@ body{background:var(--bg);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-se
 <div class="search-toolbar"><select class="form-select" id="adminSearchType" aria-label="Jenis carian"><option value="all">Semua jenis</option><option value="teacher">Nama guru</option><option value="committee">Jawatankuasa</option><option value="role">Jawatan</option></select><select class="form-select" id="adminSearchField" aria-label="Bidang"><option value="">Semua bidang</option></select><select class="form-select" id="adminSearchSort" aria-label="Susunan hasil"><option value="desc" selected>Mata tertinggi ↓</option><option value="asc">Mata terendah ↑</option><option value="name">Nama A–Z</option></select></div></div>
 <div class="search-grid"><div class="search-results"><div class="meta mb-2" id="adminSearchCount" aria-live="polite"></div><div id="adminSearchResults"></div></div><div class="panel detail-panel" id="adminSearchDetail"><div class="empty-state">Pilih hasil carian untuk melihat pelantikan.</div></div></div></section>
 <section id="committeesPage" hidden><div id="adminTools" class="panel"><div class="flexline"><strong id="sessionStatus"></strong><div class="spacer"></div><button id="seed" class="primary">Import katalog jawatankuasa</button><button id="publish">Terbitkan</button></div><p class="meta mb-0 mt-2">Urus katalog dan pelantikan. Sesi diterbitkan perlu dibuka kunci untuk perubahan.</p></div><div class="panel flexline"><input id="search" class="form-control" placeholder="Cari jawatankuasa, jawatan atau nama guru"><select id="fieldFilter" class="form-select w-auto"><option value="">Semua bidang</option></select><button class="primary" id="addCommittee">+ Jawatankuasa</button></div><div class="layout"><div id="folders"></div><div class="panel" id="detail">Pilih jawatankuasa.</div></div></section>
-<section id="weightsPage" hidden><div class="panel points-panel"><h2 class="points-title">Nilai Mata Jawatan</h2><div class="points-toolbar"><input type="search" id="weightQuery" class="form-control" placeholder="Cari jawatan..." aria-label="Cari jawatan"><select class="form-select" id="weightFilter" aria-label="Status mata"><option value="">Semua jawatan</option><option value="pending">Belum ditetapkan / konflik</option><option value="assigned">Sudah ditetapkan</option></select><select class="form-select" id="weightSort" aria-label="Susunan jawatan"><option value="name">Nama A–Z</option><option value="desc">Mata tertinggi</option><option value="asc">Mata terendah</option></select></div><div class="points-actions"><span id="weightCount" class="meta" aria-live="polite"></span><button id="weightReset" type="button">Batal perubahan</button><button id="weightSave" type="button" class="primary">Simpan perubahan</button></div><p class="meta mt-2 mb-2" id="weightHint" aria-live="polite"></p><div id="weightList"></div></div></section>
+<section id="weightsPage" hidden><div class="panel points-panel"><h2 class="points-title">Nilai Mata Jawatan</h2><div class="points-toolbar"><input type="search" id="weightQuery" class="form-control" placeholder="Cari jawatan..." aria-label="Cari jawatan"><select class="form-select" id="weightFilter" aria-label="Status mata"><option value="">Semua jawatan</option><option value="pending">Belum ditetapkan / konflik</option><option value="assigned">Sudah ditetapkan</option></select><select class="form-select" id="weightSort" aria-label="Susunan jawatan"><option value="name">Nama A–Z</option><option value="desc">Mata tertinggi</option><option value="asc">Mata terendah</option></select></div><div class="points-actions"><span id="weightCount" class="meta" aria-live="polite"></span><button id="catalogAdd" type="button">+ Jawatan</button><button id="weightReset" type="button">Batal perubahan</button><button id="weightSave" type="button" class="primary">Simpan perubahan</button></div><p class="meta mt-2 mb-2" id="weightHint" aria-live="polite"></p><div id="weightList"></div></div></section>
 <section id="duplicatesPage" hidden>
 <div class="panel hero-search"><div class="eyebrow">Pentadbiran · Semakan pelantikan</div><h1>Semakan Duplicate</h1><p>Semak individu yang memegang dua atau lebih jawatan berlainan dalam jawatankuasa yang sama. Padam hanya pelantikan yang tidak diperlukan; jawatan lain dan pelantikan di jawatankuasa lain dikekalkan.</p><div class="kpis"><div><b id="duplicateGroups">0</b>Kes bertindih</div><div><b id="duplicatePeople">0</b>Individu terlibat</div><div><b id="duplicateExtra">0</b>Pelantikan tambahan</div></div><div class="search-toolbar"><input type="search" class="form-control" id="duplicateQuery" placeholder="Cari guru, jawatankuasa atau jawatan..." aria-label="Cari duplicate" style="flex:2;min-width:180px"><select class="form-select" id="duplicateField" aria-label="Bidang"><option value="">Semua bidang</option></select><select class="form-select" id="duplicateSort" aria-label="Susun duplicate"><option value="count">Bilangan jawatan tertinggi</option><option value="points">Jumlah mata tertinggi</option><option value="name">Nama guru A–Z</option><option value="committee">Jawatankuasa A–Z</option></select></div></div>
 <div id="duplicateLock" class="panel" hidden><div class="flexline"><span>Sesi dikunci. Buka kunci di Pengurusan Jawatankuasa untuk memadam pelantikan.</span><button type="button" class="btn btn-outline-primary" id="duplicateGoManage">Pengurusan Jawatankuasa</button></div></div><div id="duplicateCount" class="meta mb-2" aria-live="polite"></div><div id="duplicateResults"></div><div class="panel hero-search mt-3"><div class="eyebrow">Semakan · Merentas jawatankuasa</div><h2>Pertindihan Jawatan</h2><p>Jawatan yang sama dalam jawatankuasa berlainan boleh dipautkan bagi individu yang sama. Semua pelantikan kekal; mata hanya dikira pada pelantikan utama.</p><input type="search" class="form-control" id="linkQuery" placeholder="Cari guru, jawatan atau jawatankuasa"><p id="linkStatus" class="meta mt-2 mb-0"></p></div><div id="linkedResults"></div><div id="linkResults"></div></section>
@@ -122,15 +122,18 @@ function draw(){if(!d)return;const q=$('search').value.trim().toLowerCase(),f=$(
 function drawDetail(){const c=committee(cid);if(!c){$('detail').textContent='Pilih jawatankuasa.';return}const rs=d.roles.filter(r=>String(r.committee_id)===cid);$('detail').innerHTML='<h2>'+esc(c.name)+'</h2><p class="meta">'+esc(c.field)+' · '+rs.length+' jawatan</p>'+(editable()?'<div class="flexline"><button id="editCommittee">Ubah</button><button class="primary" id="newRole">+ Jawatan</button><button class="danger" id="deleteCommittee">Padam</button></div>':'')+rs.map(r=>'<div class="role"><div class="flexline"><b>'+esc(roleDisplay(r))+'</b>'+(admin()?'<span class="points">'+(weight(r)==null?'Belum ditetapkan':weight(r)+' mata')+'</span>':'')+'<span class="meta">'+members(r.id).length+' ahli</span>'+(editable()?'<button data-role="'+r.id+'">Ubah</button><button data-add="'+r.id+'">+ Guru</button><button class="danger" data-delete="'+r.id+'">Padam</button>':'')+'</div>'+members(r.id).map(m=>'<div class="member"><span>'+esc(m.name)+(admin()&&!n(m.person_active)?' (tidak aktif)':'')+'</span>'+(admin()?'<span class="points">'+(m.points==null?'Semak':m.points+' mata')+'</span>'+linkedNote(m):'')+(editable()?'<button data-move="'+m.id+'">Ubah / Pindah</button><button class="danger" data-remove="'+m.id+'">Padam</button>':'')+'</div>').join('')+'</div>').join('');if(editable()){$('editCommittee').onclick=()=>committeeForm(c);$('newRole').onclick=()=>roleForm(null);$('deleteCommittee').onclick=()=>confirm('Padam jawatankuasa kosong?')&&mutate('jtRbDeleteCommittee',{id:n(cid)})}$('detail').querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>roleForm(role(b.dataset.role)));$('detail').querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>assignForm(role(b.dataset.add)));$('detail').querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>confirm('Padam jawatan kosong?')&&mutate('jtRbDeleteRole',{id:n(b.dataset.delete)}));$('detail').querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>{const m=d.members.find(x=>String(x.id)===b.dataset.move);assignForm(role(m.role_id),m)});$('detail').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>confirm('Padam pelantikan ini?')&&mutate('jtRbRemove',{id:n(b.dataset.remove)}))}
 function committeeForm(c){modal(c?'Ubah jawatankuasa':'Tambah jawatankuasa',field('Nama',input('cname',c?.name,255))+field('Bidang',select('cfield',fields.map(x=>[x,x]),c?.field||fields[0]))+field('Kumpulan (pilihan)','<input id="cgroup" maxlength="100" value="'+esc(c?.group_name)+'">'),()=>mutate('jtRbCommittee',{id:n(c?.id),name:$('cname').value,field:$('cfield').value,group:$('cgroup').value}))}
 function roleForm(r){
- if(!d.directPointsReady){alert('Pasang backend dan migrasi nilai mata jawatan dahulu.');return}
- modal(r?'Ubah jawatan':'Tambah jawatan',field('Nama sebenar jawatan',input('rtitle',r?.title))+field('Nilai mata (0–100, kosong jika belum ditetapkan)','<input id="rpoints" type="number" min="0" max="100" step="1" value="'+esc(weight(r))+'">'),()=>{
-  const x=$('rpoints');if(!x.checkValidity()){x.reportValidity();return}
-  const title=$('rtitle').value.trim(),points=x.value===''?null:n(x.value);
-  if(!confirm('Simpan nilai mata bagi semua jawatan bernama '+title+'? Pelantikan guru dikekalkan.'))return;
-  mutate('jtRbRole',{id:n(r?.id),committeeId:n(cid),title,points});
+ if(!d.catalogReady){alert('Pasang backend dan migrasi daftar induk jawatan dahulu.');return}
+ const options=(d.catalog||[]).map(x=>({id:x.id,title:x.title,meta:x.points==null?'Belum ditetapkan':x.points+' mata'}));
+ modal(r?'Tukar jawatan':'Tambah jawatan',field('Pilih jawatan daripada Nilai Mata Jawatan',pickerMarkup('masterRole','Cari nama jawatan'))+'<p class="meta">Nama dan nilai mata hanya boleh diubah di Nilai Mata Jawatan. <a href="#weights" id="goCatalog">Buka daftar jawatan</a>.</p>',()=>{
+  const id=$('masterRole').value;if(!id){$('editPreview').textContent='Pilih jawatan daripada daftar induk.';return}
+  const selected=d.catalog.find(x=>kId(x.id)===id);
+  if(!selected)return;
+  if(r&&kId(r.catalog_id)!==id&&!confirm('Tukar jawatan dalam jawatankuasa ini sahaja? Pelantikan guru kekal, tetapi pautan mata bagi pelantikan ini akan dibuka.'))return;
+  mutate('jtRbRole',{id:n(r?.id),committeeId:n(cid),catalogId:n(id)});
  });
- $('rtitle').onchange=()=>{const title=$('rtitle').value.trim().toLowerCase();const rs=d.roles.filter(x=>x.title.trim().toLowerCase()===title);const vals=[...new Set(rs.map(weight))];if(vals.length===1)$('rpoints').value=vals[0]??'';else if(vals.length>1)$('editPreview').textContent='Nama ini mempunyai nilai berbeza. Pilih nilai yang sepatutnya.'};
- $('editPreview').textContent='Nilai digunakan pada semua jawatan dengan nama yang sama.';
+ $('goCatalog').onclick=()=>{$('editor').close()};
+ const preview=()=>{const x=d.catalog.find(x=>kId(x.id)===$('masterRole').value);$('editPreview').textContent=x?'Nilai mata: '+(x.points==null?'Belum ditetapkan':x.points+' mata'):'Pilih jawatan daripada daftar induk.'};
+ bindPicker('masterRole',options,r?.catalog_id,preview);preview();
 }
 
 function pickerMarkup(id,placeholder){
@@ -161,6 +164,7 @@ function bindPicker(id,items,selected,onChange){
  const initial=lookup(selected);value.value=initial?String(initial.id):'';query.value=initial?.title||'';if(initial)help.textContent='Pilihan: '+initial.title+(initial.meta?' · '+initial.meta:'');close();
 }
 function assignForm(r,m=null){
+ if(!d.catalogReady){alert('Pasang migrasi daftar induk jawatan dahulu.');return}
  const options=d.roles.filter(x=>weight(x)!=null||String(x.id)===String(r.id));
  const roleOptions=options.map(x=>({id:x.id,title:(committee(x.committee_id)?.name||'')+' / '+roleDisplay(x),search:x.title,meta:weight(x)==null?'Semak':weight(x)+' mata'}));
  const personOptions=d.people.slice().sort((a,b)=>total(a.id)-total(b.id)||a.name.localeCompare(b.name)).map(p=>({id:p.id,title:p.name,meta:total(p.id)+' mata'}));
@@ -256,6 +260,11 @@ function renderSearchDetail(key){
 const pointDrafts=new Map(),pointExpanded=new Set();let pointsSaving=false;
 const titleKey=t=>String(t??'').trim().toLocaleLowerCase('ms');
 function pointGroups(){
+ if(d.catalogReady){
+  const groups=new Map((d.catalog||[]).map(c=>[kId(c.id),{key:kId(c.id),id:c.id,title:c.title,points:c.points==null?null:n(c.points),conflict:!!n(c.needs_review),vals:[],roles:[]}]));
+  for(const r of d.roles){const g=groups.get(kId(r.catalog_id));if(g)g.roles.push(r)}
+  return [...groups.values()];
+ }
  const groups=new Map();
  for(const r of d.roles){const k=titleKey(r.title);if(!groups.has(k))groups.set(k,{key:k,title:r.title,roles:[]});groups.get(k).roles.push(r)}
  return [...groups.values()].map(g=>{const vals=[...new Set(g.roles.map(weight))];return {...g,points:vals.length===1?vals[0]:null,conflict:vals.length>1,vals}});
@@ -265,27 +274,29 @@ function visiblePoints(){
  return pointGroups().filter(g=>match([g.title,...g.roles.map(r=>committee(r.committee_id)?.name)].join(' '),q)&&(!f||(f==='pending'?g.points==null:g.points!=null))).sort((a,b)=>(s==='name'?0:a.points==null&&b.points!=null?1:b.points==null&&a.points!=null?-1:(n(a.points)-n(b.points))*(s==='desc'?-1:1))||compareText(a.title,b.title));
 }
 function updatePointButtons(){
- const canEdit=editable()&&d.directPointsReady&&!pointsSaving;
+ const canEdit=editable()&&d.catalogReady&&!pointsSaving;
  const invalid=[...pointDrafts.values()].some(v=>v!==''&&(!/^\d+$/.test(v)||Number(v)>100));
  $('weightCount').textContent=visiblePoints().length+' jawatan'+(pointDrafts.size?' · '+pointDrafts.size+' diubah':'');
  $('weightSave').disabled=!canEdit||!pointDrafts.size||invalid;
  $('weightSave').textContent=pointsSaving?'Menyimpan…':'Simpan perubahan'+(pointDrafts.size?' ('+pointDrafts.size+')':'');
  $('weightReset').disabled=!canEdit||!pointDrafts.size;
- $('weightHint').textContent=!d.directPointsReady?'Pasang migrasi dan backend nilai mata dahulu.':!editable()?'Sesi dikunci. Buka kunci untuk mengubah mata.':invalid?'Masukkan nombor bulat 0–100.':'Ubah mata terus dalam jadual, kemudian simpan. Kosong = belum ditetapkan.';
+ $('catalogAdd').disabled=!canEdit;
+ $('weightHint').textContent=!d.catalogReady?'Pasang migrasi dan backend daftar induk dahulu.':!editable()?'Sesi dikunci. Buka kunci untuk mengubah mata.':invalid?'Masukkan nombor bulat 0–100.':'Ubah mata terus dalam jadual. Klik nama jawatan untuk lihat jawatankuasa dan ubah nama.';
 }
 function drawWeights(){
  if(!admin())return;
- const rows=visiblePoints(),disabled=!editable()||!d.directPointsReady||pointsSaving;
+ const rows=visiblePoints(),disabled=!editable()||!d.catalogReady||pointsSaving;
  $('weightList').innerHTML=rows.length?'<table class="points-table"><thead><tr><th scope="col">Jawatan</th><th scope="col" class="count-col">Pelantikan</th><th scope="col" class="value-col">Mata</th></tr></thead><tbody>'+rows.map((g,i)=>{
   const changed=pointDrafts.has(g.key),v=changed?pointDrafts.get(g.key):(g.points??'');
   const count=g.roles.reduce((sum,r)=>sum+members(r.id).length,0);
-  const note=g.conflict?'<small class="point-conflict">Konflik: '+esc(g.vals.map(x=>x==null?'—':x).join(', '))+'</small>':'';
+  const note=g.conflict?'<small class="point-conflict">'+(g.vals.length?'Konflik: '+esc(g.vals.map(x=>x==null?'—':x).join(', ')):'Nilai lama bercanggah · tetapkan mata')+'</small>':'';
   const expanded=pointExpanded.has(g.key);
   const detailId='pointDetail'+i;
   const committeeRows=g.roles.map(r=>({name:committee(r.committee_id)?.name||'Jawatankuasa',field:committee(r.committee_id)?.field||'',count:members(r.id).length})).sort((a,b)=>compareText(a.name,b.name));
-  const detail='<tr id="'+detailId+'" class="point-detail-row" '+(expanded?'':'hidden')+'><td colspan="3"><div class="meta mb-1">'+committeeRows.length+' jawatankuasa</div><div class="point-committee-list">'+committeeRows.map(c=>'<div class="point-committee-item"><span>'+esc(c.name)+(c.field?' <small class="meta">· '+esc(c.field)+'</small>':'')+'</span><span class="meta">'+c.count+' pelantikan</span></div>').join('')+'</div></td></tr>';
+  const detail='<tr id="'+detailId+'" class="point-detail-row" '+(expanded?'':'hidden')+'><td colspan="3"><div class="meta mb-1">'+committeeRows.length+' jawatankuasa'+(d.catalogReady?'<button type="button" class="btn btn-sm btn-outline-primary ms-2" data-catalog-edit="'+i+'" '+(disabled?'disabled':'')+'>Ubah nama</button>':'')+'</div><div class="point-committee-list">'+committeeRows.map(c=>'<div class="point-committee-item"><span>'+esc(c.name)+(c.field?' <small class="meta">· '+esc(c.field)+'</small>':'')+'</span><span class="meta">'+c.count+' pelantikan</span></div>').join('')+'</div></td></tr>';
   return '<tr class="'+(changed?'changed':'')+'"><td><button type="button" class="point-toggle" data-point-toggle="'+i+'" aria-expanded="'+expanded+'" aria-controls="'+detailId+'" title="Lihat jawatankuasa"><span class="point-chevron" aria-hidden="true">▸</span><span>'+esc(g.title)+'</span></button>'+note+'</td><td class="count-col text-secondary">'+count+'</td><td class="value-col"><input class="point-input" type="number" inputmode="numeric" min="0" max="100" step="1" placeholder="—" aria-label="Mata '+esc(g.title)+'" data-point-index="'+i+'" value="'+esc(v)+'" '+(disabled?'disabled':'')+'></td></tr>'+detail;
  }).join('')+'</tbody></table>':'<p class="empty-state">Tiada jawatan sepadan.</p>';
+ $('weightList').querySelectorAll('[data-catalog-edit]').forEach(btn=>btn.onclick=()=>catalogEditor(rows[n(btn.dataset.catalogEdit)]));
  $('weightList').querySelectorAll('[data-point-toggle]').forEach(btn=>{
   const g=rows[n(btn.dataset.pointToggle)];
   btn.onclick=()=>{
@@ -306,37 +317,45 @@ function drawWeights(){
  updatePointButtons();
 }
 async function savePointDrafts(){
- if(!editable()||!d.directPointsReady||pointsSaving||!pointDrafts.size)return;
- const groups=pointGroups(),batch=new Map();
+ if(!editable()||!d.catalogReady||pointsSaving||!pointDrafts.size)return;
+ const groups=pointGroups(),changes=[];
  for(const [key,v] of pointDrafts){
   const g=groups.find(x=>x.key===key);
   if(!g||v!==''&&(!/^\d+$/.test(v)||Number(v)>100)){alert('Semak nilai mata sebelum menyimpan.');return}
-  if(!batch.has(v))batch.set(v,[]);batch.get(v).push(g);
+  changes.push({id:n(g.id),points:v===''?null:Number(v)});
  }
- if(!confirm('Simpan perubahan bagi '+pointDrafts.size+' nama jawatan?'))return;
+ if(!confirm('Simpan perubahan bagi '+changes.length+' nama jawatan?'))return;
  pointsSaving=true;drawWeights();let error='';
  try{
-  for(const [v,gs] of batch){
-   const points=v===''?null:Number(v);
-   await bridge('jtRbSetRolePoints',state.token,{ids:gs.map(g=>n(g.roles[0].id)),points});
-   for(const g of gs){pointDrafts.delete(g.key);for(const r of g.roles)r.points=points}
-  }
+  await bridge('jtRbSaveCatalogPoints',state.token,{changes});
+  pointDrafts.clear();
  }catch(e){error=errMsg(e)}
  finally{
   pointsSaving=false;
   try{await reload()}catch(e){error=error||errMsg(e);drawWeights()}
-  if(error){msg('Semakan simpanan: '+error);alert(error+'\nPerubahan yang belum disahkan dikekalkan.')}
+  if(error){msg('Semakan simpanan: '+error);alert(error)}
   else msg('Nilai mata berjaya disimpan.');
  }
 }
-function pointEditor(gs){
- if(!editable()||!d.directPointsReady||!gs.length)return;
- modal(gs.length===1?'Nilai mata: '+gs[0].title:'Nilai mata '+gs.length+' nama jawatan',field('Mata (0–100, kosong jika belum ditetapkan)','<input id="newPoints" type="number" min="0" max="100" step="1" value="'+esc(gs.length===1?gs[0].points:'')+'">'),()=>{
-  const x=$('newPoints');if(!x.checkValidity()){x.reportValidity();return}
-  if(!confirm('Kemas kini semua jawatan dengan nama yang dipilih?'))return;
-  mutate('jtRbSetRolePoints',{ids:gs.map(g=>n(g.roles[0].id)),points:x.value===''?null:n(x.value)});
+function catalogEditor(g=null){
+ if(!editable()||!d.catalogReady||pointsSaving)return;
+ if(pointDrafts.size){alert('Simpan atau batalkan perubahan mata dahulu.');return}
+ modal(g?'Ubah jawatan induk':'Tambah jawatan induk',field('Nama jawatan',input('catalogTitle',g?.title))+field('Nilai mata (0–100, kosong jika belum ditetapkan)','<input id="catalogPoints" type="number" min="0" max="100" step="1" value="'+esc(g?.points)+'">'),()=>{
+  const x=$('catalogPoints');if(!x.checkValidity()){x.reportValidity();return}
+  const title=$('catalogTitle').value.trim();if(!title){$('editPreview').textContent='Masukkan nama jawatan.';return}
+  if(g&&!confirm('Kemas kini nama dan mata pada semua '+g.roles.length+' jawatankuasa yang menggunakan jawatan ini?'))return;
+  mutate('jtRbSaveCatalog',{id:n(g?.id),title,points:x.value===''?null:n(x.value)});
  });
- $('editPreview').textContent=gs.reduce((sum,g)=>sum+g.roles.length,0)+' rekod jawatan terlibat. Semua pelantikan kekal.';
+ $('editPreview').textContent=g?'Semua jawatankuasa yang merujuk jawatan ini akan diselaraskan.':'Jawatan baharu akan tersedia untuk dipilih dalam Pengurusan Jawatankuasa.';
+}
+function pointEditor(gs){
+ if(!editable()||!d.catalogReady||!gs.length)return;
+ modal(gs.length===1?'Nilai mata: '+gs[0].title:'Nilai mata '+gs.length+' jawatan',field('Mata (0–100, kosong jika belum ditetapkan)','<input id="newPoints" type="number" min="0" max="100" step="1" value="'+esc(gs.length===1?gs[0].points:'')+'">'),()=>{
+  const x=$('newPoints');if(!x.checkValidity()){x.reportValidity();return}
+  if(!confirm('Kemas kini nilai mata dalam daftar induk?'))return;
+  mutate('jtRbSaveCatalogPoints',{changes:gs.map(g=>({id:n(g.id),points:x.value===''?null:n(x.value)}))});
+ });
+ $('editPreview').textContent='Semua jawatankuasa yang merujuk jawatan ini akan diselaraskan.';
 }
 function toggleSidebar(open){$('sidebar').classList.toggle('open',open);$('sidebarBackdrop').hidden=!open;$('menuToggle').setAttribute('aria-expanded',String(open))}
 function route(){
@@ -406,14 +425,14 @@ function drawLinks(){
  const q=norm($('linkQuery').value),all=findLinkCandidates(),linked=findLinkedGroups(),filter=xs=>match(xs.flatMap(x=>[x.m.name,x.r.title,x.c.name,x.c.field]).join(' '),q);
  $('linkStatus').textContent=all.length+' cadangan · '+linked.length+' kumpulan dipautkan'+(!d.linkingReady?' · Pemasangan backend diperlukan untuk simpan pautan.':!editable()?' · Buka kunci sesi untuk mengubah pautan.':'');
  const rows=xs=>xs.map(x=>'<div class="duplicate-role"><div class="duplicate-role-name"><b>'+esc(x.r.title)+'</b><div class="meta">'+esc(x.c.field)+' · '+esc(x.c.name)+'</div>'+linkedNote(x.m)+'</div><span class="points">'+(x.m.points==null?'Semak':esc(x.m.points)+' mata')+'</span></div>').join('');
- const card=(xs,done,i)=>'<article class="panel duplicate-card"><div class="duplicate-heading"><div><h3>'+esc(xs[0].m.name)+'</h3><b>'+esc(xs[0].r.title)+'</b><div class="meta">'+(done?'Dipautkan':'Cadangan · Sahkan tugas sebenar sama')+'</div></div><span class="points">'+scoreMembers(xs.map(x=>x.m))+' mata semasa</span></div>'+rows(xs)+'<button type="button" class="btn '+(done?'btn-outline-secondary':'btn-primary')+' mt-2" data-'+(done?'unlink-group':'link-group')+'="'+i+'" '+(!editable()||!d.linkingReady||!d.directPointsReady?'disabled':'')+'>'+(done?'Nyahpaut kumpulan':'Semak & pautkan')+'</button></article>';
+ const card=(xs,done,i)=>'<article class="panel duplicate-card"><div class="duplicate-heading"><div><h3>'+esc(xs[0].m.name)+'</h3><b>'+esc(xs[0].r.title)+'</b><div class="meta">'+(done?'Dipautkan':'Cadangan · Sahkan tugas sebenar sama')+'</div></div><span class="points">'+scoreMembers(xs.map(x=>x.m))+' mata semasa</span></div>'+rows(xs)+'<button type="button" class="btn '+(done?'btn-outline-secondary':'btn-primary')+' mt-2" data-'+(done?'unlink-group':'link-group')+'="'+i+'" '+(!editable()||!d.linkingReady||!d.catalogReady?'disabled':'')+'>'+(done?'Nyahpaut kumpulan':'Semak & pautkan')+'</button></article>';
  $('linkedResults').innerHTML=linked.map((xs,i)=>filter(xs)?card(xs,true,i):'').join('');
  $('linkResults').innerHTML=all.map((xs,i)=>filter(xs)?card(xs,false,i):'').join('')||'<div class="panel meta">Tiada cadangan sepadan.</div>';
  $('linkResults').querySelectorAll('[data-link-group]').forEach(b=>b.onclick=()=>linkEditor(all[n(b.dataset.linkGroup)]));
  $('linkedResults').querySelectorAll('[data-unlink-group]').forEach(b=>b.onclick=()=>{const xs=linked[n(b.dataset.unlinkGroup)];if(confirm('Nyahpaut kumpulan ini? Semua mata asal akan dikira semula.'))mutate('jtRbUnlinkAssignments',{id:n(xs[0].m.id)})});
 }
 function linkEditor(xs){
- if(!editable()||!d.linkingReady||!d.directPointsReady)return;
+ if(!editable()||!d.linkingReady||!d.catalogReady)return;
  const choices=xs.map(x=>'<div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="linkChoice'+esc(x.m.id)+'" data-link-choice="'+esc(x.m.id)+'" '+(x.m.points==null?'disabled':'checked')+'><label for="linkChoice'+esc(x.m.id)+'">'+esc(x.c.name)+' · '+esc(x.r.title)+' ('+(x.m.points==null?'Semak':esc(x.m.points)+' mata')+')</label></div>').join('');
  const opts=xs.filter(x=>x.m.points!=null).map(x=>[x.m.id,x.c.name+' · '+x.m.points+' mata']);
  modal('Pautkan '+xs[0].m.name,choices+field('Pelantikan utama',select('linkPrimary',opts,opts[0]?.[0])),()=>{
@@ -426,7 +445,7 @@ function linkEditor(xs){
  $('editFields').querySelectorAll('[data-link-choice]').forEach(b=>b.onchange=preview);$('linkPrimary').onchange=preview;preview();
 }
 
-function bulkRank(title){pointEditor(pointGroups().filter(g=>g.key===titleKey(title)))}
+function bulkRank(title){pointEditor(pointGroups().filter(g=>titleKey(g.title)===titleKey(title)))}
 
 function drawReport(){
  if(!admin())return;
@@ -440,7 +459,7 @@ function drawReport(){
  const cols=[['name','Guru'],...fields.map(f=>[f,f]),['count','Bil. tugas'],['total','Jumlah']];
  $('report').innerHTML='<div class="kpis"><div><b>'+list.length+'</b>Guru</div><div><b>'+(list.length?(sum/list.length).toFixed(1):'0')+'</b>Purata mata</div><div><b>'+pending.length+'</b>Jawatan perlu semakan</div></div><p class="meta">Individu tidak aktif: '+d.members.filter(m=>!n(m.person_active)).length+' pelantikan · Belum ada nilai mata: '+d.members.filter(m=>m.points==null).length+'</p><h3>Rumusan agihan</h3><div class="table-responsive"><table class="table table-hover mb-0"><thead><tr>'+cols.map(([v,t])=>'<th><button data-report-col="'+esc(v)+'">'+esc(t)+(col===v?(dir===1?' ↑':' ↓'):'')+'</button></th>').join('')+'</tr></thead><tbody>'+stats.map(p=>'<tr><td>'+esc(p.name)+'</td>'+fields.map(f=>'<td>'+p.parts[f]+'</td>').join('')+'<td>'+p.count+'</td><td class="points">'+p.total+'</td></tr>').join('')+'</tbody></table></div><h3 class="mt-4">Jawatan belum mempunyai nilai mata</h3><p class="meta">Tetapkan nilai mata bagi nama jawatan sebenar.</p>'+[...new Map(pending.map(r=>[r.title,pending.filter(x=>x.title===r.title).length])).entries()].filter(([t,k])=>k>1).sort((a,b)=>b[1]-a[1]).map(([t,k])=>'<div class="member"><span>'+esc(t)+' · '+k+' jawatan</span>'+(editable()?'<button data-bulk="'+esc(t)+'">Tetapkan mata</button>':'')+'</div>').join('')+pending.map(r=>'<div class="member"><span>'+esc(committee(r.committee_id)?.name)+' · '+esc(roleDisplay(r))+' <small class="meta">('+roleMembers(r.id).length+' ahli)</small></span>'+(editable()?'<button data-audit="'+r.id+'">Tetapkan mata</button>':'')+'</div>').join('');
  $('report').querySelectorAll('[data-report-col]').forEach(b=>b.onclick=()=>{const v=b.dataset.reportCol;if($('reportSort').value===v)$('reportDirection').value=$('reportDirection').value==='desc'?'asc':'desc';else{$('reportSort').value=v;$('reportDirection').value=v==='name'?'asc':'desc'}drawReport()});
- $('report').querySelectorAll('[data-bulk]').forEach(b=>b.onclick=()=>bulkRank(b.dataset.bulk));$('report').querySelectorAll('[data-audit]').forEach(b=>b.onclick=()=>{const r=role(b.dataset.audit);cid=String(r.committee_id);roleForm(r)});
+ $('report').querySelectorAll('[data-bulk]').forEach(b=>b.onclick=()=>bulkRank(b.dataset.bulk));$('report').querySelectorAll('[data-audit]').forEach(b=>b.onclick=()=>{const r=role(b.dataset.audit);pointEditor(pointGroups().filter(g=>kId(g.id)===kId(r.catalog_id)))});
 }
 
 for(const key of ['home','adminSearch']){
@@ -451,7 +470,7 @@ for(const key of ['home','adminSearch']){
 }
 $('adminSearchSort').onchange=()=>renderSearch('adminSearch');
 $('weightSort').onchange=$('weightFilter').onchange=$('weightQuery').oninput=drawWeights;
-$('weightReset').onclick=()=>{pointDrafts.clear();drawWeights()};$('weightSave').onclick=savePointDrafts;
+$('weightReset').onclick=()=>{pointDrafts.clear();drawWeights()};$('weightSave').onclick=savePointDrafts;$('catalogAdd').onclick=()=>catalogEditor();
 $('duplicateField').innerHTML+=fields.map(f=>'<option>'+esc(f)+'</option>').join('');
 $('duplicateQuery').oninput=$('duplicateField').onchange=$('duplicateSort').onchange=drawDuplicates;
 $('linkQuery').oninput=drawLinks;
