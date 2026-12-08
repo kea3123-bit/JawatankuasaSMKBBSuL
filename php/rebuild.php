@@ -11,14 +11,38 @@ function rb_rank($v): ?int {
 }
 function rb_int($v,int $min,int $max): int {$n=filter_var($v,FILTER_VALIDATE_INT);if($n===false||$n<$min||$n>$max)throw new InvalidArgumentException('Nilai tidak sah.');return $n;}
 function rb_state(): array {return jt_one('SELECT * FROM rb_state WHERE id=1')??throw new RuntimeException('Import migration rebuild dahulu.');}
+// Shared tasks are linked per individual appointment, never by category alone.
+function rb_link_ready(): bool {
+    try {jt_rows('SELECT shared_task_id FROM rb_assignments LIMIT 0');return true;}
+    catch(PDOException $e){if($e->getCode()==='42S22')return false;throw $e;}
+}
+function rb_apply_linked_points(array $members): array {
+    $groups=[];
+    foreach($members as $i=>&$m){
+        $m['original_points']=$m['points'];$m['primary_assignment_id']=null;
+        if(!empty($m['shared_task_id']))$groups[(string)$m['person_id'].'|'.$m['shared_task_id']][]=$i;
+    }unset($m);
+    foreach($groups as $indices){
+        usort($indices,fn($a,$b)=>(int)$members[$a]['id']<=>(int)$members[$b]['id']);
+        $primary=$indices[0];
+        foreach($indices as $i)if((int)$members[$i]['id']===(int)$members[$i]['shared_task_id']){$primary=$i;break;}
+        foreach($indices as $i){
+            $members[$i]['primary_assignment_id']=$members[$primary]['id'];
+            if($i!==$primary)$members[$i]['points']=0;
+        }
+    }
+    return $members;
+}
 function rb_load(array $u): array {
     $st=rb_state();$admin=!empty($u['isAdmin']);
     $result=['user'=>jt_user_public($u),'published'=>(bool)$st['published'],'seeded'=>(bool)$st['seeded'],'committees'=>[],'roles'=>[],'members'=>[]];
     if(!$admin&&!$st['published'])return $result;
     $result['committees']=jt_rows('SELECT id,field,group_name,name FROM rb_committees WHERE active=1 ORDER BY field,group_name,name');
     $result['roles']=jt_rows('SELECT r.id,r.committee_id,r.title,r.rank_no FROM rb_roles r JOIN rb_committees c ON c.id=r.committee_id AND c.active=1 WHERE r.active=1 ORDER BY CASE r.rank_no WHEN 8 THEN 5.1 WHEN 9 THEN 5.2 WHEN 10 THEN 6.1 WHEN 11 THEN 7.1 ELSE COALESCE(r.rank_no,99) END,r.title');
-    $result['members']=jt_rows('SELECT a.id,a.role_id,a.person_id,g.nama name'.($admin?',g.aktif person_active,w.points points':'').' FROM rb_assignments a JOIN rb_roles r ON r.id=a.role_id AND r.active=1 JOIN rb_committees c ON c.id=r.committee_id AND c.active=1 JOIN guru g ON g.person_id=a.person_id LEFT JOIN rb_weights w ON w.rank_no=r.rank_no WHERE a.active=1 ORDER BY g.nama');
+    $ready=$admin&&rb_link_ready();if($admin)$result['linkingReady']=$ready;
+    $result['members']=jt_rows('SELECT a.id,a.role_id,a.person_id,g.nama name'.($admin?',g.aktif person_active,w.points points':'').($ready?',a.shared_task_id':'').' FROM rb_assignments a JOIN rb_roles r ON r.id=a.role_id AND r.active=1 JOIN rb_committees c ON c.id=r.committee_id AND c.active=1 JOIN guru g ON g.person_id=a.person_id LEFT JOIN rb_weights w ON w.rank_no=r.rank_no WHERE a.active=1 ORDER BY g.nama');
     if($admin){
+        if($ready)$result['members']=rb_apply_linked_points($result['members']);
         $result['weights']=jt_rows('SELECT rank_no,label,points FROM rb_weights ORDER BY CASE rank_no WHEN 8 THEN 5.1 WHEN 9 THEN 5.2 WHEN 10 THEN 6.1 WHEN 11 THEN 7.1 ELSE rank_no END');
         $result['people']=jt_rows("SELECT person_id id,nama name,kumpulan team FROM guru WHERE aktif=1 AND kumpulan IN ('Guru','AKP') ORDER BY nama");
     }
@@ -64,6 +88,35 @@ function rb_rpc(string $fn,array $args): array {
                 $id=(int)($p['id']??0);rb_committee($id);
                 if(jt_one('SELECT a.id FROM rb_assignments a JOIN rb_roles r ON r.id=a.role_id WHERE r.committee_id=? AND a.active=1 LIMIT 1',[$id]))throw new RuntimeException('Alih atau padam pelantikan dahulu.');
                 jt_exec('UPDATE rb_roles SET active=0 WHERE committee_id=?',[$id]);jt_exec('UPDATE rb_committees SET active=0 WHERE id=?',[$id]);break;
+              case 'jtRbLinkAssignments':
+                if(!rb_link_ready())throw new RuntimeException('Import migration pautan jawatan dahulu.');
+                $ids=array_values(array_unique(array_map(fn($v)=>rb_int($v,1,2147483647),is_array($p['ids']??null)?$p['ids']:[])));
+                $primary=rb_int($p['primaryId']??null,1,2147483647);
+                if(count($ids)<2||count($ids)>200||!in_array($primary,$ids,true))throw new InvalidArgumentException('Pilih sekurang-kurangnya dua pelantikan dan satu pelantikan utama.');
+                $rows=[];
+                foreach($ids as $id){
+                    $row=jt_one('SELECT a.id,a.person_id,a.shared_task_id,r.committee_id,r.rank_no FROM rb_assignments a JOIN rb_roles r ON r.id=a.role_id AND r.active=1 JOIN rb_committees c ON c.id=r.committee_id AND c.active=1 WHERE a.id=? AND a.active=1',[$id]);
+                    if(!$row||$row['rank_no']===null||!empty($row['shared_task_id']))throw new RuntimeException('Pelantikan tidak aktif, belum dikategorikan atau sudah dipautkan.');
+                    $rows[]=$row;
+                }
+                if(count(array_unique(array_column($rows,'person_id')))!==1||count(array_unique(array_column($rows,'committee_id')))!==count($rows))throw new RuntimeException('Pilih individu yang sama dalam jawatankuasa berlainan.');
+                // Group token is the selected primary assignment ID; never reuse an existing group.
+                if(jt_one('SELECT id FROM rb_assignments WHERE shared_task_id=? LIMIT 1',[$primary]))throw new RuntimeException('ID pautan masih digunakan. Nyahpaut kumpulan lama dahulu.');
+                foreach($ids as $id)jt_exec('UPDATE rb_assignments SET shared_task_id=? WHERE id=?',[$primary,$id]);
+                break;
+              case 'jtRbUnlinkAssignments':
+                if(!rb_link_ready())throw new RuntimeException('Import migration pautan jawatan dahulu.');
+                $id=rb_int($p['id']??null,1,2147483647);
+                $row=jt_one('SELECT person_id,shared_task_id FROM rb_assignments WHERE id=? AND active=1',[$id]);
+                if(!$row||empty($row['shared_task_id']))throw new RuntimeException('Pautan tidak dijumpai.');
+                jt_exec('UPDATE rb_assignments SET shared_task_id=NULL WHERE person_id=? AND shared_task_id=?',[$row['person_id'],$row['shared_task_id']]);break;
+              case 'jtRbSetTags':
+                $ids=array_values(array_unique(array_map(fn($v)=>rb_int($v,1,2147483647),is_array($p['ids']??null)?$p['ids']:[])));
+                if(!$ids||count($ids)>1000)throw new InvalidArgumentException('Pilih 1 hingga 1000 jawatan.');
+                $rank=rb_rank($p['rank']??null);
+                if($rank!==null&&!jt_one('SELECT rank_no FROM rb_weights WHERE rank_no=?',[$rank]))throw new RuntimeException('Kategori tidak dijumpai.');
+                foreach($ids as $id){rb_role($id);jt_exec('UPDATE rb_roles SET rank_no=? WHERE id=?',[$rank,$id]);}
+                break;
               case 'jtRbBulkRank':
                 $title=rb_text($p['title']??'',191);$rank=rb_rank($p['rank']??null);
                 if(preg_match('/^Ketua\\s+Panitia(?:\\s|$)/iu',$title))$rank=8;
@@ -85,10 +138,12 @@ function rb_rpc(string $fn,array $args): array {
                 $old=(int)($p['id']??0);if($old&&!jt_one('SELECT id FROM rb_assignments WHERE id=? AND active=1',[$old]))throw new RuntimeException('Pelantikan tidak dijumpai.');
                 $dup=jt_one('SELECT id,active FROM rb_assignments WHERE role_id=? AND person_id=?',[$rid,$pid]);
                 if($dup&&$dup['active']&&(int)$dup['id']!==$old)throw new RuntimeException('Pelantikan sudah wujud.');
-                if($old&&(!$dup||(int)$dup['id']!==$old))jt_exec('UPDATE rb_assignments SET active=0 WHERE id=?',[$old]);
+                $linked=rb_link_ready();
+                if($old&&(!$dup||(int)$dup['id']!==$old))jt_exec('UPDATE rb_assignments SET active=0'.($linked?',shared_task_id=NULL':'').' WHERE id=?',[$old]);
+                if($linked&&$dup&&!$dup['active'])jt_exec('UPDATE rb_assignments SET shared_task_id=NULL WHERE id=?',[$dup['id']]);
                 jt_exec('INSERT INTO rb_assignments(role_id,person_id,automatic,active) VALUES (?,?,0,1) ON DUPLICATE KEY UPDATE active=1,automatic=0',[$rid,$pid]);break;
               case 'jtRbRemove':
-                jt_exec('UPDATE rb_assignments SET active=0 WHERE id=?',[(int)($p['id']??0)]);break;
+                jt_exec('UPDATE rb_assignments SET active=0'.(rb_link_ready()?',shared_task_id=NULL':'').' WHERE id=?',[(int)($p['id']??0)]);break;
               default:throw new InvalidArgumentException('Fungsi tidak disokong.');
             }
         }
