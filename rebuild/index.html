@@ -67,17 +67,30 @@ body{background:var(--bg);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-se
 <header class="topbar"><button class="btn hamburger" id="menuToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="sidebar">☰</button><div class="page-title"><b id="pageTitle">Halaman Utama</b><small>SMK Bandar Baru Sungai Lalang</small></div><div class="spacer"></div><div class="who-block"><b id="who"></b><small id="access"></small></div><button class="btn logout" id="logoutBtn">Keluar</button></header>
 <main class="content"><div id="status" role="status" class="status"></div>
 <section id="homePage"><div class="panel flexline"><input id="homeQuery" type="search" class="form-control" placeholder="Cari jawatankuasa, jawatan atau nama guru" aria-label="Cari jawatankuasa, jawatan atau nama guru" autocomplete="off"><select id="homeField" class="form-select w-auto" aria-label="Bidang"><option value="">Semua bidang</option></select></div><div class="layout"><div id="homeFolders"></div><div class="panel detail-panel" id="homeDetail">Pilih jawatankuasa.</div></div></section>
-<section id="committeesPage" hidden><div id="adminTools" class="panel"><div class="flexline"><strong id="sessionStatus"></strong><div class="spacer"></div><button id="seed" class="primary">Import katalog jawatankuasa</button><button id="publish">Terbitkan</button></div><p class="meta mb-0 mt-2">Urus katalog dan pelantikan. Sesi diterbitkan perlu dibuka kunci untuk perubahan.</p></div><div class="panel flexline"><input id="search" class="form-control" placeholder="Cari jawatankuasa, jawatan atau nama guru"><select id="fieldFilter" class="form-select w-auto"><option value="">Semua bidang</option></select><button class="primary" id="addCommittee">+ Jawatankuasa</button></div><div class="layout"><div id="folders"></div><div class="panel" id="detail">Pilih jawatankuasa.</div></div></section>
+<section id="committeesPage" hidden><div id="adminTools" class="panel"><div class="flexline"><strong id="sessionStatus"></strong><div class="spacer"></div><button id="syncGuru" class="btn btn-outline-primary" type="button">Sync Guru</button><button id="seed" class="primary">Import katalog jawatankuasa</button><button id="publish">Terbitkan</button></div><p class="meta mb-0 mt-2">Urus katalog dan pelantikan. Sesi diterbitkan perlu dibuka kunci untuk perubahan.</p></div><div class="panel flexline"><input id="search" class="form-control" placeholder="Cari jawatankuasa, jawatan atau nama guru"><select id="fieldFilter" class="form-select w-auto"><option value="">Semua bidang</option></select><button class="primary" id="addCommittee">+ Jawatankuasa</button></div><div class="layout"><div id="folders"></div><div class="panel" id="detail">Pilih jawatankuasa.</div></div></section>
 <section id="weightsPage" hidden><div class="panel points-panel"><h2 class="points-title">Nilai Mata Jawatan</h2><div class="points-toolbar"><input type="search" id="weightQuery" class="form-control" placeholder="Cari jawatan..." aria-label="Cari jawatan"><select class="form-select" id="weightFilter" aria-label="Status mata"><option value="">Semua jawatan</option><option value="pending">Belum ditetapkan / konflik</option><option value="assigned">Sudah ditetapkan</option></select><select class="form-select" id="weightSort" aria-label="Susunan jawatan"><option value="name">Nama A–Z</option><option value="desc">Mata tertinggi</option><option value="asc">Mata terendah</option></select></div><div class="points-actions"><span id="weightCount" class="meta" aria-live="polite"></span><button id="catalogAdd" type="button">+ Jawatan</button><button id="weightReset" type="button">Batal perubahan</button><button id="weightSave" type="button" class="primary">Simpan perubahan</button></div><p class="meta mt-2 mb-2" id="weightHint" aria-live="polite"></p><div id="weightList"></div></div></section>
 <section id="duplicatesPage" hidden>
 <div class="panel hero-search"><div class="eyebrow">Pentadbiran · Semakan pelantikan</div><h1>Semakan Duplicate</h1><p>Semak individu yang memegang dua atau lebih jawatan berlainan dalam jawatankuasa yang sama. Padam hanya pelantikan yang tidak diperlukan; jawatan lain dan pelantikan di jawatankuasa lain dikekalkan.</p><div class="kpis"><div><b id="duplicateGroups">0</b>Kes bertindih</div><div><b id="duplicatePeople">0</b>Individu terlibat</div><div><b id="duplicateExtra">0</b>Pelantikan tambahan</div></div><div class="search-toolbar"><input type="search" class="form-control" id="duplicateQuery" placeholder="Cari guru, jawatankuasa atau jawatan..." aria-label="Cari duplicate" style="flex:2;min-width:180px"><select class="form-select" id="duplicateField" aria-label="Bidang"><option value="">Semua bidang</option></select><select class="form-select" id="duplicateSort" aria-label="Susun duplicate"><option value="count">Bilangan jawatan tertinggi</option><option value="points">Jumlah mata tertinggi</option><option value="name">Nama guru A–Z</option><option value="committee">Jawatankuasa A–Z</option></select></div></div>
 <div id="duplicateLock" class="panel" hidden><div class="flexline"><span>Sesi dikunci. Buka kunci di Pengurusan Jawatankuasa untuk memadam pelantikan.</span><button type="button" class="btn btn-outline-primary" id="duplicateGoManage">Pengurusan Jawatankuasa</button></div></div><div id="duplicateCount" class="meta mb-2" aria-live="polite"></div><div id="duplicateResults"></div><div class="panel hero-search mt-3"><div class="eyebrow">Semakan · Merentas jawatankuasa</div><h2>Pertindihan Jawatan</h2><p>Jawatan yang sama dalam jawatankuasa berlainan boleh dipautkan bagi individu yang sama. Semua pelantikan kekal; mata hanya dikira pada pelantikan utama.</p><input type="search" class="form-control" id="linkQuery" placeholder="Cari guru, jawatan atau jawatankuasa"><p id="linkStatus" class="meta mt-2 mb-0"></p></div><div id="linkedResults"></div><div id="linkResults"></div></section>
 <section id="summaryPage" hidden class="panel"><h2>Rumusan &amp; Audit</h2><div class="audit-controls"><label for="reportSort">Susun rumusan:</label><select class="form-select" id="reportSort"><option value="total">Jumlah mata</option><option value="name">Nama guru</option><option value="count">Bilangan pelantikan</option></select><select class="form-select" id="reportDirection" aria-label="Arah susunan rumusan"><option value="desc">Menurun ↓</option><option value="asc">Menaik ↑</option></select></div><div class="audit-controls"><label for="auditSort">Susun jawatan audit:</label><select class="form-select" id="auditSort"><option value="title">Nama jawatan</option><option value="committee">Jawatankuasa</option><option value="count">Bilangan ahli</option></select><select class="form-select" id="auditDirection" aria-label="Arah susunan audit"><option value="asc">Menaik ↑</option><option value="desc">Menurun ↓</option></select></div><div id="report"></div></section></main></div></div>
-<dialog id="editor"><form id="editForm"><h2 id="editTitle"></h2><div id="editFields"></div><p id="editPreview" class="meta"></p><div class="flexline"><button type="submit" class="primary">Simpan</button><button type="button" id="cancel">Batal</button></div></form></dialog><div id="busy" hidden><b>Memproses…</b></div>
+<dialog id="syncGuruDialog" aria-labelledby="syncGuruTitle" style="width:min(680px,94vw);max-height:88vh;overflow:auto">
+  <h2 id="syncGuruTitle">Sync Guru eKeberadaan</h2>
+  <p class="meta">Padankan guru menggunakan emel atau nama penuh yang unik. Pelantikan sedia ada dikekalkan.</p>
+  <label class="flexline" style="justify-content:flex-start"><input type="checkbox" id="syncDeactivate" style="min-width:0;flex:none;width:auto"> Nyahaktif guru yang disahkan tidak aktif dalam eKeberadaan</label>
+  <p class="meta">Guru yang tidak ditemui tidak dinyahaktifkan secara automatik. Selesaikan konflik identiti terlebih dahulu.</p>
+  <div id="syncRosterStatus" role="status" class="meta mb-2"></div>
+  <div id="syncRosterSummary" class="flexline" aria-live="polite"></div>
+  <div id="syncRosterRows" style="max-height:44vh;overflow:auto;margin:12px 0"></div>
+  <div class="flexline" style="justify-content:flex-end">
+    <button type="button" id="syncClose">Tutup</button>
+    <button type="button" id="syncPreview" class="btn btn-outline-primary">Semak semula</button>
+    <button type="button" id="syncApply" class="primary" disabled>Laksanakan Sync</button>
+  </div>
+</dialog><dialog id="editor"><form id="editForm"><h2 id="editTitle"></h2><div id="editFields"></div><p id="editPreview" class="meta"></p><div class="flexline"><button type="submit" class="primary">Simpan</button><button type="button" id="cancel">Batal</button></div></form></dialog><div id="busy" hidden><b>Memproses…</b></div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),errMsg=e=>e?.message||String(e);
-const AUTH_API='https://ppdkmy.edu.my/ekeberadaansmkbbsul/api.php',DATA_API=location.hostname.endsWith('.github.io')?'https://ppdkmy.edu.my/jawatankuasasmkbbsul/api.php':new URL('api.php',location.href).href;
+const AUTH_API='https://ppdkmy.edu.my/ekeberadaansmkbbsul/api.php',DATA_API=location.hostname.endsWith('.github.io')?'https://ppdkmy.edu.my/jawatankuasasmkbbsul/api.php':new URL('../api.php',location.href).href;
 const state={token:'',device:'',selectedAccount:null,changeTicket:''};let d=null,cid='',homeCid='',pid='',page='home',submit=null;
 const fields=['Pentadbiran','Kurikulum','Hal Ehwal Murid','Kokurikulum','Tugas Khas'],n=x=>Number(x||0),admin=()=>!!d?.user?.isAdmin,editable=()=>admin()&&d.seeded&&!d.published,role=id=>d.roles.find(r=>String(r.id)===String(id)),committee=id=>d.committees.find(c=>String(c.id)===String(id)),members=id=>d.members.filter(m=>String(m.role_id)===String(id)),weight=r=>{if(!r)return null;if(Object.hasOwn(r,'points'))return r.points==null?null:n(r.points);const w=d.weights?.find(w=>n(w.rank_no)===n(r.rank_no));return w==null?null:n(w.points)},total=id=>d.members.filter(m=>String(m.person_id)===String(id)).reduce((s,m)=>s+n(m.points),0);
 
@@ -105,7 +118,7 @@ async function reload(){
  d=await bridge('jtRbLoad',state.token);buildSearchIndex();updateDuplicateBadge();
  $('who').textContent=d.user.name;$('access').textContent=admin()?'Pentadbir':'Pengguna';
  document.querySelectorAll('.admin').forEach(x=>x.classList.toggle('hidden',!admin()));
- $('sessionStatus').textContent=d.published?'DITERBITKAN':'DRAF';$('seed').hidden=d.seeded||d.published;$('publish').textContent=d.published?'Buka kunci':'Terbitkan';$('publish').disabled=!d.seeded;$('addCommittee').disabled=!editable();
+ $('sessionStatus').textContent=d.published?'DITERBITKAN':'DRAF';$('seed').hidden=d.seeded||d.published;$('publish').textContent=d.published?'Buka kunci':'Terbitkan';$('publish').disabled=!d.seeded;$('addCommittee').disabled=!editable();$('syncGuru').disabled=!editable();
  msg(!admin()&&!d.published?'Senarai baharu belum diterbitkan.':d.committees.length+' jawatankuasa · '+d.roles.length+' jawatan');route();
 }
 async function mutate(fn,p={}){try{await bridge(fn,state.token,p);$('editor').close();await reload()}catch(e){msg(errMsg(e));if($('editor').open)$('editPreview').textContent=errMsg(e);else alert(errMsg(e))}}
@@ -438,7 +451,44 @@ for(const id of ['reportSort','reportDirection','auditSort','auditDirection'])$(
 $('fieldFilter').innerHTML+=fields.map(f=>'<option>'+esc(f)+'</option>').join('');
 $('search').oninput=$('fieldFilter').onchange=()=>draw(false);
 $('addCommittee').onclick=()=>committeeForm(null);
-$('seed').onclick=()=>confirm('Import katalog baharu daripada empat dokumen? Tiada pelantikan lama disalin.')&&mutate('jtRbSeed');
+// Sync Guru: preview is server-generated, revalidated before any database write.
+let syncPlan=null,syncRunning=false;
+const syncLabels={add:'Tambah',update:'Kemaskini',reactivate:'Aktifkan',deactivate:'Nyahaktif',inactive:'Tidak aktif (semak)',missing:'Tiada padanan',conflict:'Konflik',unchanged:'Tiada perubahan',excluded:'Akaun sistem'};
+function syncBusy(on){syncRunning=on;$('syncPreview').disabled=on;$('syncDeactivate').disabled=on;$('syncClose').disabled=on;$('syncApply').disabled=on||!syncPlan||syncPlan.counts.conflict>0||!editable()}
+function syncRender(plan){
+ const c=plan.counts||{}, keys=['add','update','reactivate','deactivate','inactive','missing','conflict','excluded'];
+ $('syncRosterSummary').innerHTML=keys.filter(k=>n(c[k])>0).map(k=>'<span class="badge text-bg-light border">'+esc(syncLabels[k])+': '+n(c[k])+'</span>').join('');
+ const shown=plan.rows.filter(x=>x.action!=='unchanged');
+ $('syncRosterRows').innerHTML=shown.length?shown.map(x=>'<div class="role"><div class="flexline"><b>'+esc(x.name)+'</b><span class="meta">'+esc(syncLabels[x.action]||x.action)+'</span></div><small>'+esc(x.detail)+(n(x.assignments)?' · '+n(x.assignments)+' pelantikan':'')+'</small></div>').join(''):'<p class="meta">Tiada perubahan diperlukan.</p>';
+ const writes=n(c.add)+n(c.update)+n(c.reactivate)+n(c.deactivate);
+ $('syncRosterStatus').textContent=c.conflict?'Sync disekat: selesaikan konflik identiti dahulu.':writes+' perubahan sedia untuk sync. '+n(c.unchanged)+' rekod sepadan.';
+ $('syncApply').disabled=syncRunning||!writes||n(c.conflict)>0||!editable();
+}
+async function syncPreview(){
+ if(syncRunning)return;syncPlan=null;syncBusy(true);
+ $('syncRosterStatus').textContent='Menyemak senarai guru eKeberadaan…';$('syncRosterRows').innerHTML='';$('syncRosterSummary').innerHTML='';
+ try{syncPlan=await bridge('jtRbSyncPreview',state.token,{deactivateInactive:$('syncDeactivate').checked})}
+ catch(e){$('syncRosterStatus').textContent=errMsg(e)}
+ finally{syncBusy(false);if(syncPlan)syncRender(syncPlan)}
+}
+$('syncGuru').onclick=()=>{if(!editable())return;$('syncDeactivate').checked=false;$('syncGuruDialog').showModal();syncPreview()};
+$('syncClose').onclick=()=>{if(!syncRunning)$('syncGuruDialog').close()};
+$('syncGuruDialog').addEventListener('cancel',e=>{if(syncRunning)e.preventDefault()});
+$('syncPreview').onclick=syncPreview;
+$('syncDeactivate').onchange=syncPreview;
+$('syncApply').onclick=async()=>{
+ if(syncRunning||!syncPlan||!editable()||syncPlan.counts.conflict)return;
+ const c=syncPlan.counts;
+ if(!confirm('Laksanakan Sync Guru? '+n(c.add)+' baharu, '+n(c.update)+' kemaskini, '+n(c.reactivate)+' aktifkan dan '+n(c.deactivate)+' nyahaktif. Pelantikan tidak dipadam.'))return;
+ syncBusy(true);
+ try{
+  const result=await bridge('jtRbSyncApply',state.token,{fingerprint:syncPlan.fingerprint,deactivateInactive:syncPlan.deactivateInactive});
+  syncPlan=null;$('syncGuruDialog').close();await reload();
+  const k=result.counts;msg('Sync Guru selesai: '+n(k.add)+' baharu · '+n(k.update)+' kemaskini · '+n(k.reactivate)+' diaktifkan · '+n(k.deactivate)+' dinyahaktifkan.');
+ }catch(e){syncPlan=null;$('syncRosterStatus').textContent=errMsg(e)+' Semak semula sebelum cuba lagi.'}
+ finally{syncBusy(false)}
+};
+$('seed').onclick=()=>confirm('Import katalog manual 2027? Struktur sahaja; tiada pelantikan lama disalin.')&&mutate('jtRbSeed');
 $('publish').onclick=()=>confirm(d.published?'Buka kunci? Pengguna biasa tidak dapat melihat senarai sehingga diterbitkan semula.':'Terbitkan katalog dan pelantikan kepada pengguna biasa?')&&mutate('jtRbPublish',{published:!d.published});
 $('cancel').onclick=()=>$('editor').close();$('editForm').onsubmit=e=>{e.preventDefault();submit?.()};
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{if(!admin()&&b.dataset.page!=='home')return;location.hash=b.dataset.page;route()});

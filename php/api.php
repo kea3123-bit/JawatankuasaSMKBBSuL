@@ -40,6 +40,7 @@ try{
 }
 
 function jt_rpc(string $fn,array $a){
+    if(str_starts_with($fn,'jtRb')){require_once __DIR__.'/rebuild.php';return rb_rpc($fn,$a);}
     if(str_starts_with($fn,'jtV3'))return jt_v3_rpc($fn,$a);
     jt_v3_guard($fn,$a);
     switch($fn){
@@ -442,3 +443,4 @@ function jt_admin_deactivate_assignment(string $token,string $id): array {
     $year=(int)$old['session_year'];jt_assert_session_editable($year);jt_exec('UPDATE pelantikan SET aktif=0,updated_at=?,updated_by=? WHERE assignment_id=?',[jt_now(),$u['email'],$id]);
     $teachers=jt_rebuild_stats($year);jt_audit($u,'DEACTIVATE_ASSIGNMENT','PELANTIKAN',$id,['year'=>$year,'before'=>$old]);return ['ok'=>true,'assignmentId'=>$id,'before'=>$old,'teachers'=>$teachers];
 }
+
