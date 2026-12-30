@@ -7,5 +7,5 @@ return [
   'database' => 'ppdkmyna_jawatankuasabbsul',
   'username' => 'ppdkmyna_jawatankuasabbsul',
   'password' => 'REPLACE_ON_SERVER',
-  'eke_api_url' => 'https://ppdkmy.edu.my/ekeberadaansmkbbsul/api.php',
+  'eke_api_url' => 'https://kea3123.ddns.net/php/api.php',
 ];
