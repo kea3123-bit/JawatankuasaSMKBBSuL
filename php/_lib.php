@@ -56,7 +56,10 @@ function jt_external_rpc(string $url,string $fn,array $args): array {
     return is_array($obj['result']??null)?$obj['result']:[];
 }
 function jt_eke_rpc(string $fn,array $args): array {
-    return jt_external_rpc((string)(jt_cfg()['eke_api_url']??'https://ppdkmy.edu.my/ekeberadaansmkbbsul/api.php'),$fn,$args);
+    $url=(string)(jt_cfg()['eke_api_url']??'https://kea3123.ddns.net/php/api.php');
+    // Retire the previous eKeberadaan host without requiring a credentials-file edit.
+    if(rtrim($url,'/')==='https://ppdkmy.edu.my/ekeberadaansmkbbsul/api.php')$url='https://kea3123.ddns.net/php/api.php';
+    return jt_external_rpc($url,$fn,$args);
 }
 function jt_user(string $token,bool $admin=false): array {
     if ($token==='') throw new RuntimeException('Sesi tidak sah. Sila log masuk semula.');
