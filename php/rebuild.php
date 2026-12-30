@@ -1,5 +1,6 @@
 <?php
 // Rebuild uses the existing authenticated eKeberadaan identity and roster.
+require_once __DIR__.'/roster-sync.php';
 // All mutations use a transaction and lock rb_state to serialize writes.
 function rb_fields(): array {return ['Pentadbiran','Kurikulum','Hal Ehwal Murid','Kokurikulum','Tugas Khas'];}
 function rb_text($v,int $max): string {
@@ -60,7 +61,7 @@ function rb_load(array $u): array {
     $direct=rb_direct_ready();$catalog=rb_catalog_ready();if($admin){$result['directPointsReady']=$direct;$result['catalogReady']=$catalog;}
     $result['roles']=jt_rows('SELECT r.id,r.committee_id,'.($catalog?'rc.title,r.catalog_id':'r.title').($admin?($catalog?',rc.points':($direct?',r.direct_points points':',w.points points')):'').' FROM rb_roles r JOIN rb_committees c ON c.id=r.committee_id AND c.active=1 '.($catalog?'JOIN rb_role_catalog rc ON rc.id=r.catalog_id':'LEFT JOIN rb_weights w ON w.rank_no=r.rank_no').' WHERE r.active=1 ORDER BY '.($catalog?'rc.title':'r.title'));
     $ready=$admin&&rb_link_ready();if($admin)$result['linkingReady']=$ready;
-    $result['members']=jt_rows('SELECT a.id,a.role_id,a.person_id,g.nama name'.($admin?',g.aktif person_active,'.($catalog?'rc.points':($direct?'r.direct_points':'w.points')).' points':'').($ready?',a.shared_task_id':'').' FROM rb_assignments a JOIN rb_roles r ON r.id=a.role_id AND r.active=1 JOIN rb_committees c ON c.id=r.committee_id AND c.active=1 JOIN guru g ON g.person_id=a.person_id '.($catalog?'JOIN rb_role_catalog rc ON rc.id=r.catalog_id':'LEFT JOIN rb_weights w ON w.rank_no=r.rank_no').' WHERE a.active=1 ORDER BY g.nama');
+    $result['members']=jt_rows('SELECT a.id,a.role_id,a.person_id,g.nama name'.($admin?',g.aktif person_active,'.($catalog?'rc.points':($direct?'r.direct_points':'w.points')).' points':'').($ready?',a.shared_task_id':'').' FROM rb_assignments a JOIN rb_roles r ON r.id=a.role_id AND r.active=1 JOIN rb_committees c ON c.id=r.committee_id AND c.active=1 JOIN guru g ON g.person_id=a.person_id '.($catalog?'JOIN rb_role_catalog rc ON rc.id=r.catalog_id':'LEFT JOIN rb_weights w ON w.rank_no=r.rank_no').' WHERE a.active=1'.($admin?'':' AND g.aktif=1').' ORDER BY g.nama');
     if($admin){
         if($ready)$result['members']=rb_apply_linked_points($result['members']);
         if($catalog)$result['catalog']=jt_rows('SELECT id,title,points,needs_review FROM rb_role_catalog ORDER BY title');
@@ -74,6 +75,7 @@ function rb_committee(int $id): array {return jt_one('SELECT * FROM rb_committee
 function rb_rpc(string $fn,array $args): array {
     $u=jt_user((string)($args[0]??''),$fn!=='jtRbLoad');$p=is_array($args[1]??null)?$args[1]:[];
     if($fn==='jtRbLoad')return rb_load($u);
+    if($fn==='jtRbSyncPreview'||$fn==='jtRbSyncApply')return rb_roster_sync($u,(string)($args[0]??''),$p,$fn==='jtRbSyncApply');
     $db=jt_db();$db->beginTransaction();
     try{
         $st=jt_one('SELECT * FROM rb_state WHERE id=1 FOR UPDATE');if(!$st)throw new RuntimeException('Import migration rebuild dahulu.');
@@ -81,7 +83,7 @@ function rb_rpc(string $fn,array $args): array {
             if(!empty($p['published'])){
                 if(!$st['seeded'])throw new RuntimeException('Import jawatankuasa dahulu.');
                 if(!rb_catalog_ready())throw new RuntimeException('Import migrasi daftar induk jawatan dahulu.');
-                if(jt_one('SELECT a.id FROM rb_assignments a JOIN rb_roles r ON r.id=a.role_id JOIN rb_role_catalog rc ON rc.id=r.catalog_id JOIN guru g ON g.person_id=a.person_id WHERE a.active=1 AND (g.aktif=0 OR rc.points IS NULL OR rc.needs_review=1) LIMIT 1'))throw new RuntimeException('Semak individu tidak aktif dan nilai mata jawatan belum ditetapkan.');
+                if(jt_one('SELECT a.id FROM rb_assignments a JOIN rb_roles r ON r.id=a.role_id AND r.active=1 JOIN rb_committees c ON c.id=r.committee_id AND c.active=1 JOIN rb_role_catalog rc ON rc.id=r.catalog_id LEFT JOIN guru g ON g.person_id=a.person_id WHERE a.active=1 AND (g.person_id IS NULL OR g.aktif=0 OR rc.points IS NULL OR rc.needs_review=1) LIMIT 1'))throw new RuntimeException('Semak individu tidak aktif dan nilai mata jawatan belum ditetapkan.');
             }
             jt_exec('UPDATE rb_state SET published=? WHERE id=1',[!empty($p['published'])?1:0]);
         }else{
@@ -196,3 +198,4 @@ function rb_rpc(string $fn,array $args): array {
         jt_audit($u,$fn,'REBUILD_2027','1',$p);$db->commit();return ['ok'=>true];
     }catch(Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
 }
+

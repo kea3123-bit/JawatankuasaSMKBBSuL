@@ -1,2061 +1,7 @@
 <?php
-// Source-derived committee/role catalogue; no names or emails. Review ambiguous roles before scoring.
+// 2027 manual structure (Pentadbiran, Kurikulum, HEM); Kokurikulum retained pending manual. No person names or emails.
 return json_decode(<<<'JSON'
 [
-  {
-    "field": "Pentadbiran",
-    "group": "",
-    "name": "JAWATANKUASA INDUK PENGURUSAN DAN PENTADBIRAN SEKOLAH",
-    "roles": [
-      {
-        "name": "Guru Bimbingan dan Kaunseling",
-        "rank": null
-      },
-      {
-        "name": "Guru Kanan Bahasa",
-        "rank": null
-      },
-      {
-        "name": "Guru Kanan Kemanusiaan",
-        "rank": null
-      },
-      {
-        "name": "Guru Kanan Sains dan Matematik",
-        "rank": null
-      },
-      {
-        "name": "Guru Kanan Teknik dan Vokasional",
-        "rank": null
-      },
-      {
-        "name": "Pengetua",
-        "rank": null
-      },
-      {
-        "name": "Penolong Kanan Hal Ehwal Murid",
-        "rank": null
-      },
-      {
-        "name": "Penolong Kanan Kokurikulum",
-        "rank": null
-      },
-      {
-        "name": "Penolong Kanan Pentadbiran",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Pentadbiran",
-    "group": "",
-    "name": "JAWATANKUASA PERANCANGAN STRATEGIK",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      }
-    ]
-  },
-  {
-    "field": "Pentadbiran",
-    "group": "",
-    "name": "JAWATANKUASA PROGRAM KECEMERLANGAN SEKOLAH",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "Pen. Setiausaha",
-        "rank": 6
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      }
-    ]
-  },
-  {
-    "field": "Pentadbiran",
-    "group": "",
-    "name": "JAWATANKUASA MANUAL PENGURUSAN DAN TAKWIM SEKOLAH",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      }
-    ]
-  },
-  {
-    "field": "Pentadbiran",
-    "group": "",
-    "name": "JAWATANKUASA PEMBANGUNAN DAN BAIKPULIH FIZIKAL SEKOLAH",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      }
-    ]
-  },
-  {
-    "field": "Pentadbiran",
-    "group": "",
-    "name": "JAWATANKUASA PENGURUSAN BILIK KHAS",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Penyelaras",
-        "rank": 3
-      }
-    ]
-  },
-  {
-    "field": "Pentadbiran",
-    "group": "",
-    "name": "JAWATANKUASA DIGITAL SEKOLAH",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Penyelaras",
-        "rank": 3
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      }
-    ]
-  },
-  {
-    "field": "Pentadbiran",
-    "group": "",
-    "name": "JAWATANKUASA PENGURUSAN MAJLIS DAN PROGRAM",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Penyelaras",
-        "rank": 3
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      }
-    ]
-  },
-  {
-    "field": "Pentadbiran",
-    "group": "",
-    "name": "JAWATANKUASA PERHUBUNGAN LUAR",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Penyelaras",
-        "rank": 3
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "Pen Setiausaha",
-        "rank": 6
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      }
-    ]
-  },
-  {
-    "field": "Pentadbiran",
-    "group": "",
-    "name": "JAWATANKUASA DOKUMENTASI / LAPORAN",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Penyelaras",
-        "rank": 3
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      }
-    ]
-  },
-  {
-    "field": "Pentadbiran",
-    "group": "",
-    "name": "JAWATANKUASA PERKHIDMATAN KESELAMATAN DAN KEBERSIHAN",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      }
-    ]
-  },
-  {
-    "field": "Pentadbiran",
-    "group": "",
-    "name": "JAWATANKUASA PBPPP",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      },
-      {
-        "name": "Urusetia",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Pentadbiran",
-    "group": "",
-    "name": "JAWATANKUASA STEM",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Penyelaras",
-        "rank": 3
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "Pen. Setiausaha",
-        "rank": 6
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      }
-    ]
-  },
-  {
-    "field": "Pentadbiran",
-    "group": "",
-    "name": "JAWATANKUASA PENGURUSAN MAKLUMAT SEKOLAH",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Setiausaha EMIS / APDM",
-        "rank": 5
-      },
-      {
-        "name": "Setiausaha JK Aset",
-        "rank": 5
-      },
-      {
-        "name": "Setiausaha LDP/PLC",
-        "rank": 5
-      },
-      {
-        "name": "Setiausaha MOEIS",
-        "rank": 5
-      },
-      {
-        "name": "Setiausaha PBD",
-        "rank": 5
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      },
-      {
-        "name": "e-Operasi",
-        "rank": null
-      },
-      {
-        "name": "Guru Data",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Pentadbiran",
-    "group": "",
-    "name": "JAWATANKUASA PENGURUSAN SUMBER MANUSIA",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Penyelaras",
-        "rank": 3
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      },
-      {
-        "name": "ABM Perjawatan",
-        "rank": null
-      },
-      {
-        "name": "Penilaian Prestasi",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Pentadbiran",
-    "group": "",
-    "name": "JAWATANKUASA KEWANGAN SEKOLAH",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      }
-    ]
-  },
-  {
-    "field": "Pentadbiran",
-    "group": "",
-    "name": "JAWATANKUASA PENGURUSAN ASET KERAJAAN (JKPAK) SEKOLAH",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "AJK Aset Sekolah",
-        "rank": 7
-      },
-      {
-        "name": "Lembaga Pemeriksa Pelupusan Aset Alih",
-        "rank": null
-      },
-      {
-        "name": "Lembaga Pemeriksa Pelupusan Stok",
-        "rank": null
-      },
-      {
-        "name": "Pegawai Aset",
-        "rank": null
-      },
-      {
-        "name": "Pegawai Pemeriksa Aset Alih",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Pentadbiran",
-    "group": "",
-    "name": "JAWATANKUASA SK@S SEKOLAH",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      }
-    ]
-  },
-  {
-    "field": "Pentadbiran",
-    "group": "",
-    "name": "JAWATANKUASA TS25 / KBAT / PAK21",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Penyelaras",
-        "rank": 3
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "Pen. Setiausaha",
-        "rank": 6
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      }
-    ]
-  },
-  {
-    "field": "Pentadbiran",
-    "group": "",
-    "name": "JAWATANKUASA PENGURUSAN BENCANA",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Pengerusi Kelab Guru dan Staf",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      }
-    ]
-  },
-  {
-    "field": "Pentadbiran",
-    "group": "",
-    "name": "JAWATANKUASA PERSATUAN IBU BAPA DAN GURU (PIBG)",
-    "roles": [
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "Penolong Setiausaha",
-        "rank": 6
-      },
-      {
-        "name": "AJK (Guru)",
-        "rank": 7
-      },
-      {
-        "name": "AJK (Waris)",
-        "rank": 7
-      },
-      {
-        "name": "Bendahari",
-        "rank": null
-      },
-      {
-        "name": "Naib Yang Dipertua",
-        "rank": null
-      },
-      {
-        "name": "Pemeriksa Kira-Kira",
-        "rank": null
-      },
-      {
-        "name": "Penasihat",
-        "rank": null
-      },
-      {
-        "name": "Penolong Bendahari",
-        "rank": null
-      },
-      {
-        "name": "Yang Dipertua",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Pentadbiran",
-    "group": "",
-    "name": "JAWATANKUASA KELAB WARGA BBSuL",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Naib Pengerusi 2",
-        "rank": 2
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "Pen. Setiausaha",
-        "rank": 6
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      },
-      {
-        "name": "Bendahari",
-        "rank": null
-      },
-      {
-        "name": "Juru Audit",
-        "rank": null
-      },
-      {
-        "name": "Naib Bendahari",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Kurikulum",
-    "group": "",
-    "name": "JAWATANKUASA INDUK KURIKULUM SEKOLAH",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Setiausaha Headcount",
-        "rank": 5
-      },
-      {
-        "name": "Setiausaha HIP/MBMMBI",
-        "rank": 5
-      },
-      {
-        "name": "Setiausaha Kurikulum",
-        "rank": 5
-      },
-      {
-        "name": "Setiausaha LDP/PLC",
-        "rank": 5
-      },
-      {
-        "name": "Setiausaha PAFA",
-        "rank": 5
-      },
-      {
-        "name": "Setiausaha PAJSK",
-        "rank": 5
-      },
-      {
-        "name": "Setiausaha PBD",
-        "rank": 5
-      },
-      {
-        "name": "Setiausaha PBS",
-        "rank": 5
-      },
-      {
-        "name": "Setiausaha Peperiksaan Awam/ SPM",
-        "rank": 5
-      },
-      {
-        "name": "Setiausaha Peperiksaan Dalaman",
-        "rank": 5
-      },
-      {
-        "name": "Setiausaha Psikometrik/ PPDa",
-        "rank": 5
-      },
-      {
-        "name": "Setiausaha SEGAK (Holistik)",
-        "rank": 5
-      },
-      {
-        "name": "Setiausaha STEM",
-        "rank": 5
-      },
-      {
-        "name": "Setiausaha UBBI/UMBI",
-        "rank": 5
-      },
-      {
-        "name": "Setiausaha UBBM/UMBM",
-        "rank": 5
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      },
-      {
-        "name": "Guru Data",
-        "rank": null
-      },
-      {
-        "name": "Guru Kanan Mata Pelajaran",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Kurikulum",
-    "group": "",
-    "name": "JAWATANKUASA PERANCANGAN KURIKULUM – JADUAL WAKTU",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Penyelaras",
-        "rank": 3
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      }
-    ]
-  },
-  {
-    "field": "Kurikulum",
-    "group": "Panitia Mata Pelajaran",
-    "name": "BIDANG BAHASA",
-    "roles": [
-      {
-        "name": "Guru Kanan Bahasa",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Kurikulum",
-    "group": "Panitia Mata Pelajaran",
-    "name": "Panitia Bahasa Melayu",
-    "roles": [
-      {
-        "name": "Ketua Panitia Bahasa Melayu",
-        "rank": 8
-      }
-    ]
-  },
-  {
-    "field": "Kurikulum",
-    "group": "Panitia Mata Pelajaran",
-    "name": "Panitia Bahasa Inggeris",
-    "roles": [
-      {
-        "name": "Ketua Panitia Bahasa Inggeris",
-        "rank": 8
-      }
-    ]
-  },
-  {
-    "field": "Kurikulum",
-    "group": "Panitia Mata Pelajaran",
-    "name": "BIDANG SAINS DAN MATEMATIK",
-    "roles": [
-      {
-        "name": "Guru Kanan Sains dan Matematik",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Kurikulum",
-    "group": "Panitia Mata Pelajaran",
-    "name": "Panitia Sains",
-    "roles": [
-      {
-        "name": "Ketua Panitia Sains",
-        "rank": 8
-      }
-    ]
-  },
-  {
-    "field": "Kurikulum",
-    "group": "Panitia Mata Pelajaran",
-    "name": "Panitia Matematik",
-    "roles": [
-      {
-        "name": "Ketua Panitia Matematik",
-        "rank": 8
-      }
-    ]
-  },
-  {
-    "field": "Kurikulum",
-    "group": "Panitia Mata Pelajaran",
-    "name": "Panitia Fizik",
-    "roles": [
-      {
-        "name": "Ketua Panitia Fizik",
-        "rank": 8
-      }
-    ]
-  },
-  {
-    "field": "Kurikulum",
-    "group": "Panitia Mata Pelajaran",
-    "name": "Panitia Kimia",
-    "roles": [
-      {
-        "name": "Ketua Panitia Kimia",
-        "rank": 8
-      }
-    ]
-  },
-  {
-    "field": "Kurikulum",
-    "group": "Panitia Mata Pelajaran",
-    "name": "Panitia Biologi",
-    "roles": [
-      {
-        "name": "Ketua Panitia Biologi",
-        "rank": 8
-      }
-    ]
-  },
-  {
-    "field": "Kurikulum",
-    "group": "Panitia Mata Pelajaran",
-    "name": "Panitia Matematik Tambahan",
-    "roles": [
-      {
-        "name": "Ketua Panitia Matematik Tambahan",
-        "rank": 8
-      }
-    ]
-  },
-  {
-    "field": "Kurikulum",
-    "group": "Panitia Mata Pelajaran",
-    "name": "Panitia Sains Sukan",
-    "roles": [
-      {
-        "name": "Ketua Panitia Sains Sukan",
-        "rank": 8
-      }
-    ]
-  },
-  {
-    "field": "Kurikulum",
-    "group": "Panitia Mata Pelajaran",
-    "name": "BIDANG TEKNIK DAN VOKASIONAL",
-    "roles": [
-      {
-        "name": "Guru Kanan Teknik dan Vokasional",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Kurikulum",
-    "group": "Panitia Mata Pelajaran",
-    "name": "Panitia RBT",
-    "roles": [
-      {
-        "name": "Ketua Panitia RBT",
-        "rank": 8
-      }
-    ]
-  },
-  {
-    "field": "Kurikulum",
-    "group": "Panitia Mata Pelajaran",
-    "name": "Panitia ASK/ Produksi Multimedia",
-    "roles": [
-      {
-        "name": "Ketua Panitia ASK/ Produksi Multimedia",
-        "rank": 8
-      }
-    ]
-  },
-  {
-    "field": "Kurikulum",
-    "group": "Panitia Mata Pelajaran",
-    "name": "Panitia Perniagaan",
-    "roles": [
-      {
-        "name": "Ketua Panitia Perniagaan",
-        "rank": 8
-      }
-    ]
-  },
-  {
-    "field": "Kurikulum",
-    "group": "Panitia Mata Pelajaran",
-    "name": "Panitia Prinsip Perakaunan",
-    "roles": [
-      {
-        "name": "Ketua Panitia Prinsip Perakaunan",
-        "rank": 8
-      }
-    ]
-  },
-  {
-    "field": "Kurikulum",
-    "group": "Panitia Mata Pelajaran",
-    "name": "Panitia SRT",
-    "roles": [
-      {
-        "name": "Ketua Panitia SRT",
-        "rank": 8
-      }
-    ]
-  },
-  {
-    "field": "Kurikulum",
-    "group": "Panitia Mata Pelajaran",
-    "name": "Panitia Reka Cipta",
-    "roles": [
-      {
-        "name": "Ketua Panitia Reka Cipta",
-        "rank": 8
-      }
-    ]
-  },
-  {
-    "field": "Kurikulum",
-    "group": "Panitia Mata Pelajaran",
-    "name": "Panitia Grafik Komunikasi Teknikal",
-    "roles": [
-      {
-        "name": "Ketua Panitia Grafik Komunikasi Teknikal",
-        "rank": 8
-      }
-    ]
-  },
-  {
-    "field": "Kurikulum",
-    "group": "Panitia Mata Pelajaran",
-    "name": "BIDANG KEMANUSIAAN",
-    "roles": [
-      {
-        "name": "Guru Kanan Kemanusiaan",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Kurikulum",
-    "group": "Panitia Mata Pelajaran",
-    "name": "Panitia Sejarah",
-    "roles": [
-      {
-        "name": "Ketua Panitia Sejarah",
-        "rank": 8
-      }
-    ]
-  },
-  {
-    "field": "Kurikulum",
-    "group": "Panitia Mata Pelajaran",
-    "name": "Panitia Geografi",
-    "roles": [
-      {
-        "name": "Ketua Panitia Geografi",
-        "rank": 8
-      }
-    ]
-  },
-  {
-    "field": "Kurikulum",
-    "group": "Panitia Mata Pelajaran",
-    "name": "Panitia Pendidikan Islam",
-    "roles": [
-      {
-        "name": "Ketua Panitia Pendidikan Islam",
-        "rank": 8
-      }
-    ]
-  },
-  {
-    "field": "Kurikulum",
-    "group": "Panitia Mata Pelajaran",
-    "name": "Panitia Pendidikan Seni Visual",
-    "roles": [
-      {
-        "name": "Ketua Panitia Pendidikan Seni Visual",
-        "rank": 8
-      }
-    ]
-  },
-  {
-    "field": "Kurikulum",
-    "group": "Panitia Mata Pelajaran",
-    "name": "Panitia Pendidikan Moral",
-    "roles": [
-      {
-        "name": "Ketua Panitia Pendidikan Moral",
-        "rank": 8
-      }
-    ]
-  },
-  {
-    "field": "Kurikulum",
-    "group": "",
-    "name": "JAWATANKUASA KECEMERLANGAN AKADEMIK",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Penyelaras",
-        "rank": 3
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      }
-    ]
-  },
-  {
-    "field": "Kurikulum",
-    "group": "",
-    "name": "JAWATANKUASA KECEMERLANGAN AKADEMIK (SPM)",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Penyelaras",
-        "rank": 3
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      },
-      {
-        "name": "Guru Bimbingan dan Kaunseling",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Kurikulum",
-    "group": "",
-    "name": "JAWATANKUASA PENTAKSIRAN",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Penyelaras",
-        "rank": 3
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "Setiausaha Headcount",
-        "rank": 5
-      },
-      {
-        "name": "Setiausaha PAJSK",
-        "rank": 5
-      },
-      {
-        "name": "Setiausaha PBD",
-        "rank": 5
-      },
-      {
-        "name": "Setiausaha Pentaksiran Dalaman/UASA",
-        "rank": 5
-      },
-      {
-        "name": "Setiausaha PPSi",
-        "rank": 5
-      },
-      {
-        "name": "Setiausaha SEGAK (Holistik)",
-        "rank": 5
-      },
-      {
-        "name": "Penolong Setiausaha",
-        "rank": 6
-      },
-      {
-        "name": "Penolung Setiausaha PBD",
-        "rank": 6
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      }
-    ]
-  },
-  {
-    "field": "Kurikulum",
-    "group": "",
-    "name": "JAWATANKUASA PUSAT SUMBER SEKOLAH",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Penyelaras",
-        "rank": 3
-      },
-      {
-        "name": "Penyelaras ICT",
-        "rank": 3
-      },
-      {
-        "name": "Penyelaras NILAM",
-        "rank": 3
-      },
-      {
-        "name": "Penyelaras TVPSS",
-        "rank": 3
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "Penolong Setiausaha",
-        "rank": 6
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      },
-      {
-        "name": "Guru Bahan Bantu Mengajar",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "",
-    "name": "JAWATANKUASA INDUK HAL EHWAL MURID",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "Penolong Setiausaha",
-        "rank": 6
-      },
-      {
-        "name": "Ketua Guru Disiplin",
-        "rank": null
-      },
-      {
-        "name": "Ketua Guru Pengawas",
-        "rank": null
-      },
-      {
-        "name": "Penolong Ketua Guru Disiplin",
-        "rank": null
-      },
-      {
-        "name": "Penolong Ketua Guru Pengawas",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "",
-    "name": "PENGURUSAN KELAS (GURU KELAS)",
-    "roles": [
-      {
-        "name": "Penyelaras Tingkatan 1",
-        "rank": 3
-      },
-      {
-        "name": "Penyelaras Tingkatan 2",
-        "rank": 3
-      },
-      {
-        "name": "Penyelaras Tingkatan 3",
-        "rank": 3
-      },
-      {
-        "name": "Penyelaras Tingkatan 4",
-        "rank": 3
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "Pengurusan Kelas",
-    "name": "Guru Kelas 1 IBNU SINA",
-    "roles": [
-      {
-        "name": "Guru Kelas",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "Pengurusan Kelas",
-    "name": "Guru Kelas 1 IBNU AL-HAITHAM",
-    "roles": [
-      {
-        "name": "Guru Kelas",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "Pengurusan Kelas",
-    "name": "Guru Kelas 1 IBNU RUSYD",
-    "roles": [
-      {
-        "name": "Guru Kelas",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "Pengurusan Kelas",
-    "name": "Guru Kelas 1 AL-RAZI",
-    "roles": [
-      {
-        "name": "Guru Kelas",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "Pengurusan Kelas",
-    "name": "Guru Kelas 1 AL-FARABI",
-    "roles": [
-      {
-        "name": "Guru Kelas",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "Pengurusan Kelas",
-    "name": "Guru Kelas 1 AL-IDRISI",
-    "roles": [
-      {
-        "name": "Guru Kelas",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "Pengurusan Kelas",
-    "name": "Guru Kelas 1 AL-ZAHRAWI",
-    "roles": [
-      {
-        "name": "Guru Kelas",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "Pengurusan Kelas",
-    "name": "Guru Kelas 1 AL-BIRUNI",
-    "roles": [
-      {
-        "name": "Guru Kelas",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "Pengurusan Kelas",
-    "name": "Guru Kelas 2 IBNU SINA",
-    "roles": [
-      {
-        "name": "Guru Kelas",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "Pengurusan Kelas",
-    "name": "Guru Kelas 2 IBNU AL-HAITHAM",
-    "roles": [
-      {
-        "name": "Guru Kelas",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "Pengurusan Kelas",
-    "name": "Guru Kelas 2 IBNU RUSYD",
-    "roles": [
-      {
-        "name": "Guru Kelas",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "Pengurusan Kelas",
-    "name": "Guru Kelas 2 AL-RAZI",
-    "roles": [
-      {
-        "name": "Guru Kelas",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "Pengurusan Kelas",
-    "name": "Guru Kelas 2 AL-FARABI",
-    "roles": [
-      {
-        "name": "Guru Kelas",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "Pengurusan Kelas",
-    "name": "Guru Kelas 2 AL-IDRISI",
-    "roles": [
-      {
-        "name": "Guru Kelas",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "Pengurusan Kelas",
-    "name": "Guru Kelas 2 AL-ZAHRAWI",
-    "roles": [
-      {
-        "name": "Guru Kelas",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "Pengurusan Kelas",
-    "name": "Guru Kelas 2 AL-BIRUNI",
-    "roles": [
-      {
-        "name": "Guru Kelas",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "Pengurusan Kelas",
-    "name": "Guru Kelas 3 IBNU SINA",
-    "roles": [
-      {
-        "name": "Guru Kelas",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "Pengurusan Kelas",
-    "name": "Guru Kelas 3 IBNU AL-HAITHAM",
-    "roles": [
-      {
-        "name": "Guru Kelas",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "Pengurusan Kelas",
-    "name": "Guru Kelas 3 IBNU RUSYD",
-    "roles": [
-      {
-        "name": "Guru Kelas",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "Pengurusan Kelas",
-    "name": "Guru Kelas 3 AL-RAZI",
-    "roles": [
-      {
-        "name": "Guru Kelas",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "Pengurusan Kelas",
-    "name": "Guru Kelas 3 AL-FARABI",
-    "roles": [
-      {
-        "name": "Guru Kelas",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "Pengurusan Kelas",
-    "name": "Guru Kelas 3 AL-IDRISI",
-    "roles": [
-      {
-        "name": "Guru Kelas",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "Pengurusan Kelas",
-    "name": "Guru Kelas 3 AL-ZAHRAWI",
-    "roles": [
-      {
-        "name": "Guru Kelas",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "Pengurusan Kelas",
-    "name": "Guru Kelas 3 AL-BIRUNI",
-    "roles": [
-      {
-        "name": "Guru Kelas",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "Pengurusan Kelas",
-    "name": "Guru Kelas 4 IBNU SINA",
-    "roles": [
-      {
-        "name": "Guru Kelas",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "Pengurusan Kelas",
-    "name": "Guru Kelas 4 IBNU AL-HAITHAM",
-    "roles": [
-      {
-        "name": "Guru Kelas",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "Pengurusan Kelas",
-    "name": "Guru Kelas 4 IBNU RUSYD",
-    "roles": [
-      {
-        "name": "Guru Kelas",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "Pengurusan Kelas",
-    "name": "Guru Kelas 4 AL-RAZI",
-    "roles": [
-      {
-        "name": "Guru Kelas",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "Pengurusan Kelas",
-    "name": "Guru Kelas 4 AL-FARABI",
-    "roles": [
-      {
-        "name": "Guru Kelas",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "Pengurusan Kelas",
-    "name": "Guru Kelas 4 AL-IDRISI",
-    "roles": [
-      {
-        "name": "Guru Kelas",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "",
-    "name": "JAWATANKUASA PEMBANGUNAN MODAL INSAN",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "Penolong Setiausaha",
-        "rank": 6
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "",
-    "name": "JAWATANKUASA PENDAFTARAN DAN ENROLMEN MURID",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "",
-    "name": "JAWATANKUASA BANTUAN DAN KEBAJIKAN",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "Penolong Setiausaha",
-        "rank": 6
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "",
-    "name": "JAWATANKUASA BIASISWA",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "",
-    "name": "JAWATANKUASA KANTIN",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "",
-    "name": "JAWATANKUASA SKIM PINJAMAN BUKU TEKS",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Penyelaras SPBT Tingkatan 1",
-        "rank": 3
-      },
-      {
-        "name": "Penyelaras SPBT Tingkatan 2",
-        "rank": 3
-      },
-      {
-        "name": "Penyelaras SPBT Tingkatan 3",
-        "rank": 3
-      },
-      {
-        "name": "Penyelaras SPBT Tingkatan 4",
-        "rank": 3
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "",
-    "name": "JAWATANKUASA PENDIDIKAN PENCEGAHAN DADAH (PPDa)",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      },
-      {
-        "name": "Guru Bimbingan dan Kaunseling",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "",
-    "name": "JAWATANKUASA KESIHATAN DAN PENCEGAHAN DENGGI",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "Penolong Setiausaha",
-        "rank": 6
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "",
-    "name": "JAWATANKUASA AMALAN GURU PENYAYANG",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      },
-      {
-        "name": "Guru Bimbingan dan Kaunseling",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "",
-    "name": "JAWATANKUASA PENGURUSAN DISIPLIN MURID",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "Penolong Setiausaha",
-        "rank": 6
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "",
-    "name": "JAWATANKUASA BADAN PENGAWAS",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "",
-    "name": "JAWATANKUASA PERHIMPUNAN DAN SIAR RAYA",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "",
-    "name": "JAWATANKUASA KELAB PENCEGAHAN JENAYAH",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      },
-      {
-        "name": "Guru Bimbingan dan Kaunseling",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "",
-    "name": "JAWATANKUASA 3K (KEBERSIHAN, KESIHATAN DAN KESELAMATAN)",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "",
-    "name": "JAWATANKUASA BIMBINGAN DAN KAUNSELING",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      },
-      {
-        "name": "Guru Bimbingan dan Kaunseling",
-        "rank": null
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "",
-    "name": "JAWATANKUASA SAHSIAH UNGGUL MURID (SUMUR)",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "Pen. Setiausaha",
-        "rank": 6
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      }
-    ]
-  },
-  {
-    "field": "Hal Ehwal Murid",
-    "group": "",
-    "name": "JAWATANKUASA SURAU",
-    "roles": [
-      {
-        "name": "Pengerusi",
-        "rank": 1
-      },
-      {
-        "name": "Naib Pengerusi",
-        "rank": 2
-      },
-      {
-        "name": "Penyelaras",
-        "rank": 3
-      },
-      {
-        "name": "Setiausaha",
-        "rank": 5
-      },
-      {
-        "name": "AJK",
-        "rank": 7
-      }
-    ]
-  },
   {
     "field": "Kokurikulum",
     "group": "",
@@ -3268,6 +1214,1382 @@ return json_decode(<<<'JSON'
     ]
   },
   {
+    "field": "Hal Ehwal Murid",
+    "group": "",
+    "name": "JAWATANKUASA 3K (KEBERSIHAN, KESIHATAN DAN KESELAMATAN)",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "",
+    "name": "JAWATANKUASA AMALAN GURU PENYAYANG",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "",
+    "name": "JAWATANKUASA BADAN PENGAWAS",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "",
+    "name": "JAWATANKUASA BANTUAN DAN KEBAJIKAN",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "Penolong Setiausaha",
+        "rank": 6
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "",
+    "name": "JAWATANKUASA BIASISWA",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "",
+    "name": "JAWATANKUASA BIMBINGAN DAN KAUNSELING",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "",
+    "name": "JAWATANKUASA IDME & SSDM",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "Penolong Setiausaha",
+        "rank": 6
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "",
+    "name": "JAWATANKUASA INDUK HAL EHWAL MURID",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "Penolong Setiausaha",
+        "rank": 6
+      },
+      {
+        "name": "Ketua Guru Disiplin",
+        "rank": null
+      },
+      {
+        "name": "Penolong Ketua Guru Disiplin",
+        "rank": null
+      },
+      {
+        "name": "Ketua Guru Pengawas",
+        "rank": null
+      },
+      {
+        "name": "Penolong Ketua Guru Pengawas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "",
+    "name": "JAWATANKUASA KANTIN",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "Pen. Setiausaha",
+        "rank": 6
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "",
+    "name": "JAWATANKUASA KELAB PENCEGAHAN JENAYAH",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "",
+    "name": "JAWATANKUASA KESIHATAN, PENCEGAHAN DENGGI & HEPILi",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "",
+    "name": "JAWATANKUASA PEMBANGUNAN MODAL INSAN",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "",
+    "name": "JAWATANKUASA PENDAFTARAN DAN ENROLMEN MURID",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "",
+    "name": "JAWATANKUASA PENDIDIKAN PENCEGAHAN DADAH (PPDa)",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "",
+    "name": "JAWATANKUASA PENGURUSAN DISIPLIN MURID",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "Penolong Setiausaha",
+        "rank": 6
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "",
+    "name": "JAWATANKUASA PERHIMPUNAN DAN SIAR RAYA",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "",
+    "name": "JAWATANKUASA SAHSIAH UNGGUL MURID (SUMUR)",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "",
+    "name": "JAWATANKUASA SKIM PINJAMAN BUKU TEKS",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "Penyelaras SPBT Tingkatan 1",
+        "rank": 3
+      },
+      {
+        "name": "Penyelaras SPBT Tingkatan 2",
+        "rank": 3
+      },
+      {
+        "name": "Penyelaras SPBT Tingkatan 3",
+        "rank": 3
+      },
+      {
+        "name": "Penyelaras SPBT Tingkatan 4",
+        "rank": 3
+      },
+      {
+        "name": "Penyelaras SPBT Tingkatan 5",
+        "rank": 3
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "",
+    "name": "PENGURUSAN KELAS (GURU KELAS)",
+    "roles": [
+      {
+        "name": "Penyelaras Tingkatan 1",
+        "rank": 3
+      },
+      {
+        "name": "Penyelaras Tingkatan 2",
+        "rank": 3
+      },
+      {
+        "name": "Penyelaras Tingkatan 3",
+        "rank": 3
+      },
+      {
+        "name": "Penyelaras Tingkatan 4",
+        "rank": 3
+      },
+      {
+        "name": "Penyelaras Tingkatan 5",
+        "rank": 3
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 1 AL-BIRUNI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 1 AL-FARABI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 1 AL-GHAZALI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 1 AL-HAKIMI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 1 AL-IDRISI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 1 AL-JAZARI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 1 AL-RAZI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 1 AL-ZAHRAWI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 2 AL-BIRUNI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 2 AL-FARABI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 2 AL-GHAZALI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 2 AL-HAKIMI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 2 AL-IDRISI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 2 AL-JAZARI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 2 AL-RAZI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 2 AL-ZAHRAWI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 3 AL-BIRUNI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 3 AL-FARABI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 3 AL-GHAZALI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 3 AL-HAKIMI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 3 AL-IDRISI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 3 AL-JAZARI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 3 AL-RAZI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 3 AL-ZAHRAWI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 4 AL-BIRUNI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 4 AL-FARABI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 4 AL-GHAZALI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 4 AL-HAKIMI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 4 AL-IDRISI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 4 AL-JAZARI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 4 AL-RAZI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 4 AL-ZAHRAWI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 5 AL-BIRUNI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 5 AL-FARABI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 5 AL-GHAZALI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 5 AL-HAKIMI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 5 AL-IDRISI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Hal Ehwal Murid",
+    "group": "Pengurusan Kelas",
+    "name": "Guru Kelas 5 AL-JAZARI",
+    "roles": [
+      {
+        "name": "Guru Kelas",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Kurikulum",
+    "group": "",
+    "name": "JAWATANKUASA INDUK KURIKULUM SEKOLAH",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Setiausaha Kurikulum",
+        "rank": 5
+      },
+      {
+        "name": "Guru Kanan Mata Pelajaran",
+        "rank": null
+      },
+      {
+        "name": "Setiausaha Peperiksaan Awam/ SPM",
+        "rank": 5
+      },
+      {
+        "name": "Guru Data",
+        "rank": null
+      },
+      {
+        "name": "Setiausaha Peperiksaan Dalaman",
+        "rank": 5
+      },
+      {
+        "name": "Setiausaha Headcount",
+        "rank": 5
+      },
+      {
+        "name": "Setiausaha Matrik Tingkatan 3",
+        "rank": 5
+      },
+      {
+        "name": "Setiausaha PBS",
+        "rank": 5
+      },
+      {
+        "name": "Setiausaha PBD",
+        "rank": 5
+      },
+      {
+        "name": "Setiausaha STEM",
+        "rank": 5
+      },
+      {
+        "name": "Setiausaha LDP/PLC",
+        "rank": 5
+      },
+      {
+        "name": "Setiausaha UBBM/UMBM",
+        "rank": 5
+      },
+      {
+        "name": "Setiausaha UBBI/UMBI",
+        "rank": 5
+      },
+      {
+        "name": "Setiausaha PAJSK",
+        "rank": 5
+      },
+      {
+        "name": "Setiausaha SEGAK (Holistik)",
+        "rank": 5
+      },
+      {
+        "name": "Setiausaha HIP/MBMMBI",
+        "rank": 5
+      },
+      {
+        "name": "Setiausaha PAFA",
+        "rank": 5
+      },
+      {
+        "name": "Setiausaha Psikometrik/ PPDa",
+        "rank": 5
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Kurikulum",
+    "group": "",
+    "name": "JAWATANKUASA KECEMERLANGAN AKADEMIK",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "Penyelaras",
+        "rank": 3
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Kurikulum",
+    "group": "",
+    "name": "JAWATANKUASA KECEMERLANGAN AKADEMIK (SPM)",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Penyelaras",
+        "rank": 3
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Kurikulum",
+    "group": "",
+    "name": "JAWATANKUASA PENTAKSIRAN",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Penyelaras",
+        "rank": 3
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "Penolong Setiausaha",
+        "rank": 6
+      },
+      {
+        "name": "Setiausaha Pentaksiran Dalaman/UASA",
+        "rank": 5
+      },
+      {
+        "name": "Setiausaha Matrik Tingkatan 3",
+        "rank": 5
+      },
+      {
+        "name": "Setiausaha PBD",
+        "rank": 5
+      },
+      {
+        "name": "Penolong Setiausaha PBD",
+        "rank": 6
+      },
+      {
+        "name": "Setiausaha Headcount",
+        "rank": 5
+      },
+      {
+        "name": "Setiausaha PPSi",
+        "rank": 5
+      },
+      {
+        "name": "Setiausaha SEGAK (Holistik)",
+        "rank": 5
+      },
+      {
+        "name": "Setiausaha PAJSK",
+        "rank": 5
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Kurikulum",
+    "group": "",
+    "name": "JAWATANKUASA PERANCANGAN KURIKULUM – JADUAL WAKTU",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Penyelaras",
+        "rank": 3
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Kurikulum",
+    "group": "",
+    "name": "JAWATANKUASA PUSAT SUMBER SEKOLAH",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Penyelaras",
+        "rank": 3
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "Penolong Setiausaha",
+        "rank": 6
+      },
+      {
+        "name": "Penyelaras NILAM",
+        "rank": 3
+      },
+      {
+        "name": "Penyelaras TVPSS",
+        "rank": 3
+      },
+      {
+        "name": "Penyelaras ICT",
+        "rank": 3
+      },
+      {
+        "name": "Guru Bahan Bantu Mengajar",
+        "rank": null
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Kurikulum",
+    "group": "Panitia Mata Pelajaran",
+    "name": "BIDANG BAHASA",
+    "roles": [
+      {
+        "name": "Guru Kanan Bahasa",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Kurikulum",
+    "group": "Panitia Mata Pelajaran",
+    "name": "BIDANG KEMANUSIAAN",
+    "roles": [
+      {
+        "name": "Guru Kanan Kemanusiaan",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Kurikulum",
+    "group": "Panitia Mata Pelajaran",
+    "name": "BIDANG SAINS DAN MATEMATIK",
+    "roles": [
+      {
+        "name": "Guru Kanan Sains dan Matematik",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Kurikulum",
+    "group": "Panitia Mata Pelajaran",
+    "name": "BIDANG TEKNIK DAN VOKASIONAL",
+    "roles": [
+      {
+        "name": "Guru Kanan Teknik dan Vokasional",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Kurikulum",
+    "group": "Panitia Mata Pelajaran",
+    "name": "Panitia ASK",
+    "roles": [
+      {
+        "name": "Ketua Panitia ASK",
+        "rank": 8
+      }
+    ]
+  },
+  {
+    "field": "Kurikulum",
+    "group": "Panitia Mata Pelajaran",
+    "name": "Panitia ASK/ Produksi Multimedia",
+    "roles": [
+      {
+        "name": "Ketua Panitia ASK/ Produksi Multimedia",
+        "rank": 8
+      }
+    ]
+  },
+  {
+    "field": "Kurikulum",
+    "group": "Panitia Mata Pelajaran",
+    "name": "Panitia Bahasa Arab",
+    "roles": [
+      {
+        "name": "Ketua Panitia Bahasa Arab",
+        "rank": 8
+      }
+    ]
+  },
+  {
+    "field": "Kurikulum",
+    "group": "Panitia Mata Pelajaran",
+    "name": "Panitia Bahasa Inggeris",
+    "roles": [
+      {
+        "name": "Ketua Panitia Bahasa Inggeris",
+        "rank": 8
+      }
+    ]
+  },
+  {
+    "field": "Kurikulum",
+    "group": "Panitia Mata Pelajaran",
+    "name": "Panitia Bahasa Melayu",
+    "roles": [
+      {
+        "name": "Ketua Panitia Bahasa Melayu",
+        "rank": 8
+      }
+    ]
+  },
+  {
+    "field": "Kurikulum",
+    "group": "Panitia Mata Pelajaran",
+    "name": "Panitia Biologi",
+    "roles": [
+      {
+        "name": "Ketua Panitia Biologi",
+        "rank": 8
+      }
+    ]
+  },
+  {
+    "field": "Kurikulum",
+    "group": "Panitia Mata Pelajaran",
+    "name": "Panitia Fizik",
+    "roles": [
+      {
+        "name": "Ketua Panitia Fizik",
+        "rank": 8
+      }
+    ]
+  },
+  {
+    "field": "Kurikulum",
+    "group": "Panitia Mata Pelajaran",
+    "name": "Panitia Geografi",
+    "roles": [
+      {
+        "name": "Ketua Panitia Geografi",
+        "rank": 8
+      }
+    ]
+  },
+  {
+    "field": "Kurikulum",
+    "group": "Panitia Mata Pelajaran",
+    "name": "Panitia Grafik Komunikasi Teknikal",
+    "roles": [
+      {
+        "name": "Ketua Panitia Grafik Komunikasi Teknikal",
+        "rank": 8
+      }
+    ]
+  },
+  {
+    "field": "Kurikulum",
+    "group": "Panitia Mata Pelajaran",
+    "name": "Panitia Kimia",
+    "roles": [
+      {
+        "name": "Ketua Panitia Kimia",
+        "rank": 8
+      }
+    ]
+  },
+  {
+    "field": "Kurikulum",
+    "group": "Panitia Mata Pelajaran",
+    "name": "Panitia Matematik",
+    "roles": [
+      {
+        "name": "Ketua Panitia Matematik",
+        "rank": 8
+      }
+    ]
+  },
+  {
+    "field": "Kurikulum",
+    "group": "Panitia Mata Pelajaran",
+    "name": "Panitia Matematik Tambahan",
+    "roles": [
+      {
+        "name": "Ketua Panitia Matematik Tambahan",
+        "rank": 8
+      }
+    ]
+  },
+  {
+    "field": "Kurikulum",
+    "group": "Panitia Mata Pelajaran",
+    "name": "Panitia Pendidikan Islam",
+    "roles": [
+      {
+        "name": "Ketua Panitia Pendidikan Islam",
+        "rank": 8
+      }
+    ]
+  },
+  {
     "field": "Kurikulum",
     "group": "Panitia Mata Pelajaran",
     "name": "Panitia Pendidikan Jasmani dan Pendidikan Kesihatan",
@@ -3275,6 +2597,875 @@ return json_decode(<<<'JSON'
       {
         "name": "Ketua Panitia Pendidikan Jasmani dan Pendidikan Kesihatan",
         "rank": 8
+      }
+    ]
+  },
+  {
+    "field": "Kurikulum",
+    "group": "Panitia Mata Pelajaran",
+    "name": "Panitia Pendidikan Moral",
+    "roles": [
+      {
+        "name": "Ketua Panitia Pendidikan Moral",
+        "rank": 8
+      }
+    ]
+  },
+  {
+    "field": "Kurikulum",
+    "group": "Panitia Mata Pelajaran",
+    "name": "Panitia Pendidikan Seni Visual",
+    "roles": [
+      {
+        "name": "Ketua Panitia Pendidikan Seni Visual",
+        "rank": 8
+      }
+    ]
+  },
+  {
+    "field": "Kurikulum",
+    "group": "Panitia Mata Pelajaran",
+    "name": "Panitia Perniagaan",
+    "roles": [
+      {
+        "name": "Ketua Panitia Perniagaan",
+        "rank": 8
+      }
+    ]
+  },
+  {
+    "field": "Kurikulum",
+    "group": "Panitia Mata Pelajaran",
+    "name": "Panitia Prinsip Perakaunan",
+    "roles": [
+      {
+        "name": "Ketua Panitia Prinsip Perakaunan",
+        "rank": 8
+      }
+    ]
+  },
+  {
+    "field": "Kurikulum",
+    "group": "Panitia Mata Pelajaran",
+    "name": "Panitia RBT",
+    "roles": [
+      {
+        "name": "Ketua Panitia RBT",
+        "rank": 8
+      }
+    ]
+  },
+  {
+    "field": "Kurikulum",
+    "group": "Panitia Mata Pelajaran",
+    "name": "Panitia Reka Cipta",
+    "roles": [
+      {
+        "name": "Ketua Panitia Reka Cipta",
+        "rank": 8
+      }
+    ]
+  },
+  {
+    "field": "Kurikulum",
+    "group": "Panitia Mata Pelajaran",
+    "name": "Panitia SRT",
+    "roles": [
+      {
+        "name": "Ketua Panitia SRT",
+        "rank": 8
+      }
+    ]
+  },
+  {
+    "field": "Kurikulum",
+    "group": "Panitia Mata Pelajaran",
+    "name": "Panitia Sains",
+    "roles": [
+      {
+        "name": "Ketua Panitia Sains",
+        "rank": 8
+      }
+    ]
+  },
+  {
+    "field": "Kurikulum",
+    "group": "Panitia Mata Pelajaran",
+    "name": "Panitia Sains Sukan",
+    "roles": [
+      {
+        "name": "Ketua Panitia Sains Sukan",
+        "rank": 8
+      }
+    ]
+  },
+  {
+    "field": "Kurikulum",
+    "group": "Panitia Mata Pelajaran",
+    "name": "Panitia Sejarah",
+    "roles": [
+      {
+        "name": "Ketua Panitia Sejarah",
+        "rank": 8
+      }
+    ]
+  },
+  {
+    "field": "Kurikulum",
+    "group": "Panitia Mata Pelajaran",
+    "name": "Panitia Teknologi dan Digital",
+    "roles": [
+      {
+        "name": "Ketua Panitia Teknologi dan Digital",
+        "rank": 8
+      }
+    ]
+  },
+  {
+    "field": "Pentadbiran",
+    "group": "",
+    "name": "JAWATANKUASA DIGITAL SEKOLAH",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Penyelaras",
+        "rank": 3
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Pentadbiran",
+    "group": "",
+    "name": "JAWATANKUASA DOKUMENTASI / LAPORAN",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Penyelaras",
+        "rank": 3
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Pentadbiran",
+    "group": "",
+    "name": "JAWATANKUASA INDUK PENGURUSAN DAN PENTADBIRAN SEKOLAH",
+    "roles": [
+      {
+        "name": "Pengetua",
+        "rank": null
+      },
+      {
+        "name": "Penolong Kanan Hal Ehwal Murid",
+        "rank": null
+      },
+      {
+        "name": "Penolong Kanan Kokurikulum",
+        "rank": null
+      },
+      {
+        "name": "Guru Kanan Bahasa",
+        "rank": null
+      },
+      {
+        "name": "Guru Kanan Sains dan Matematik",
+        "rank": null
+      },
+      {
+        "name": "Guru Kanan Kemanusiaan",
+        "rank": null
+      },
+      {
+        "name": "Guru Kanan Teknik dan Vokasional",
+        "rank": null
+      },
+      {
+        "name": "Guru Bimbingan dan Kaunseling",
+        "rank": null
+      },
+      {
+        "name": "Penolong Kanan Pentadbiran",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Pentadbiran",
+    "group": "",
+    "name": "JAWATANKUASA KELAB WARGA BBSuL",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Naib Pengerusi 2",
+        "rank": 2
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "Pen. Setiausaha",
+        "rank": 6
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      },
+      {
+        "name": "Bendahari",
+        "rank": null
+      },
+      {
+        "name": "Juru Audit",
+        "rank": null
+      },
+      {
+        "name": "Naib Bendahari",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Pentadbiran",
+    "group": "",
+    "name": "JAWATANKUASA KEWANGAN SEKOLAH",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Ketua Pembantu Tadbir",
+        "rank": null
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "Juruaudit Dalam",
+        "rank": null
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Pentadbiran",
+    "group": "",
+    "name": "JAWATANKUASA MANUAL PENGURUSAN DAN TAKWIM SEKOLAH",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Pentadbiran",
+    "group": "",
+    "name": "JAWATANKUASA PBPPP",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      },
+      {
+        "name": "Urusetia",
+        "rank": null
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      }
+    ]
+  },
+  {
+    "field": "Pentadbiran",
+    "group": "",
+    "name": "JAWATANKUASA PEMBANGUNAN DAN BAIKPULIH FIZIKAL SEKOLAH",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Pentadbiran",
+    "group": "",
+    "name": "JAWATANKUASA PENGURUSAN ASET KERAJAAN (JKPAK) SEKOLAH",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "Pegawai Aset",
+        "rank": null
+      },
+      {
+        "name": "Pegawai Pemeriksa Aset Alih",
+        "rank": null
+      },
+      {
+        "name": "Lembaga Pemeriksa Pelupusan Aset Alih",
+        "rank": null
+      },
+      {
+        "name": "Lembaga Pemeriksa Pelupusan Stok",
+        "rank": null
+      },
+      {
+        "name": "AJK Aset Sekolah",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Pentadbiran",
+    "group": "",
+    "name": "JAWATANKUASA PENGURUSAN BILIK KHAS",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Penyelaras",
+        "rank": 3
+      }
+    ]
+  },
+  {
+    "field": "Pentadbiran",
+    "group": "",
+    "name": "JAWATANKUASA PENGURUSAN MAJLIS DAN PROGRAM",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Penyelaras",
+        "rank": 3
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Pentadbiran",
+    "group": "",
+    "name": "JAWATANKUASA PENGURUSAN MAKLUMAT SEKOLAH",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Setiausaha EMIS / APDM",
+        "rank": 5
+      },
+      {
+        "name": "Setiausaha MOEIS",
+        "rank": 5
+      },
+      {
+        "name": "Setiausaha LDP/PLC",
+        "rank": 5
+      },
+      {
+        "name": "Setiausaha PBD",
+        "rank": 5
+      },
+      {
+        "name": "Setiausaha JK Aset",
+        "rank": 5
+      },
+      {
+        "name": "e-Operasi",
+        "rank": null
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Pentadbiran",
+    "group": "",
+    "name": "JAWATANKUASA PENGURUSAN RISIKO DAN BENCANA",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Pentadbiran",
+    "group": "",
+    "name": "JAWATANKUASA PENGURUSAN SUMBER MANUSIA",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Penyelaras",
+        "rank": 3
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      },
+      {
+        "name": "Latihan Personel/Profesional",
+        "rank": null
+      },
+      {
+        "name": "Pembangunan Program Guru Baharu",
+        "rank": null
+      },
+      {
+        "name": "Urusan Naik Pangkat/Perkhidmatan",
+        "rank": null
+      },
+      {
+        "name": "HRMIS",
+        "rank": null
+      },
+      {
+        "name": "ABM Perjawatan",
+        "rank": null
+      },
+      {
+        "name": "Penilaian Prestasi",
+        "rank": null
+      },
+      {
+        "name": "Pengurusan Kaunseling Staf Bermasalah",
+        "rank": null
+      },
+      {
+        "name": "Pemimpin Pertengahan",
+        "rank": null
+      }
+    ]
+  },
+  {
+    "field": "Pentadbiran",
+    "group": "",
+    "name": "JAWATANKUASA PERANCANGAN STRATEGIK",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Pentadbiran",
+    "group": "",
+    "name": "JAWATANKUASA PERHUBUNGAN LUAR",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Penyelaras",
+        "rank": 3
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "Pen Setiausaha",
+        "rank": 6
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Pentadbiran",
+    "group": "",
+    "name": "JAWATANKUASA PERKHIDMATAN KESELAMATAN DAN KEBERSIHAN",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Pentadbiran",
+    "group": "",
+    "name": "JAWATANKUASA PERSATUAN IBU BAPA DAN GURU (PIBG)",
+    "roles": [
+      {
+        "name": "Penasihat",
+        "rank": null
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "Penolong Setiausaha",
+        "rank": 6
+      },
+      {
+        "name": "Bendahari",
+        "rank": null
+      },
+      {
+        "name": "Penolong Bendahari",
+        "rank": null
+      },
+      {
+        "name": "AJK (Guru)",
+        "rank": 7
+      },
+      {
+        "name": "Pemeriksa Kira-Kira",
+        "rank": null
+      },
+      {
+        "name": "Yang Dipertua",
+        "rank": null
+      },
+      {
+        "name": "Naib Yang Dipertua",
+        "rank": null
+      },
+      {
+        "name": "AJK (Waris)",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Pentadbiran",
+    "group": "",
+    "name": "JAWATANKUASA PKL",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Penyelaras",
+        "rank": 3
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "Penolong Setiausaha",
+        "rank": 6
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Pentadbiran",
+    "group": "",
+    "name": "JAWATANKUASA PROGRAM KECEMERLANGAN SEKOLAH",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "Pen. Setiausaha",
+        "rank": 6
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Pentadbiran",
+    "group": "",
+    "name": "JAWATANKUASA SK@S SEKOLAH",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Pentadbiran",
+    "group": "",
+    "name": "JAWATANKUASA STEM",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Penyelaras",
+        "rank": 3
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "Pen. Setiausaha",
+        "rank": 6
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Pentadbiran",
+    "group": "",
+    "name": "JAWATANKUASA SURAU",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Penyelaras",
+        "rank": 3
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "Penolong Setiausaha",
+        "rank": 6
+      },
+      {
+        "name": "AJK",
+        "rank": 7
+      }
+    ]
+  },
+  {
+    "field": "Pentadbiran",
+    "group": "",
+    "name": "JAWATANKUASA TS25 / KBAT / PAK21",
+    "roles": [
+      {
+        "name": "Pengerusi",
+        "rank": 1
+      },
+      {
+        "name": "Naib Pengerusi",
+        "rank": 2
+      },
+      {
+        "name": "Penyelaras",
+        "rank": 3
+      },
+      {
+        "name": "Setiausaha",
+        "rank": 5
+      },
+      {
+        "name": "Pen. Setiausaha",
+        "rank": 6
+      },
+      {
+        "name": "AJK",
+        "rank": 7
       }
     ]
   }
