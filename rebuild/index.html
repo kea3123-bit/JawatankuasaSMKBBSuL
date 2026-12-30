@@ -45,7 +45,9 @@ body{background:var(--bg);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-se
 #weightsPage .point-committee-item .meta{flex:none;font-size:12px}
 @media(max-width:480px){#weightsPage .point-detail-row td{padding-left:12px}#weightsPage .point-committee-item{font-size:12px}}
 #homeDetail{scroll-margin-top:85px}
-#homeDetail .home-member-match{background:var(--blue-soft);border-radius:6px;padding-left:8px;padding-right:8px;font-weight:700}
+mark.search-highlight{background:#ffe45c;color:#172033;font-weight:inherit;padding:0 .12em;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.member.search-member-match{background:#fff9d9;border-radius:7px;padding-left:10px;padding-right:10px;box-shadow:inset 3px 0 #e3b900}
+.member.search-member-match>span:first-child{font-weight:700}
 #homeDetail .member{padding-top:6px;padding-bottom:6px}
 </style></head><body>
 <section id="loginPage" class="login">
@@ -141,23 +143,23 @@ function draw(readOnly=false){
  folders.innerHTML=fieldNames.filter(x=>!f||f===x).map(x=>{
   const rows=found.filter(c=>c.field===x),groups=[...new Set(rows.map(c=>c.group_name||''))];
   if(!rows.length)return '';
-  return '<details class="panel" '+(q||f||rows.some(c=>kId(c.id)===selected)?'open':'')+'><summary>'+esc(x)+' · '+rows.length+'</summary>'+groups.map(g=>(g?'<details '+(q||f||rows.some(c=>c.group_name===g&&kId(c.id)===selected)?'open':'')+'><summary>'+esc(g)+'</summary>':'')+rows.filter(c=>(c.group_name||'')===g).map(c=>'<button type="button" class="committee '+(kId(c.id)===selected?'selected':'')+'" data-c="'+esc(c.id)+'">'+esc(c.name)+'</button>').join('')+(g?'</details>':'')).join('')+'</details>';
+  return '<details class="panel" '+(q||f||rows.some(c=>kId(c.id)===selected)?'open':'')+'><summary>'+highlightSearch(x,q)+' · '+rows.length+'</summary>'+groups.map(g=>(g?'<details '+(q||f||rows.some(c=>c.group_name===g&&kId(c.id)===selected)?'open':'')+'><summary>'+highlightSearch(g,q)+'</summary>':'')+rows.filter(c=>(c.group_name||'')===g).map(c=>'<button type="button" class="committee '+(kId(c.id)===selected?'selected':'')+'" data-c="'+esc(c.id)+'">'+highlightSearch(c.name,q)+'</button>').join('')+(g?'</details>':'')).join('')+'</details>';
  }).join('')||'<div class="panel meta">'+(readOnly&&!admin()&&!d.published?'Senarai belum diterbitkan.':'Tiada jawatankuasa.')+'</div>';
  folders.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{if(readOnly)homeCid=b.dataset.c;else cid=b.dataset.c;draw(readOnly);if(matchMedia('(max-width:991.98px)').matches)detail.scrollIntoView({behavior:'smooth',block:'start'})});
- if(readOnly)drawHomeDetail(q);else drawDetail();
+ if(readOnly)drawHomeDetail(q);else drawDetail(q);
 }
 function drawHomeDetail(q){
  const el=$('homeDetail'),c=committee(homeCid);
  if(!c){el.textContent=!admin()&&!d.published?'Senarai jawatankuasa belum diterbitkan.':'Pilih jawatankuasa.';return}
  // No marks, score-dependent status or mutation controls on the home page.
  const rs=committeeRoles(c.id).slice().sort((a,b)=>compareText(roleDisplay(a),roleDisplay(b)));
- el.innerHTML='<h2>'+esc(c.name)+'</h2><p class="meta">'+esc(c.field)+' · '+rs.length+' jawatan</p>'+rs.map(r=>{
+ el.innerHTML='<h2>'+highlightSearch(c.name,q)+'</h2><p class="meta">'+highlightSearch(c.field,q)+' · '+rs.length+' jawatan</p>'+rs.map(r=>{
   const ms=roleMembers(r.id).slice().sort((a,b)=>compareText(a.name,b.name));
-  return '<div class="role"><div class="flexline"><b>'+esc(roleDisplay(r))+'</b><span class="meta">'+ms.length+' ahli</span></div>'+ (ms.length?ms.map(m=>'<div class="member'+(q&&match(m.name,q)?' home-member-match':'')+'"><span>'+esc(m.name)+'</span></div>').join(''):'<p class="meta mb-0 mt-2">Belum ada pelantikan.</p>')+'</div>';
+  return '<div class="role"><div class="flexline"><b>'+highlightSearch(roleDisplay(r),q)+'</b><span class="meta">'+ms.length+' ahli</span></div>'+ (ms.length?ms.map(m=>'<div class="member'+(q&&match(m.name,q)?' search-member-match':'')+'"><span>'+highlightSearch(m.name,q)+'</span></div>').join(''):'<p class="meta mb-0 mt-2">Belum ada pelantikan.</p>')+'</div>';
  }).join('');
 }
 function descendingPoints(a,b){return a==null?(b==null?0:1):b==null?-1:Number(b)-Number(a);}
-function drawDetail(){const c=committee(cid);if(!c){$('detail').textContent='Pilih jawatankuasa.';return}const rs=d.roles.filter(r=>String(r.committee_id)===cid).sort((a,b)=>descendingPoints(weight(a),weight(b))||compareText(roleDisplay(a),roleDisplay(b)));$('detail').innerHTML='<h2>'+esc(c.name)+'</h2><p class="meta">'+esc(c.field)+' · '+rs.length+' jawatan</p>'+(editable()?'<div class="flexline"><button id="editCommittee">Ubah</button><button class="primary" id="newRole">+ Jawatan</button><button class="danger" id="deleteCommittee">Padam</button></div>':'')+rs.map(r=>'<div class="role"><div class="flexline"><b>'+esc(roleDisplay(r))+'</b>'+(admin()?'<span class="points">'+(weight(r)==null?'Belum ditetapkan':weight(r)+' mata')+'</span>':'')+'<span class="meta">'+members(r.id).length+' ahli</span>'+(editable()?'<button data-role="'+r.id+'">Ubah</button><button data-add="'+r.id+'">+ Guru</button><button class="danger" data-delete="'+r.id+'">Padam</button>':'')+'</div>'+members(r.id).sort((a,b)=>descendingPoints(a.points,b.points)||compareText(a.name,b.name)).map(m=>'<div class="member"><span>'+esc(m.name)+(admin()&&!n(m.person_active)?' (tidak aktif)':'')+'</span>'+(admin()?'<span class="points">'+(m.points==null?'Semak':m.points+' mata')+'</span>'+linkedNote(m):'')+(editable()?'<button data-move="'+m.id+'">Ubah / Pindah</button><button class="danger" data-remove="'+m.id+'">Padam</button>':'')+'</div>').join('')+'</div>').join('');if(editable()){$('editCommittee').onclick=()=>committeeForm(c);$('newRole').onclick=()=>roleForm(null);$('deleteCommittee').onclick=()=>confirm('Padam jawatankuasa kosong?')&&mutate('jtRbDeleteCommittee',{id:n(cid)})}$('detail').querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>roleForm(role(b.dataset.role)));$('detail').querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>assignForm(role(b.dataset.add)));$('detail').querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>confirm('Padam jawatan kosong?')&&mutate('jtRbDeleteRole',{id:n(b.dataset.delete)}));$('detail').querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>{const m=d.members.find(x=>String(x.id)===b.dataset.move);assignForm(role(m.role_id),m)});$('detail').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>confirm('Padam pelantikan ini?')&&mutate('jtRbRemove',{id:n(b.dataset.remove)}))}
+function drawDetail(q){const c=committee(cid);if(!c){$('detail').textContent='Pilih jawatankuasa.';return}const rs=d.roles.filter(r=>String(r.committee_id)===cid).sort((a,b)=>descendingPoints(weight(a),weight(b))||compareText(roleDisplay(a),roleDisplay(b)));$('detail').innerHTML='<h2>'+highlightSearch(c.name,q)+'</h2><p class="meta">'+highlightSearch(c.field,q)+' · '+rs.length+' jawatan</p>'+(editable()?'<div class="flexline"><button id="editCommittee">Ubah</button><button class="primary" id="newRole">+ Jawatan</button><button class="danger" id="deleteCommittee">Padam</button></div>':'')+rs.map(r=>'<div class="role"><div class="flexline"><b>'+highlightSearch(roleDisplay(r),q)+'</b>'+(admin()?'<span class="points">'+(weight(r)==null?'Belum ditetapkan':weight(r)+' mata')+'</span>':'')+'<span class="meta">'+members(r.id).length+' ahli</span>'+(editable()?'<button data-role="'+r.id+'">Ubah</button><button data-add="'+r.id+'">+ Guru</button><button class="danger" data-delete="'+r.id+'">Padam</button>':'')+'</div>'+members(r.id).sort((a,b)=>descendingPoints(a.points,b.points)||compareText(a.name,b.name)).map(m=>'<div class="member'+(q&&match(m.name,q)?' search-member-match':'')+'"><span>'+highlightSearch(m.name,q)+(admin()&&!n(m.person_active)?' (tidak aktif)':'')+'</span>'+(admin()?'<span class="points">'+(m.points==null?'Semak':m.points+' mata')+'</span>'+linkedNote(m):'')+(editable()?'<button data-move="'+m.id+'">Ubah / Pindah</button><button class="danger" data-remove="'+m.id+'">Padam</button>':'')+'</div>').join('')+'</div>').join('');if(editable()){$('editCommittee').onclick=()=>committeeForm(c);$('newRole').onclick=()=>roleForm(null);$('deleteCommittee').onclick=()=>confirm('Padam jawatankuasa kosong?')&&mutate('jtRbDeleteCommittee',{id:n(cid)})}$('detail').querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>roleForm(role(b.dataset.role)));$('detail').querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>assignForm(role(b.dataset.add)));$('detail').querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>confirm('Padam jawatan kosong?')&&mutate('jtRbDeleteRole',{id:n(b.dataset.delete)}));$('detail').querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>{const m=d.members.find(x=>String(x.id)===b.dataset.move);assignForm(role(m.role_id),m)});$('detail').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>confirm('Padam pelantikan ini?')&&mutate('jtRbRemove',{id:n(b.dataset.remove)}))}
 function committeeForm(c){modal(c?'Ubah jawatankuasa':'Tambah jawatankuasa',field('Nama',input('cname',c?.name,255))+field('Bidang',select('cfield',fields.map(x=>[x,x]),c?.field||fields[0]))+field('Kumpulan (pilihan)','<input id="cgroup" maxlength="100" value="'+esc(c?.group_name)+'">'),()=>mutate('jtRbCommittee',{id:n(c?.id),name:$('cname').value,field:$('cfield').value,group:$('cgroup').value}))}
 function roleForm(r){
  if(!d.catalogReady){alert('Pasang backend dan migrasi daftar induk jawatan dahulu.');return}
@@ -222,6 +224,37 @@ const screens={home:'Halaman Utama',committees:'Pengurusan Jawatankuasa',weights
 let idx={};
 const norm=v=>String(v??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const match=(value,q)=>q.split(' ').filter(Boolean).every(w=>norm(value).includes(w));
+// Render the same normalized search terms used by the filter, while keeping data HTML-escaped.
+function highlightSearch(value,q){
+ const raw=String(value??''),words=[...new Set(q.split(' ').filter(Boolean))];
+ if(!raw||!words.length)return esc(raw);
+ let folded='',spans=[];
+ for(let i=0;i<raw.length;){
+  const char=String.fromCodePoint(raw.codePointAt(i)),end=i+char.length;
+  const part=char.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,' ');
+  for(let j=0;j<part.length;j++)spans.push([i,end]);
+  if(!part&&spans.length)spans[spans.length-1][1]=end;
+  folded+=part;i=end;
+ }
+ const hits=[];
+ for(const word of words){
+  for(let at=folded.indexOf(word);at!==-1;at=folded.indexOf(word,at+1)){
+   hits.push([spans[at][0],spans[at+word.length-1][1]]);
+  }
+ }
+ if(!hits.length)return esc(raw);
+ hits.sort((a,b)=>a[0]-b[0]||b[1]-a[1]);
+ const ranges=[];
+ for(const [from,to] of hits){
+  const last=ranges[ranges.length-1];
+  if(last&&from<=last[1])last[1]=Math.max(last[1],to);else ranges.push([from,to]);
+ }
+ let result='',pos=0;
+ for(const [from,to] of ranges){
+  result+=esc(raw.slice(pos,from))+'<mark class="search-highlight">'+esc(raw.slice(from,to))+'</mark>';pos=to;
+ }
+ return result+esc(raw.slice(pos));
+}
 const kId=x=>String(x??'');
 function buildSearchIndex(){
  const comms=new Map(d.committees.map(c=>[kId(c.id),c])),roles=new Map(d.roles.map(r=>[kId(r.id),r])),byRole=new Map(),byCommittee=new Map(),byPerson=new Map();
@@ -439,7 +472,13 @@ function drawReport(){
 }
 
 $('homeField').innerHTML+=fields.map(f=>'<option>'+esc(f)+'</option>').join('');
-$('homeQuery').oninput=$('homeField').onchange=()=>draw(true);
+// Keep the same search term when switching between the public and administrator views.
+function syncCommitteeQuery(source,target,readOnly){
+ $(target).value=$(source).value;
+ draw(readOnly);
+}
+$('homeQuery').oninput=()=>syncCommitteeQuery('homeQuery','search',true);
+$('homeField').onchange=()=>draw(true);
 $('weightSort').onchange=$('weightFilter').onchange=$('weightQuery').oninput=drawWeights;
 $('weightReset').onclick=()=>{pointDrafts.clear();drawWeights()};$('weightSave').onclick=savePointDrafts;$('catalogAdd').onclick=()=>catalogEditor();
 $('duplicateField').innerHTML+=fields.map(f=>'<option>'+esc(f)+'</option>').join('');
@@ -449,7 +488,8 @@ $('duplicateGoManage').onclick=()=>{location.hash='committees';route()};
 $('reportSort').innerHTML+=fields.map(f=>'<option>'+esc(f)+'</option>').join('');
 for(const id of ['reportSort','reportDirection','auditSort','auditDirection'])$(id).onchange=drawReport;
 $('fieldFilter').innerHTML+=fields.map(f=>'<option>'+esc(f)+'</option>').join('');
-$('search').oninput=$('fieldFilter').onchange=()=>draw(false);
+$('search').oninput=()=>syncCommitteeQuery('search','homeQuery',false);
+$('fieldFilter').onchange=()=>draw(false);
 $('addCommittee').onclick=()=>committeeForm(null);
 // Sync Guru: preview is server-generated, revalidated before any database write.
 let syncPlan=null,syncRunning=false;
