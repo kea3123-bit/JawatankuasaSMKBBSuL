@@ -17,7 +17,7 @@ Sistem Jawatankuasa / MyPortfolio dan pemberatan tugas SMK Bandar Baru Sungai La
 
 - Frontend: GitHub Pages — `https://kea3123-bit.github.io/JawatankuasaSMKBBSuL/`
 - Jawatankuasa data: **MySQL** through `https://ppdkmy.edu.my/jawatankuasasmkbbsul/api.php`
-- Login / session: existing **eKeberadaan MySQL API** at `https://ppdkmy.edu.my/ekeberadaansmkbbsul/api.php`
+- Login / session: existing **eKeberadaan MySQL API** at `https://kea3123.ddns.net/php/api.php`
 - Google Sheets / Apps Script are no longer the production database or login transport.
 - The old `apps-script/` directory remains historical migration source only.
 
