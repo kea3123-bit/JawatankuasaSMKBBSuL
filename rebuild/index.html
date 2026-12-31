@@ -49,6 +49,33 @@ mark.search-highlight{background:#ffe45c;color:#172033;font-weight:inherit;paddi
 .member.search-member-match{background:#fff9d9;border-radius:7px;padding-left:10px;padding-right:10px;box-shadow:inset 3px 0 #e3b900}
 .member.search-member-match>span:first-child{font-weight:700}
 #homeDetail .member{padding-top:6px;padding-bottom:6px}
+
+/* Keep the printable score report separate from the interactive audit screen. */
+.score-print{display:none}
+#summaryPage .summary-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+#summaryPage .summary-heading h2{margin:0}
+#printScores{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+#printScores svg{width:18px;height:18px;flex:none}
+@page score-summary{size:A4 landscape;margin:11mm 10mm}
+@media print{
+ body.print-score-summary{margin:0!important;background:#fff!important;color:#111!important;min-height:0!important}
+ body.print-score-summary #app,body.print-score-summary #loginPage,body.print-score-summary #busy,body.print-score-summary dialog{display:none!important}
+ body.print-score-summary #scorePrint{display:block!important;page:score-summary;font:10pt/1.3 Arial,Helvetica,sans-serif;color:#111;background:#fff;width:100%}
+ #scorePrint .score-print-header{margin:0 0 4mm;border-bottom:1.25pt solid #172033;padding-bottom:3mm;text-align:center;break-inside:avoid}
+ #scorePrint .score-print-header h1{font-size:16pt;line-height:1.2;margin:0 0 1.5mm;font-weight:700;text-transform:uppercase}
+ #scorePrint .score-print-header h2{font-size:12pt;line-height:1.2;margin:0 0 2mm;font-weight:700}
+ #scorePrint .score-print-meta{display:flex;justify-content:space-between;gap:4mm;flex-wrap:wrap;font-size:9pt;margin:1mm 0;text-align:left}
+ #scorePrint .score-print-note{font-size:9pt;margin:1.5mm 0 3mm;line-height:1.3}
+ #scorePrint table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:9.5pt;margin:0}
+ #scorePrint thead{display:table-header-group}
+ #scorePrint tbody{display:table-row-group}
+ #scorePrint tr{break-inside:avoid;page-break-inside:avoid}
+ #scorePrint th,#scorePrint td{border:0.65pt solid #757575;padding:1.5mm 1.3mm;vertical-align:middle;text-align:center;overflow-wrap:break-word}
+ #scorePrint th{background:#e9edf2;color:#111;font-weight:700;line-height:1.15;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #scorePrint td:nth-child(2),#scorePrint th:nth-child(2){text-align:left}
+ #scorePrint td:last-child{font-weight:700}
+ #scorePrint .score-print-footer{font-size:8.5pt;margin:2mm 0 0;break-inside:avoid}
+}
 </style></head><body>
 <section id="loginPage" class="login">
   <div class="login-card">
@@ -74,7 +101,8 @@ mark.search-highlight{background:#ffe45c;color:#172033;font-weight:inherit;paddi
 <section id="duplicatesPage" hidden>
 <div class="panel hero-search"><div class="eyebrow">Pentadbiran · Semakan pelantikan</div><h1>Semakan Duplicate</h1><p>Semak individu yang memegang dua atau lebih jawatan berlainan dalam jawatankuasa yang sama. Padam hanya pelantikan yang tidak diperlukan; jawatan lain dan pelantikan di jawatankuasa lain dikekalkan.</p><div class="kpis"><div><b id="duplicateGroups">0</b>Kes bertindih</div><div><b id="duplicatePeople">0</b>Individu terlibat</div><div><b id="duplicateExtra">0</b>Pelantikan tambahan</div></div><div class="search-toolbar"><input type="search" class="form-control" id="duplicateQuery" placeholder="Cari guru, jawatankuasa atau jawatan..." aria-label="Cari duplicate" style="flex:2;min-width:180px"><select class="form-select" id="duplicateField" aria-label="Bidang"><option value="">Semua bidang</option></select><select class="form-select" id="duplicateSort" aria-label="Susun duplicate"><option value="count">Bilangan jawatan tertinggi</option><option value="points">Jumlah mata tertinggi</option><option value="name">Nama guru A–Z</option><option value="committee">Jawatankuasa A–Z</option></select></div></div>
 <div id="duplicateLock" class="panel" hidden><div class="flexline"><span>Sesi dikunci. Buka kunci di Pengurusan Jawatankuasa untuk memadam pelantikan.</span><button type="button" class="btn btn-outline-primary" id="duplicateGoManage">Pengurusan Jawatankuasa</button></div></div><div id="duplicateCount" class="meta mb-2" aria-live="polite"></div><div id="duplicateResults"></div><div class="panel hero-search mt-3"><div class="eyebrow">Semakan · Merentas jawatankuasa</div><h2>Pertindihan Jawatan</h2><p>Jawatan yang sama dalam jawatankuasa berlainan boleh dipautkan bagi individu yang sama. Semua pelantikan kekal; mata hanya dikira pada pelantikan utama.</p><input type="search" class="form-control" id="linkQuery" placeholder="Cari guru, jawatan atau jawatankuasa"><p id="linkStatus" class="meta mt-2 mb-0"></p></div><div id="linkedResults"></div><div id="linkResults"></div></section>
-<section id="summaryPage" hidden class="panel"><h2>Rumusan &amp; Audit</h2><div class="audit-controls"><label for="reportSort">Susun rumusan:</label><select class="form-select" id="reportSort"><option value="total">Jumlah mata</option><option value="name">Nama guru</option><option value="count">Bilangan pelantikan</option></select><select class="form-select" id="reportDirection" aria-label="Arah susunan rumusan"><option value="desc">Menurun ↓</option><option value="asc">Menaik ↑</option></select></div><div class="audit-controls"><label for="auditSort">Susun jawatan audit:</label><select class="form-select" id="auditSort"><option value="title">Nama jawatan</option><option value="committee">Jawatankuasa</option><option value="count">Bilangan ahli</option></select><select class="form-select" id="auditDirection" aria-label="Arah susunan audit"><option value="asc">Menaik ↑</option><option value="desc">Menurun ↓</option></select></div><div id="report"></div></section></main></div></div>
+<section id="summaryPage" hidden class="panel"><div class="summary-heading"><h2>Rumusan &amp; Audit</h2><button type="button" class="primary" id="printScores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6z"/><path d="M17 12h1"/></svg>Cetak Nilai Mata</button></div><div class="audit-controls"><label for="reportSort">Susun rumusan:</label><select class="form-select" id="reportSort"><option value="total">Jumlah mata</option><option value="name">Nama guru</option><option value="count">Bilangan pelantikan</option></select><select class="form-select" id="reportDirection" aria-label="Arah susunan rumusan"><option value="desc">Menurun ↓</option><option value="asc">Menaik ↑</option></select></div><div class="audit-controls"><label for="auditSort">Susun jawatan audit:</label><select class="form-select" id="auditSort"><option value="title">Nama jawatan</option><option value="committee">Jawatankuasa</option><option value="count">Bilangan ahli</option></select><select class="form-select" id="auditDirection" aria-label="Arah susunan audit"><option value="asc">Menaik ↑</option><option value="desc">Menurun ↓</option></select></div><div id="report"></div></section></main></div></div>
+<section id="scorePrint" class="score-print" aria-label="Cetakan rumusan nilai mata guru"></section>
 <dialog id="syncGuruDialog" aria-labelledby="syncGuruTitle" style="width:min(680px,94vw);max-height:88vh;overflow:auto">
   <h2 id="syncGuruTitle">Sync Guru eKeberadaan</h2>
   <p class="meta">Padankan guru menggunakan emel atau nama penuh yang unik. Pelantikan sedia ada dikekalkan.</p>
@@ -371,6 +399,7 @@ function route(){
  if(!d)return;let wanted=location.hash.slice(1)||'home';if(!Object.hasOwn(screens,wanted)||(!admin()&&wanted!=='home'))wanted='home';
  if(location.hash&&location.hash!=='#'+wanted)history.replaceState(null,'','#'+wanted);
  page=wanted;$('pageTitle').textContent=screens[page];
+ document.body.classList.toggle('print-score-summary',page==='summary'&&admin());
  for(const k of Object.keys(screens))$(k+'Page').hidden=k!==page;
  document.querySelectorAll('[data-page]').forEach(b=>{b.classList.toggle('active',b.dataset.page===page);if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  toggleSidebar(false);
@@ -456,6 +485,14 @@ function linkEditor(xs){
 
 function bulkRank(title){pointEditor(pointGroups().filter(g=>titleKey(g.title)===titleKey(title)))}
 
+
+function scorePrintDate(){return new Intl.DateTimeFormat('ms-MY',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kuala_Lumpur'}).format(new Date())}
+function renderScorePrint(stats,cols,sum,pending,col,dir){
+ const count=stats.length,inactive=d.members.filter(m=>!n(m.person_active)).length,unscored=d.members.filter(m=>m.points==null).length;
+ const sortLabel=cols.find(([v])=>v===col)?.[1]||'Jumlah';
+ const widths=[4,33,10,10,11,10,8,7,7];
+ $('scorePrint').innerHTML='<div class="score-print-header"><h1>SMK BANDAR BARU SUNGAI LALANG</h1><h2>RUMUSAN NILAI MATA GURU</h2><div class="score-print-meta"><span>Tarikh cetakan: <span id="scorePrintDate">'+esc(scorePrintDate())+'</span></span><span>Status: '+(d.published?'DITERBITKAN':'DRAF')+'</span></div><div class="score-print-meta"><span>Bilangan guru: <b>'+count+'</b> &nbsp; | &nbsp; Purata mata: <b>'+(count?(sum/count).toFixed(1):'0')+'</b></span><span>Susunan: '+esc(sortLabel)+' ('+(dir===-1?'menurun':'menaik')+')</span></div></div><p class="score-print-note">Jawatan belum ditetapkan mata: '+pending.length+' &nbsp; | &nbsp; Pelantikan tanpa nilai mata: '+unscored+' &nbsp; | &nbsp; Pelantikan individu tidak aktif: '+inactive+'</p><table><colgroup>'+widths.map(w=>'<col style="width:'+w+'%">').join('')+'</colgroup><thead><tr><th scope="col">Bil.</th>'+cols.map(([,t])=>'<th scope="col">'+esc(t)+'</th>').join('')+'</tr></thead><tbody>'+stats.map((p,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(p.name)+'</td>'+fields.map(f=>'<td>'+p.parts[f]+'</td>').join('')+'<td>'+p.count+'</td><td>'+p.total+'</td></tr>').join('')+'</tbody></table><p class="score-print-footer">Nilai mata yang belum ditetapkan tidak dimasukkan dalam jumlah mata. Bilangan tugas merangkumi pelantikan yang direkodkan, termasuk pelantikan yang dipautkan.</p>';
+}
 function drawReport(){
  if(!admin())return;
  const list=d.people.filter(p=>p.team==='Guru'),sum=list.reduce((s,p)=>s+total(p.id),0),pending=d.roles.filter(r=>weight(r)==null);
@@ -466,6 +503,7 @@ function drawReport(){
  const ac=$('auditSort').value,ad=$('auditDirection').value==='desc'?-1:1;
  pending.sort((a,b)=>ad*(ac==='count'?roleMembers(a.id).length-roleMembers(b.id).length:ac==='committee'?compareText(committee(a.committee_id)?.name,committee(b.committee_id)?.name):compareText(a.title,b.title))||compareText(a.title,b.title));
  const cols=[['name','Guru'],...fields.map(f=>[f,f]),['count','Bil. tugas'],['total','Jumlah']];
+ renderScorePrint(stats,cols,sum,pending,col,dir);
  $('report').innerHTML='<div class="kpis"><div><b>'+list.length+'</b>Guru</div><div><b>'+(list.length?(sum/list.length).toFixed(1):'0')+'</b>Purata mata</div><div><b>'+pending.length+'</b>Jawatan perlu semakan</div></div><p class="meta">Individu tidak aktif: '+d.members.filter(m=>!n(m.person_active)).length+' pelantikan · Belum ada nilai mata: '+d.members.filter(m=>m.points==null).length+'</p><h3>Rumusan agihan</h3><div class="table-responsive"><table class="table table-hover mb-0"><thead><tr>'+cols.map(([v,t])=>'<th><button data-report-col="'+esc(v)+'">'+esc(t)+(col===v?(dir===1?' ↑':' ↓'):'')+'</button></th>').join('')+'</tr></thead><tbody>'+stats.map(p=>'<tr><td>'+esc(p.name)+'</td>'+fields.map(f=>'<td>'+p.parts[f]+'</td>').join('')+'<td>'+p.count+'</td><td class="points">'+p.total+'</td></tr>').join('')+'</tbody></table></div><h3 class="mt-4">Jawatan belum mempunyai nilai mata</h3><p class="meta">Tetapkan nilai mata bagi nama jawatan sebenar.</p>'+[...new Map(pending.map(r=>[r.title,pending.filter(x=>x.title===r.title).length])).entries()].filter(([t,k])=>k>1).sort((a,b)=>b[1]-a[1]).map(([t,k])=>'<div class="member"><span>'+esc(t)+' · '+k+' jawatan</span>'+(editable()?'<button data-bulk="'+esc(t)+'">Tetapkan mata</button>':'')+'</div>').join('')+pending.map(r=>'<div class="member"><span>'+esc(committee(r.committee_id)?.name)+' · '+esc(roleDisplay(r))+' <small class="meta">('+roleMembers(r.id).length+' ahli)</small></span>'+(editable()?'<button data-audit="'+r.id+'">Tetapkan mata</button>':'')+'</div>').join('');
  $('report').querySelectorAll('[data-report-col]').forEach(b=>b.onclick=()=>{const v=b.dataset.reportCol;if($('reportSort').value===v)$('reportDirection').value=$('reportDirection').value==='desc'?'asc':'desc';else{$('reportSort').value=v;$('reportDirection').value=v==='name'?'asc':'desc'}drawReport()});
  $('report').querySelectorAll('[data-bulk]').forEach(b=>b.onclick=()=>bulkRank(b.dataset.bulk));$('report').querySelectorAll('[data-audit]').forEach(b=>b.onclick=()=>{const r=role(b.dataset.audit);pointEditor(pointGroups().filter(g=>kId(g.id)===kId(r.catalog_id)))});
@@ -487,6 +525,8 @@ $('linkQuery').oninput=drawLinks;
 $('duplicateGoManage').onclick=()=>{location.hash='committees';route()};
 $('reportSort').innerHTML+=fields.map(f=>'<option>'+esc(f)+'</option>').join('');
 for(const id of ['reportSort','reportDirection','auditSort','auditDirection'])$(id).onchange=drawReport;
+$('printScores').onclick=()=>{if(!d||!admin()||page!=='summary')return;drawReport();window.print()};
+window.addEventListener('beforeprint',()=>{if(page==='summary'&&admin()){const stamp=$('scorePrintDate');if(stamp)stamp.textContent=scorePrintDate()}});
 $('fieldFilter').innerHTML+=fields.map(f=>'<option>'+esc(f)+'</option>').join('');
 $('search').oninput=()=>syncCommitteeQuery('search','homeQuery',false);
 $('fieldFilter').onchange=()=>draw(false);
